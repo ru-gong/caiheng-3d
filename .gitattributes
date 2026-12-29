@@ -1,0 +1,5 @@
+* text=auto eol=lf
+*.jpg binary
+*.wasm binary
+/assets/drive.step -text
+/vendor/** -text

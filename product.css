@@ -1,0 +1,24 @@
+#productModes{display:flex;align-items:stretch;gap:2px;padding:3px;border-radius:9px;background:#edf2f5;flex:none}
+#productModes button{padding:5px 10px;font-size:12.5px;font-weight:600;color:#425b6b}
+#productModes button:hover{background:#ddedea;color:#046b61}
+#productModes button[aria-pressed=true]{color:#006b60;background:white;box-shadow:0 1px 3px #20324024}
+@media(max-width:1380px){
+ .top:has(#productModes:not([hidden])){gap:6px;padding-inline:10px}
+ .top:has(#productModes:not([hidden])) :is(.offline,#source,#findTool kbd){display:none}
+}
+@media(max-width:1150px){
+ .top:has(#productModes:not([hidden])) .logo span,.top:has(#productModes:not([hidden])) #findTool span{display:none}
+ .top:has(#productModes:not([hidden])) .logo{margin:0}
+ .top:has(#productModes:not([hidden]))>button{padding-inline:5px}
+ #productModes button{padding-inline:7px}
+}
+@media(max-width:970px){
+ .top:has(#productModes:not([hidden])){height:auto;flex-wrap:wrap;padding:6px 9px;gap:4px}
+ .top:has(#productModes:not([hidden])) .fileName{max-width:19vw}
+ #productModes{width:100%;order:20}
+ #productModes button{flex:1}
+}
+@media(max-width:700px){
+ .top:has(#productModes:not([hidden])) .fileName{order:19;flex:0 0 calc(100% - 160px);max-width:none;text-align:left}
+ #productModes{width:156px}
+}

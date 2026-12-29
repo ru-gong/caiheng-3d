@@ -1,0 +1,89 @@
+/* Buyer controls only. The standalone supplier form has its own local styles. */
+.of-dialog .of-nav .rfq-trigger{background:#eaf7f3;color:#077267;border-color:#b6dad4!important;font-weight:620}
+.of-dialog .of-nav .rfq-trigger:hover{background:#d7f0eb}
+.of-dialog .rfq{display:flex;flex-direction:column;min-height:0;flex:1;font-size:13px}
+.of-dialog .rfq :is(p,small,label,b,dd,dt,h4,li){overflow-wrap:anywhere}
+.of-dialog .rfq-header,.of-dialog .rfq-row,.of-dialog .rfq-nav,.of-dialog .rfq-close{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.of-dialog .rfq-header{flex:none;justify-content:space-between;padding:12px 21px;background:#f4f8f9;border-bottom:1px solid var(--of-border)}
+.of-dialog .rfq-header>div:first-child{max-width:32%;min-width:0}
+.of-dialog .rfq-header h3{font-size:16px}
+.of-dialog .rfq-header p{font-size:11.5px;margin:1px 0 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.of-dialog .rfq-nav{gap:4px;padding:3px;background:#e7eef1;border-radius:8px}
+.of-dialog .rfq-nav button{padding:5px 12px;color:#3f5767}
+.of-dialog .rfq-nav button[aria-pressed=true]{color:#086b61;background:white;box-shadow:0 1px 4px #1a334819;font-weight:610}
+.of-dialog .rfq-header .rfq-row button{border:1px solid #cbd9e0}
+.of-dialog .rfq-close{padding:8px 20px;background:#fff6e8;color:#77511e;flex:none}
+.of-dialog .rfq-close button{padding:4px 8px;border:1px solid #ddc4a8}
+.of-dialog .rfq-main{min-height:0;flex:1;display:flex;overflow:auto;overscroll-behavior:contain}
+.of-dialog .rfq-grid{display:grid;flex:1;grid-template-columns:minmax(335px,41%) minmax(0,1fr);min-width:0;min-height:0}
+.of-dialog .rfq-grid.rfq-receive{grid-template-columns:minmax(300px,37%) minmax(0,1fr)}
+.of-dialog .rfq-col{min-height:0;min-width:0;padding:18px 22px 25px;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#c0cfd6 transparent}
+.of-dialog .rfq-side{border-left:1px solid var(--of-border)}
+.of-dialog .rfq-side:has(.rfq-placeholder){background:#fafcfc}
+.of-dialog .rfq-col h4,.of-dialog .rfq-blank h4{font-size:15px;margin:17px 0 8px;font-weight:620}
+.of-dialog .rfq-col h4:first-child,.of-dialog .rfq-blank h4:first-child{margin-top:0}
+.of-dialog .rfq-col .rfq-row{margin:12px 0 0}
+.of-dialog .rfq-col p{font-size:12.5px;line-height:1.65}
+.of-dialog .rfq-col hr{border:0;border-top:1px solid var(--of-border);margin:18px 0}
+.of-dialog .rfq-form{display:grid;grid-template-columns:1fr 1fr;gap:10px 13px;margin:16px 0}
+.of-dialog .rfq-wide{grid-column:1/-1}
+.of-dialog .rfq-form label>span{font-weight:560}
+.of-dialog .rfq .rfq-form :is(textarea,input){margin:5px 0 0;font:13px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;white-space:pre-wrap}
+.of-dialog .rfq .rfq-form textarea{height:70px;min-height:58px}
+.of-dialog .rfq .rfq-form input{height:34px}
+.of-dialog .rfq-link{font-weight:570;color:#077469;padding:4px 6px;background:#edf8f5}
+.of-dialog .rfq-link:hover{background:#ddf2ee}
+.of-dialog .rfq-opt{margin-top:-6px}
+.of-dialog .rfq-opt p{margin:6px 0 0}
+.of-dialog .rfq :is(.rfq-placeholder,.rfq-blank){max-width:470px;margin:7vh auto 0;padding:14px 17px}
+.of-dialog .rfq-blank{text-align:center}
+.of-dialog .rfq-blank button{margin-top:12px}
+.of-dialog .rfq-placeholder h4{border-top:3px solid #087c72;padding-top:11px}
+.of-dialog .rfq-placeholder p{margin:10px 0;font-size:13px;line-height:1.75}
+.of-dialog .rfq iframe{margin:8px 0;display:block;width:100%;height:clamp(250px,40dvh,460px);border-radius:7px;background:#f3f7f8;border:1px solid #d9e3e8}
+.of-dialog .rfq :is(summary,details){color:#325969;margin:7px 0;font-size:12.5px}
+.of-dialog .rfq summary{cursor:pointer}
+.of-dialog .rfq dl{display:grid;grid-template-columns:minmax(95px,26%) minmax(0,1fr);line-height:1.6;font-size:12.5px;margin:11px 0 14px}
+.of-dialog .rfq :is(dt,dd){padding:7px 9px;margin:0;border-bottom:1px solid #e4ebee}
+.of-dialog .rfq dt{background:#f4f7f9;color:#496071;font-weight:540}
+.of-dialog .rfq dd{white-space:pre-wrap}
+.of-dialog .rfq-notice{border-left:2px solid #d39440;background:#fff6e6;color:#80501b;padding:9px 11px;margin:12px 0;font-size:12.5px;line-height:1.65}
+.of-dialog .rfq-notice ul{margin:5px 0 0;padding-left:18px}
+.of-dialog .rfq .rfq-check{display:flex;align-items:flex-start;gap:7px;font-size:12.5px;font-weight:500;line-height:1.6;margin:10px 0}
+.of-dialog .rfq label.rfq-check input[type=checkbox]{margin-top:3px}
+.of-dialog .rfq-table{width:100%;overflow:auto;margin:9px 0}
+.of-dialog .rfq-table table{border-collapse:collapse;width:100%;min-width:350px;font-size:12px}
+.of-dialog .rfq-table :is(th,td){padding:7px 9px;border-bottom:1px solid #e1e9ed;text-align:right}
+.of-dialog .rfq-table th{font-weight:570;color:#425d6d;background:#f3f7f9}
+.of-dialog .rfq-status{padding:10px 20px;flex:none;border-top:1px solid var(--of-border);font-size:12px;line-height:1.55;color:var(--of-sub);overflow-wrap:anywhere}
+.of-dialog .rfq-status.rfq-warning{color:#90501b;background:#fff7ec}
+@media(max-width:940px){
+ .of-dialog .of-head{flex-wrap:wrap}
+ .of-dialog .of-nav{gap:4px;flex-wrap:wrap}
+ .of-dialog .of-nav button{padding-inline:7px}
+ .of-dialog .rfq-nav button{padding-inline:8px}
+ .of-dialog .rfq-header{padding:8px 14px;gap:7px}
+ .of-dialog .rfq-col{padding:15px}
+}
+@media(max-width:760px){
+ .of-dialog .rfq-grid,.of-dialog .rfq-grid.rfq-receive{display:block}
+ .of-dialog .rfq-col{overflow:visible}
+ .of-dialog .rfq-side{border-left:0;border-top:1px solid var(--of-border)}
+ .of-dialog .rfq-header>div:first-child{max-width:55%}
+ .of-dialog .rfq-nav{order:3;flex-basis:100%}
+ .of-dialog .rfq-nav button{flex:1}
+ .of-dialog .rfq-placeholder{margin-top:0}
+ .of-dialog .rfq-status{padding:8px 13px}
+ .of-dialog .rfq :is(dt,dd){padding:6px 7px}
+ .of-dialog .rfq iframe{height:52dvh}
+}
+@media(max-width:455px){
+ .of-dialog .of-nav{gap:3px}
+ .of-dialog .of-nav button{padding-inline:4px;font-size:11.5px}
+ .of-dialog.of-importing .of-heading,.of-dialog.of-importing .of-nav{width:auto;justify-content:flex-start}
+ .of-dialog .rfq-form{display:block}
+ .of-dialog .rfq-form label+label{margin-top:9px}
+ .of-dialog .rfq-opt{margin:4px 0 8px}
+ .of-dialog .rfq-header>div:first-child{max-width:45%}
+ .of-dialog .rfq-header h3{font-size:14px}
+}

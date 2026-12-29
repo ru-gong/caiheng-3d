@@ -1,0 +1,193 @@
+dialog.rev-dialog{
+ --r-line:#dfe6eb;--r-pale:#f4f7f9;--r-sub:#586d7d;--r-accent:#087c72;
+ width:min(1320px,96vw);height:min(880px,94dvh);max-width:96vw;max-height:94dvh;
+ background:white;color:#172b3b;overflow:hidden;font-size:13px
+}
+.rev-dialog[open],.rev-dialog .rev-body,.rev-dialog .rev-left{display:flex;flex-direction:column}
+.rev-dialog button,.rev-dialog label,.rev-dialog small,.rev-dialog input,.rev-dialog select,.rev-dialog a{font-size:12px}
+.rev-dialog button{line-height:1.5}
+.rev-dialog a{color:var(--r-accent);text-decoration:none;white-space:nowrap}
+.rev-dialog a:hover{text-decoration:underline}
+.rev-dialog p,.rev-dialog small{color:var(--r-sub);line-height:1.6;overflow-wrap:anywhere}
+.rev-dialog p{font-size:12px;margin:5px 0}
+.rev-dialog input[type=checkbox]{width:14px;height:14px;margin:0;flex:none}
+.rev-dialog label{display:flex;align-items:center;gap:6px;color:#3f5666;white-space:nowrap}
+.rev-dialog label:has(input[type=checkbox]){cursor:pointer}
+.rev-dialog input:not([type=checkbox]),.rev-dialog select{height:32px}
+.rev-dialog h2{font-size:18px;font-weight:650}
+.rev-dialog h3{font-size:15px;margin:15px 0 7px}
+.rev-dialog .rev-head,.rev-dialog .rev-head>div,.rev-dialog .rev-files,.rev-dialog .rev-overview,
+.rev-dialog .rev-overview>div,.rev-dialog .rev-common,.rev-dialog .rev-settings,.rev-dialog .rev-tools,
+.rev-dialog .rev-selectbar,.rev-dialog .rev-pages,.rev-dialog .rev-detail-top>div,.rev-dialog .rev-legend,
+.rev-dialog .rev-view-controls,.rev-dialog .rev-foot,.rev-dialog .rev-loading,.rev-dialog .rev-confirm,
+.rev-dialog .rev-list td>div{display:flex;align-items:center;gap:8px}
+.rev-dialog .rev-head{justify-content:space-between;padding:12px 17px 12px 20px;flex:none;border-bottom:1px solid var(--r-line)}
+.rev-dialog .rev-head>div{gap:10px}
+.rev-dialog .rev-head button:not(.rev-close){border:1px solid #d1dde2}
+.rev-dialog .rev-tag{display:inline-block;background:#fff2df;font-weight:580;color:#865020;border-radius:4px;padding:2px 7px;font-size:11px}
+.rev-dialog button.rev-close{font-size:21px;line-height:1;width:32px;height:32px;color:var(--r-sub);font-weight:400}
+.rev-dialog .rev-files{background:#f6f9fa;padding:12px 20px;gap:18px;flex:none;border-bottom:1px solid var(--r-line)}
+.rev-dialog .rev-files>div{min-width:0;flex:1}
+.rev-dialog .rev-files>span{font-size:18px;color:#788c98}
+.rev-dialog .rev-files b{display:block;font-size:14px;font-weight:610;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+.rev-dialog .rev-files small{font-weight:550;color:var(--r-accent)}
+.rev-dialog .rev-files>div:first-child small{color:#97601d}
+.rev-dialog .rev-files select{min-width:70px}
+.rev-dialog .rev-files button{height:33px;padding-inline:13px}
+.rev-dialog .rev-confirm,.rev-dialog .rev-loading{background:#edf6f5;padding:9px 20px;flex:none;font-size:12px;flex-wrap:wrap}
+.rev-dialog .rev-loading button,.rev-dialog .rev-confirm button{color:#067065;font-weight:600}
+.rev-dialog .rev-loading progress{height:8px;max-width:40%;accent-color:#087c72}
+.rev-dialog .rev-loading span{flex:1;overflow-wrap:anywhere}
+.rev-dialog .rev-loading:not([hidden]) + .rev-intro[hidden] ~ .rev-foot{margin-top:auto}
+.rev-dialog .rev-intro{max-width:475px;margin:auto;text-align:center;padding:24px 18px}
+.rev-dialog .rev-intro h3{font-size:19px}
+.rev-dialog .rev-intro p{font-size:14px;line-height:1.75}
+.rev-dialog .rev-intro small{display:block}
+.rev-dialog .rev-intro button{margin:17px auto;padding:9px 19px;font-size:13px}
+.rev-dialog .rev-body{min-height:0;flex:1}
+.rev-dialog .rev-overview{padding:10px 16px 10px 20px;font-size:12px;flex:none;border-bottom:1px solid var(--r-line)}
+.rev-dialog .rev-overview>div{gap:13px;margin-right:auto;flex-wrap:wrap;color:var(--r-sub)}
+.rev-dialog .rev-overview>div b{font-size:14px;color:#264858}
+.rev-dialog .rev-overview button,.rev-dialog .rev-settings button,.rev-dialog .rev-selectbar button{color:var(--r-accent);padding:5px 7px}
+.rev-dialog .rev-overview button[aria-expanded=true]{background:#eaf7f3}
+.rev-dialog .rev-common,.rev-dialog .rev-settings,.rev-dialog .rev-notice{padding:8px 20px;flex:none;flex-wrap:wrap;font-size:12px;gap:5px 14px}
+.rev-dialog .rev-common{background:#eaf6f4;color:#245c54;justify-content:space-between}
+.rev-dialog .rev-settings{border-bottom:1px solid var(--r-line)}
+.rev-dialog .rev-settings input{max-width:85px}
+.rev-dialog .rev-notice,.rev-dialog .rev-note{background:#fff5e7;color:#87531d}
+.rev-dialog .rev-work{display:grid;grid-template-columns:minmax(0,1fr) clamp(365px,36vw,448px);min-height:0;flex:1}
+.rev-dialog .rev-mobile{display:none}
+.rev-dialog .rev-left{min-width:0;min-height:0}
+.rev-dialog .rev-tools{padding:14px 15px 7px;gap:9px}
+.rev-dialog .rev-tools select{max-width:190px;background:var(--r-pale)}
+.rev-dialog .rev-tools input{flex:1}
+.rev-dialog .rev-tools button{color:var(--r-sub);padding-inline:5px}
+.rev-dialog .rev-selectbar{flex:none;padding:0 16px 9px;flex-wrap:wrap;gap:3px 8px}
+.rev-dialog .rev-selectbar label{margin-right:auto}
+.rev-dialog .rev-action{color:var(--r-accent);background:#e8f5f2;font-weight:560}
+.rev-dialog button.rev-action:hover{background:#d7eee9}
+.rev-dialog .rev-scroll,.rev-dialog .rev-right{min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#c3d1d9 transparent}
+.rev-dialog .rev-scroll{flex:1;border-block:1px solid var(--r-line)}
+.rev-dialog table{width:100%;font-size:12px;line-height:1.55;border-collapse:separate;border-spacing:0;table-layout:fixed}
+.rev-dialog th,.rev-dialog td{padding:8px;text-align:left;border-bottom:1px solid #e3eaee;vertical-align:middle;overflow-wrap:anywhere}
+.rev-dialog th{font-weight:560;color:#496172;background:var(--r-pale)}
+.rev-dialog .rev-list{min-width:650px}
+.rev-dialog .rev-list thead th{position:sticky;top:0;z-index:1}
+.rev-dialog .rev-list th:nth-child(-n+2){width:26%}
+.rev-dialog .rev-list th:nth-child(3){width:21%}
+.rev-dialog .rev-list th:nth-child(4){width:13%}
+.rev-dialog .rev-list th:first-child,.rev-dialog .rev-list td:first-child{padding-left:14px}
+.rev-dialog .rev-list td:nth-child(n+4),.rev-dialog .rev-list th:nth-child(n+4){text-align:right}
+.rev-dialog .rev-list th:last-child,.rev-dialog .rev-list td:last-child{padding-right:13px}
+.rev-dialog .rev-list tbody tr{cursor:pointer}
+.rev-dialog .rev-list tbody tr:hover{background:#f4faf9}
+.rev-dialog .rev-list tbody tr[aria-selected=true]{background:#ebf7f5;box-shadow:inset 3px 0 var(--r-accent)}
+.rev-dialog .rev-list button{display:block;text-align:left;padding:2px 0;width:100%;min-width:0;overflow:hidden}
+.rev-dialog .rev-list button:hover{background:transparent}
+.rev-dialog .rev-list button b,.rev-dialog .rev-list small{line-height:1.6;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rev-dialog .rev-list button b{font-weight:560}
+.rev-dialog .rev-list small{font-size:11px;margin-top:2px;font-weight:400}
+.rev-dialog .rev-list td:nth-child(3){color:#38585b}
+.rev-dialog .rev-list :is([data-group=change],[data-group=uncertain],[data-group=lack]) td:nth-child(3){color:#905115}
+.rev-dialog .rev-list .rev-nothing{color:var(--r-sub);text-align:center;font-size:13px;padding:24px}
+.rev-dialog .rev-pages{padding:5px 12px 5px 16px;flex:none;font-size:12px;color:var(--r-sub)}
+.rev-dialog .rev-pages small{margin-right:auto}
+.rev-dialog .rev-right{min-width:0;border-left:1px solid var(--r-line);padding:14px 16px 22px}
+.rev-dialog .rev-detail-top>div{gap:5px;flex-wrap:wrap}
+.rev-dialog .rev-detail-top span{font-weight:560;color:#285f59;background:#e9f5f2;font-size:12px;padding:3px 7px;border-radius:4px}
+.rev-dialog .rev-detail-top button{font-size:12px;padding:4px 7px}
+.rev-dialog .rev-note{padding:8px 11px;margin-top:10px;border-left:2px solid #de9e4c}
+.rev-dialog .rev-note p{color:inherit;margin:0}
+.rev-dialog .rev-note button{margin-top:6px}
+.rev-dialog .rev-identity{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:11px 0;border-block:1px solid var(--r-line);margin-top:12px}
+.rev-dialog .rev-identity>div{min-width:0}
+.rev-dialog .rev-identity b{display:block;font-weight:560;font-size:13px;overflow-wrap:anywhere;line-height:1.6}
+.rev-dialog .rev-identity small{display:block;font-size:11px;line-height:1.55}
+.rev-dialog .rev-identity small:first-child{color:var(--r-accent);font-weight:600}
+.rev-dialog .rev-identity>div:first-child small:first-child{color:#9e631f}
+.rev-dialog .rev-values{font-size:11.5px;margin:10px 0}
+.rev-dialog .rev-values th,.rev-dialog .rev-values td{text-align:right;padding:6px 4px;vertical-align:top}
+.rev-dialog .rev-values th:first-child,.rev-dialog .rev-values td:first-child{width:26%;text-align:left;color:#536878}
+.rev-dialog details{margin-top:12px}
+.rev-dialog summary{font-size:13px;color:#2c4d59;font-weight:570;cursor:pointer}
+.rev-dialog details input[type=search]{width:100%;margin:9px 0 5px}
+.rev-dialog .rev-candidates{max-height:168px;overflow:auto;overscroll-behavior:contain}
+.rev-dialog .rev-candidates button{display:block;width:100%;text-align:left;padding:6px;white-space:normal;overflow-wrap:anywhere}
+.rev-dialog .rev-candidates button[aria-pressed=true]{background:#e8f4f0;color:#03695e}
+.rev-dialog .rev-candidates b{font-weight:550}
+.rev-dialog .rev-candidates small{display:block;font-size:11px}
+.rev-dialog .rev-view-controls{margin-top:10px;gap:3px;flex-wrap:wrap}
+.rev-dialog .rev-view-controls button{font-size:12px;padding:5px 7px}
+.rev-dialog .rev-view-controls [aria-pressed=true]{color:#fff;background:#244355}
+.rev-dialog .rev-viewport{border:1px solid var(--r-line);height:clamp(175px,26dvh,244px);border-radius:7px;background:var(--r-pale);overflow:hidden;margin-top:7px}
+.rev-dialog .rev-viewport canvas{touch-action:none;cursor:grab;display:block;width:100%;height:100%}
+.rev-dialog .rev-viewport canvas:active{cursor:grabbing}
+.rev-dialog .rev-viewport canvas:focus-visible{outline:2px solid var(--r-accent);outline-offset:-2px}
+.rev-dialog .rev-legend{font-size:11px;gap:12px}
+.rev-dialog .rev-legend span:before{content:"";display:inline-block;background:var(--r-accent);width:8px;height:8px;border-radius:2px;margin-right:5px}
+.rev-dialog .rev-legend span.rev-old:before{background:#c47927}
+.rev-dialog .rev-thumb{display:block;margin:10px auto 0;width:min(300px,100%);border-radius:6px}
+.rev-dialog .rev-right ul{padding:0 0 0 18px;margin:0;font-size:12.5px;line-height:1.65;color:#405866}
+.rev-dialog .rev-right li+li{margin-top:6px}
+.rev-dialog .rev-empty{font-size:13px;color:var(--r-sub);padding:30px 10px;text-align:center}
+.rev-dialog .rev-foot{border-top:1px solid var(--r-line);padding:9px 18px;flex:none;justify-content:space-between;color:var(--r-sub);font-size:12px;line-height:1.6}
+.rev-dialog .rev-foot small{white-space:nowrap}
+.rev-dialog .rev-warning{color:#945018}
+@media(max-width:1080px){
+ .rev-dialog .rev-overview,.rev-dialog .rev-files{flex-wrap:wrap;gap:7px 12px;padding:8px 13px}
+ .rev-dialog .rev-overview>div{gap:5px 11px}
+ .rev-dialog .rev-files>div{min-width:115px}
+ .rev-dialog .rev-work{grid-template-columns:minmax(0,1fr) 350px}
+ .rev-dialog .rev-right{padding:12px}
+ .rev-dialog .rev-settings{padding:6px 13px}
+ .rev-dialog .rev-tools{padding:10px}
+ .rev-dialog .rev-selectbar{padding-inline:10px}
+ .rev-dialog .rev-foot{padding:7px 12px}
+}
+@media(max-width:850px){
+ dialog.rev-dialog{max-height:96dvh;height:96dvh}
+ .rev-dialog .rev-work{display:flex;flex-direction:column}
+ .rev-dialog .rev-left,.rev-dialog .rev-right{flex:1}
+ .rev-dialog[data-pane=list] .rev-right,.rev-dialog[data-pane=details] .rev-left{display:none}
+ .rev-dialog .rev-right{border:0}
+ .rev-dialog .rev-mobile{display:flex;gap:5px;padding:4px 10px;flex:none;background:var(--r-pale)}
+ .rev-dialog .rev-mobile button{flex:1;min-height:29px}
+ .rev-dialog .rev-mobile button[aria-pressed=true]{color:var(--r-accent);box-shadow:0 1px 3px #1e45621c;background:#fff}
+ .rev-dialog .rev-files>div{flex-basis:39%;min-width:0}
+ .rev-dialog .rev-files button{margin-left:auto}
+ .rev-dialog .rev-head{padding:9px 11px;gap:6px}
+ .rev-dialog .rev-head>div{gap:6px}
+ .rev-dialog .rev-head button{padding-inline:6px}
+ .rev-dialog .rev-overview>div{flex-basis:100%}
+ .rev-dialog .rev-overview button{padding:3px 5px}
+ .rev-dialog .rev-legend{gap:8px;flex-wrap:wrap}
+ .rev-dialog .rev-notice,.rev-dialog .rev-common{padding:6px 12px}
+ .rev-dialog .rev-foot small{display:none}
+}
+@media(max-width:520px){
+ .rev-dialog .rev-tag{display:none}
+ .rev-dialog h2{font-size:15px;white-space:nowrap}
+ .rev-dialog .rev-head{gap:4px;flex-wrap:wrap}
+ .rev-dialog .rev-head>div{gap:4px}
+ .rev-dialog .rev-overview{gap:2px;padding:5px 9px}
+ .rev-dialog .rev-overview>div{gap:3px 8px;font-size:11px}
+ .rev-dialog .rev-overview b{font-size:12px!important}
+ .rev-dialog .rev-files{padding:5px 9px}
+ .rev-dialog .rev-files b{font-size:12px}
+ .rev-dialog .rev-files small{font-size:11px}
+ .rev-dialog .rev-tools select{max-width:123px}
+ .rev-dialog .rev-list{min-width:0}
+ .rev-dialog .rev-list :is(th,td):nth-child(n+4){display:none}
+ .rev-dialog .rev-list th:nth-child(-n+2){width:35%}
+ .rev-dialog .rev-list th:nth-child(3){width:30%}
+ .rev-dialog .rev-list th,.rev-dialog .rev-list td{padding:6px 4px}
+ .rev-dialog .rev-list td>div{gap:3px}
+ .rev-dialog .rev-list td:nth-child(3){font-size:11px}
+ .rev-dialog .rev-selectbar button,.rev-dialog .rev-selectbar label,.rev-dialog .rev-pages small{font-size:11px}
+ .rev-dialog .rev-pages{padding-inline:8px;gap:4px}
+}
+@media(max-height:620px){
+ dialog.rev-dialog{overflow:auto}
+ .rev-dialog .rev-body{flex:none;min-height:440px}
+ .rev-dialog .rev-work{flex:none;height:400px}
+}

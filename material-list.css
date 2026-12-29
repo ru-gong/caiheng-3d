@@ -1,0 +1,123 @@
+/* Isolated from the viewer's model tree and other dialogs. */
+dialog.ml-dialog{
+ width:min(1210px,96vw);height:min(835px,94dvh);max-height:94dvh;max-width:96vw;
+ color:var(--ink);background:#fff;overflow:hidden;line-height:1.5;font-size:13px;
+}
+.ml-dialog[open]{display:flex;flex-direction:column}
+.ml-dialog p{margin:0;color:#5c707f;font-size:12px;line-height:1.6}
+.ml-dialog button{font-size:12px}
+.ml-dialog .ml-head,.ml-dialog .ml-summary,.ml-dialog .ml-filters,.ml-dialog .ml-status,
+.ml-dialog .ml-status>div,.ml-dialog .ml-info,.ml-dialog .ml-pagination,.ml-dialog .ml-edit-title,
+.ml-dialog .ml-actions,.ml-dialog .ml-tabs,.ml-dialog td label,.ml-dialog .ml-info label,
+.ml-dialog .ml-filters label{display:flex;align-items:center;gap:8px}
+.ml-dialog .ml-head{flex:none;padding:15px 20px 13px;border-bottom:1px solid var(--line)}
+.ml-dialog .ml-head>div{margin-right:auto}
+.ml-dialog .ml-head h2{font-size:18px;font-weight:650;margin-bottom:3px;line-height:1.4}
+.ml-dialog .ml-head button.ml-export{color:var(--green);border:1px solid #a9cfc9;padding:7px 13px;font-size:13px}
+.ml-dialog .ml-close{height:32px;width:32px;font-size:21px;font-weight:400;color:#5c707f}
+.ml-dialog .ml-summary{flex:none;padding:13px 20px;background:var(--pale);gap:clamp(14px,3vw,50px);border-bottom:1px solid var(--line)}
+.ml-dialog .ml-summary>div{display:flex;flex-direction:column;gap:2px;min-width:65px}
+.ml-dialog .ml-summary>div:first-child{min-width:145px}
+.ml-dialog .ml-summary span{font-size:12px;color:#5c707f}
+.ml-dialog .ml-summary b,.ml-dialog .ml-summary strong{font-size:17px;line-height:25px}
+.ml-dialog .ml-summary strong{font-size:21px;letter-spacing:-.3px;color:var(--green)}
+.ml-dialog .ml-summary button{margin-left:auto;color:var(--green);border:1px solid var(--line);background:white}
+.ml-dialog .ml-summary button:hover,.ml-dialog .ml-summary button[aria-expanded=true]{background:var(--mint)}
+.ml-dialog .ml-groups{flex:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(195px,1fr));gap:6px;max-height:min(136px,20dvh);overflow:auto;padding:9px 16px;border-bottom:1px solid var(--line)}
+.ml-dialog .ml-groups button{display:block;text-align:left;overflow:hidden;background:var(--pale);padding:6px 9px;border:1px solid transparent}
+.ml-dialog .ml-groups b,.ml-dialog .ml-groups span{display:block;overflow:hidden;text-overflow:ellipsis}
+.ml-dialog .ml-groups span{color:#476071;margin-top:2px}
+.ml-dialog .ml-groups button[aria-pressed=true],.ml-dialog .ml-groups button:hover{background:var(--mint);border-color:#b2dad4}
+.ml-dialog .ml-work{display:grid;grid-template-columns:minmax(0,1fr) 290px;min-height:0;flex:1}
+.ml-dialog .ml-main{min-height:0;display:flex;flex-direction:column}
+.ml-dialog .ml-filters{padding:13px 14px 8px;gap:12px;flex:none}
+.ml-dialog .ml-filters .ml-tabs{background:var(--pale);padding:3px;border-radius:7px;gap:2px}
+.ml-dialog .ml-filters .ml-tabs button{padding:4px 9px;color:#5c707f}
+.ml-dialog .ml-filters .ml-tabs button[aria-pressed=true]{background:white;color:var(--green);font-weight:600;box-shadow:0 1px 3px #23394c24}
+.ml-dialog .ml-filters input[type=search]{flex:1;height:32px;background:white;font-size:12px}
+.ml-dialog input[type=checkbox]{width:14px;height:14px;flex:none;margin:0}
+.ml-dialog .ml-info label,.ml-dialog .ml-filters label{white-space:nowrap;font-size:12px;cursor:pointer;gap:5px}
+.ml-dialog .ml-info{padding:0 16px 8px;min-height:34px}
+.ml-dialog .ml-info button,.ml-dialog .ml-edit-title button{padding:3px 6px;color:var(--green)}
+.ml-dialog .ml-info button[data-act=clear]{margin-left:auto}
+.ml-dialog .ml-info button[data-act=unfilter]{max-width:200px;display:block;text-overflow:ellipsis;overflow:hidden;background:var(--mint)}
+.ml-dialog .ml-scroll{overflow:auto;flex:1;min-height:0;border-block:1px solid var(--line);overscroll-behavior:contain}
+.ml-dialog table{width:100%;min-width:706px;table-layout:fixed;border-collapse:separate;border-spacing:0;font-size:12px;line-height:1.5}
+.ml-dialog th{text-align:left;position:sticky;top:0;background:#f3f6f8;font-weight:550;z-index:1;color:#526879;white-space:nowrap}
+.ml-dialog th,.ml-dialog td{padding:8px 7px;border-bottom:1px solid #e4eaed;vertical-align:middle}
+.ml-dialog th:first-child,.ml-dialog td:first-child{padding-left:15px;width:27%}
+.ml-dialog th:nth-child(2){width:18%}
+.ml-dialog th:nth-child(3),.ml-dialog th:nth-child(4){width:13%}
+.ml-dialog th:nth-child(3),.ml-dialog th:nth-child(4),
+.ml-dialog td:nth-child(3),.ml-dialog td:nth-child(4){text-align:right;overflow-wrap:anywhere}
+.ml-dialog th:nth-child(5),.ml-dialog td:nth-child(5){padding-left:12px;width:19%}
+.ml-dialog th:last-child,.ml-dialog td:last-child{width:10%;text-align:center}
+.ml-dialog td label{cursor:pointer}
+.ml-dialog td label>span{min-width:0}
+.ml-dialog td span,.ml-dialog td b,.ml-dialog td small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ml-dialog td label b{font-weight:550}
+.ml-dialog td small{font-size:11px;margin-top:2px;color:#5c707f}
+.ml-dialog td button{display:block;color:var(--green);margin:auto;padding:2px 4px;font-weight:500}
+.ml-dialog td .ml-manual{color:var(--green)}
+.ml-dialog td.ml-empty{color:var(--muted);text-align:center;padding:28px 8px;font-size:13px}
+.ml-dialog tbody tr{cursor:pointer}.ml-dialog tbody tr:hover{background:var(--pale)}.ml-dialog tbody tr.ml-selected{background:#ecf8f6}
+.ml-dialog .ml-warn{color:#945207;white-space:normal;overflow-wrap:anywhere}
+.ml-dialog .ml-pagination{color:#5c707f;min-height:38px;flex:none;padding:5px 12px 5px 16px;font-size:12px}
+.ml-dialog .ml-pagination .ml-gap{flex:1}
+.ml-dialog .ml-pagination button{padding:4px 6px;color:var(--ink)}
+.ml-dialog .ml-editor{border-left:1px solid var(--line);padding:15px 17px;overflow:auto;overscroll-behavior:contain}
+.ml-dialog .ml-edit-title{justify-content:space-between;margin-bottom:4px}
+.ml-dialog h3{font-size:15px}
+.ml-dialog .ml-editor p{overflow-wrap:anywhere}
+.ml-dialog .ml-editor p[data-ref=instructions]{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;min-height:2.9em}
+.ml-dialog fieldset{display:grid;gap:11px;border:0;margin:12px 0;padding:0;min-width:0}
+.ml-dialog fieldset:disabled{opacity:.66}
+.ml-dialog fieldset label{display:block;font-size:12px;font-weight:530;min-width:0}
+.ml-dialog fieldset input,.ml-dialog fieldset select,.ml-dialog fieldset textarea{display:block;margin-top:4px;width:100%;font-size:13px;line-height:1.5;font-weight:400}
+.ml-dialog fieldset select,.ml-dialog fieldset input{height:33px}
+.ml-dialog fieldset input:disabled{background:var(--pale)}
+.ml-dialog fieldset textarea{min-height:52px;max-height:140px}
+.ml-dialog .ml-two{display:grid;grid-template-columns:1.17fr 1fr;gap:8px}
+.ml-dialog .ml-changes{color:var(--green);font-size:12px}
+.ml-dialog .ml-changes:empty{display:none}
+.ml-dialog .ml-actions button.primary{flex:1;font-size:13px}
+.ml-dialog .ml-actions button.primary:hover{background:#06665d}
+.ml-dialog .ml-limits{border-top:1px solid var(--line);padding-top:11px}
+.ml-dialog .ml-status{padding:10px 18px;border-top:1px solid var(--line);min-height:43px;justify-content:space-between;color:var(--muted);font-size:12px;flex:none}
+.ml-dialog .ml-status>div{white-space:nowrap}
+.ml-dialog .ml-status button{color:var(--green);padding:3px 6px}
+.ml-dialog progress{height:7px;border:0;border-radius:5px;width:98px;accent-color:var(--green);background:#e0ebe9;overflow:hidden}
+.ml-dialog progress::-webkit-progress-bar{background:#e0ebe9}
+.ml-dialog progress::-webkit-progress-value{background:var(--green)}
+@media(max-width:1090px){
+ .ml-dialog .ml-work{grid-template-columns:minmax(0,1fr) 257px}
+ .ml-dialog .ml-editor{padding:12px}
+ .ml-dialog .ml-filters{gap:7px}
+ .ml-dialog .ml-filters .ml-tabs button{padding-inline:6px}
+ .ml-dialog .ml-summary{gap:2vw}
+}
+@media(max-width:870px){
+ .ml-dialog .ml-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 9px;padding:9px 13px}
+ .ml-dialog .ml-summary>div:first-child{min-width:0}
+ .ml-dialog .ml-summary button{margin-left:0}
+ .ml-dialog .ml-summary strong,.ml-dialog .ml-summary b{font-size:15px;line-height:20px}
+ .ml-dialog .ml-filters{flex-wrap:wrap}
+ .ml-dialog .ml-filters input[type=search]{order:2;min-width:130px}
+ .ml-dialog .ml-head{padding:10px 13px}
+ .ml-dialog .ml-info,.ml-dialog .ml-pagination,.ml-dialog .ml-status{flex-wrap:wrap}
+ .ml-dialog .ml-info button[data-act=unfilter]{max-width:100px}
+ .ml-dialog .ml-status{padding:6px 12px;gap:4px}
+}
+@media(max-width:720px){
+ dialog.ml-dialog{height:auto;overflow:auto}
+ .ml-dialog .ml-work{display:flex;flex-direction:column;flex:none}
+ .ml-dialog .ml-main{height:53dvh;min-height:295px}
+ .ml-dialog .ml-editor{border-left:none;border-top:1px solid var(--line);overflow:visible}
+ .ml-dialog .ml-head p{display:none}
+ .ml-dialog .ml-filters input[type=search]{min-width:100%}
+ .ml-dialog .ml-filters{justify-content:space-between}
+ .ml-dialog .ml-status{position:sticky;bottom:0;z-index:2;background:white}
+ .ml-dialog .ml-summary>div{min-width:0}.ml-dialog .ml-summary button{white-space:normal}
+ .ml-dialog .ml-editor p[data-ref=instructions]{min-height:0}
+ .ml-dialog .ml-head{position:sticky;top:0;background:white;z-index:2}
+}

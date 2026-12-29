@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>原料调价核对 · 采衡 3D</title>
+<style>
+:root{color-scheme:light;--ink:#172b3b;--mid:#486170;--main:#087c72;--line:#dfe6eb;--bg:#f3f7f8}
+*{box-sizing:border-box}
+body{font:15px/1.7 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",Arial,sans-serif;color:var(--ink);background:#eef3f5;margin:0;font-variant-numeric:tabular-nums}
+main{max-width:930px;padding:clamp(18px,5vw,56px);margin:26px auto;background:white;border:1px solid var(--line);border-radius:14px}
+header,nav,.ledger{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px 20px}
+header{padding-bottom:12px;border-bottom:2px solid var(--main);color:var(--main);font-size:13px}header span,small{font-size:13px;color:var(--mid)}
+h1{font-size:clamp(26px,4vw,34px);line-height:1.3;margin:25px 0 9px}
+h2{font-size:20px;line-height:1.35;margin:32px 0 9px;scroll-margin-top:22px}
+h2 em{font-size:14px;font-weight:600;font-style:normal;color:var(--main);margin-right:12px}
+p,ol,ul{margin:9px 0;color:var(--mid)}ol,ul{padding-left:1.4em}li{margin-block:6px}li::marker{color:var(--main)}
+strong,b{color:var(--ink)}nav{justify-content:flex-start;padding:10px 0;font-size:14px}a{color:var(--main);text-decoration-thickness:1px;text-underline-offset:3px}
+aside{margin:15px 0;background:#fff8ed;color:#77460c;padding:12px 17px;border-left:3px solid #d39c52;font-size:14px}
+.ledger{margin:15px 0;background:#edf8f6;border-radius:8px;padding:14px 18px}
+.ledger>span{flex:1 0 130px;color:#3e625e;font-size:13px}.ledger b{display:block;color:#006c60;font-size:23px;font-weight:650}
+.table{overflow:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{border-bottom:1px solid var(--line);padding:9px;text-align:left;vertical-align:top}th{background:var(--bg);font-weight:600}td:first-child{font-weight:600;min-width:95px}.sum td:last-child,.sum th:last-child{text-align:right;white-space:nowrap}.sum tr:last-child{color:var(--main);font-weight:600}
+blockquote{margin:10px 0;padding:15px 18px;background:var(--bg);font-size:14px}footer{border-top:1px solid var(--line);font-size:13px;color:var(--mid);margin-top:26px;padding-top:15px}
+@media(max-width:620px){main{margin:0;border:none;border-radius:0}body{font-size:14px}.ledger{gap:9px;padding:12px}.ledger>span{flex-basis:40%}th,td{padding:7px 5px;font-size:13px}td:first-child{min-width:64px}h2{font-size:18px}}
+@media print{@page{margin:15mm}main{padding:0;border:0;margin:0}body{background:white;font-size:10pt}nav{display:none}h1{font-size:19pt;margin-top:14px}h2{font-size:14pt;margin-top:16px;break-after:avoid}tr,aside,blockquote,.ledger{break-inside:avoid}.ledger b{font-size:15pt}.ledger>span{flex-basis:100px}th,td,aside,blockquote{padding:6px;font-size:9.5pt}#examples{break-before:page}.table{overflow:visible}}
+</style>
+</head>
+<body><main>
+<header><b>采衡 3D　/　采购核价</b><span>原料调价核对　·　离线操作指南</span></header>
+<h1>铝价变动后，每件该多付多少？</h1>
+<p>先固定牌号、工艺、交付范围和用量，再比较原料与可回收废料的两期价格。把供方提出的涨跌额换成同一未税口径，找出还需要对方解释的部分。</p>
+<nav><a href="#start">开始核对</a><a href="#ownership">废料归属</a><a href="#examples">算一笔铝件</a><a href="#ask">询价追问</a><a href="#record">留存与限制</a></nav>
+
+<h2 id="start"><em>01</em>先确定“一组”是什么</h2>
+<ol>
+<li>从模型或零件树选一个零件，或同一份报价中同材、同牌号的多个实例。按 <b>⌘ K</b> 或 <b>Ctrl K</b> 搜“原料调价核对”。也可先点“试用示例”，退出示例后恢复实际录入。</li>
+<li><b>看净重。</b>一件就是一组。左、右件一起选，左右各一件合为一组。所有已选实例都计入，包括已选隐藏件。净重始终按克/组合计。局部载入时只代表当前选择，请先核对本套件数。异材、疑似重复装配或几何待核时，请重选或按实称值录入。</li>
+<li><b>查实绩投料。</b>用同一生产批的实际领料减已退库可复用余料，按合格产出归集。清理跨批在制品和借料。浇道回炉、注塑回用等内部循环勿重复入账。实际投料已包含本批损耗，不再追加一次良率损失。</li>
+<li><b>核对可回收量。</b>只填与本批对应、扣杂后能变现或返还的重量。已退库、已回炉、在制品和已在旧报价内按净料结算的部分不得重复抵扣。合格净重加可回收量不能大于实际投料。</li>
+</ol>
+<p>用量可按 <b>g / 组</b>、<b>kg / 组</b> 或 <b>kg / 实绩批</b> 填写。最后一种要求另填该批合格组数。以投料 100 kg、可回收 30 kg、合格产出 200 组为例，每组即为 500 g 投料、150 g 回收。此次供方要求调整的订单可以是另一个批量。</p>
+<aside>净重来自侧栏几何与假设密度，可能包含手填 CAD 净体积。它用于核对重量平衡。实际投料须另填，侧栏的“计价用量”不会自动作为投料。变更预填牌号后，请确认材料并重新填净重。</aside>
+
+<h2 id="ownership"><em>02</em>废料变现后，谁收到钱？</h2>
+<div class="table"><table>
+<thead><tr><th>已核实的约定</th><th>与供方调价要求比较的零件材料项</th><th>需要的依据</th></tr></thead>
+<tbody>
+<tr><td>供方全额冲减</td><td>原料变动减全部回收收益变动。</td><td>废料磅单、结算价及返利条款。</td></tr>
+<tr><td>供方按比例冲减</td><td>只减约定比例，剩余收益归供方。</td><td>冲减比例和生效批次，确认执行过几次。</td></tr>
+<tr><td>实物返我方</td><td>零件价只计原料变动。我方回收收入另列，单独算净支出。</td><td>移交签收、净重、我方处置单价和运费承担。</td></tr>
+<tr><td>供方保留</td><td>按约定不冲减。仍需填写回收重量核对平衡。</td><td>供方保留收益和原报价处理方式的书面约定。</td></tr>
+<tr><td>无可回收废料</td><td>只计原料变动。回收量为零，回收价不参与。</td><td>核实其余量是损耗、回用还是未清在制品。</td></tr>
+</tbody></table></div>
+<p>归属未知时请保留待核。回收价下跌会减少抵扣，使净支出增加。留空会暂停计算，零收入请明确填 0。</p>
+
+<h2 id="examples"><em>03</em>虚构演练　每组还差 0.18 元</h2>
+<p>以下数值、税率和条件全部为虚构，仅供试算。铝支架净重 320 g，实际投料 500 g，可出售铝屑 150 g，剩余 30 g 待核去向。供方出售废料，回收价差全额冲减。供方要求每组含税涨 1.13 元，涉及 5,000 组。</p>
+<div class="ledger"><span>原料毛变动<b>+1.00</b></span><span>回收抵扣增加<b>+0.18</b></span><span>零件价材料项<b>+0.82</b></span><span>整批差额（元）<b>+900.00</b></span></div>
+<div class="table"><table class="sum">
+<thead><tr><th>步骤</th><th>换算过程</th><th>未税元/组</th></tr></thead>
+<tbody>
+<tr><td>原料</td><td>含税 22,600 → 24,860 元/吨，两期税率均为 13%。除税后 20 → 22 元/kg。0.50 kg × 2 元/kg。</td><td>+1.00</td></tr>
+<tr><td>回收</td><td>未税 12 → 13.20 元/kg。0.15 kg × 1.20 元/kg。</td><td>+0.18</td></tr>
+<tr><td>材料项</td><td>1.00 − 0.18。仅核对本次原料和回收价差。</td><td>+0.82</td></tr>
+<tr><td>供方要求</td><td>1.13 ÷ 1.13。成品按同一税率换算。</td><td>+1.00</td></tr>
+<tr><td>待解释差额</td><td>供方要求减材料项。5,000 组 × 0.18 元/组，共 900 元。</td><td>+0.18</td></tr>
+</tbody></table></div>
+<p><b>反推供方口径。</b>若回收量、回收价格和归属都不变，要解释每组 1.00 元的要求，原料投料须为（1.00 + 0.18）÷ 2 = 0.59 kg。请对方用实绩证明这 590 g 从何而来。负值、低于重量合计或原料价差为零时，应先核对假设。</p>
+<p>若废料实物返我方，同一组数下，供方零件材料项为 +1.00 元，我方另收回收收益 +0.18 元，净支出变化仍是 +0.82 元。此时要求与材料项差额为零。</p>
+
+<h2 id="ask"><em>04</em>带着账和凭据谈</h2>
+<blockquote>请按同一牌号列出上次与本次采价区间、参考指数、升贴水及税价口径。请提供同一实绩批的领料、退料、合格产出及废料结算记录，并注明回收收益归属。对材料价差以外的加工、运费和其他变动请分项列示。已锁价库存和在途批次如何处理？行情下跌时按哪个时间窗口回调？</blockquote>
+<p>型材要核定尺与米重。压铸核料饼、回炉和熔损。注塑核水口回用限制。机加核切屑含油和夹杂。不同成分、含水率或废料等级请拆开核对，不能把两种等级的单价简单平均。</p>
+
+<h2 id="record"><em>05</em>核对口径并留存</h2>
+<ul>
+<li>原料和废料分别选每吨或每千克的人民币价格。每一行两期用同一单位与税价口径。含税价按各期税率单独换算，13% 填 13。切换单位保留原数字，须重新核对。新旧报价税价口径不同时，请各自先换算到未税。</li>
+<li>供方要求填<strong>变动额</strong>，涨价填正，降价填负，维持原价填 0。整批变动额除以本次调价合格组数。仅当新旧成品税率相同时可用含税差额。税率变化时，先分别除税再求差。</li>
+<li>每组合格品核对结果最多显示 6 位小数。整批按未舍入值核算至分，差额独立舍入。数量上限 1 亿组。重量及原料、废料单价最多 6 位小数，按所选单位上限 10 亿，供方要求绝对值上限 1 万亿。税率和分成最多 4 位小数。</li>
+<li>展开“采价区间与凭证”填写图号、版次、采价期与核实记录。关闭前点“存内部 HTML”，确认文件已保存。文件可离线阅读、打印，包含敏感价格与选件信息，<b>请勿外发</b>。本工具不会写入主评审底稿，也不从 HTML 恢复输入。</li>
+</ul>
+<footer>仅用于同一计价口径的变动核查。未接入行情或税率数据，不作调价、选商及付款结论。若材料、工艺、实际用量或回收规则同时改变，请分项取得新旧报价依据。</footer>
+</main></body></html>

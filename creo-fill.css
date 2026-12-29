@@ -1,0 +1,12 @@
+.cfDialog{position:fixed;inset:0;margin:auto;border:1px solid #c4d3e1;background:#fff;border-radius:15px;width:min(840px,94vw);max-height:90vh;padding:0;color:#20344b;box-shadow:0 24px 64px #0c233e38;font-size:13px}
+.cfDialog[open]{display:flex;flex-direction:column}.cfDialog [hidden]{display:none!important}.cfDialog::backdrop{background:#12223461}
+.cfDialog header,.cfDialog footer,.cfTools,.cfPager{display:flex;align-items:center;gap:10px;padding:12px 18px;flex-wrap:wrap}
+.cfDialog header>div,.cfDialog footer>span,.cfTools input{flex:1}.cfDialog header,.cfDialog footer{background:#f3f7fb}
+.cfDialog h2{margin:0 0 3px;font-size:18px}.cfTip{padding:14px 18px 2px;line-height:1.7;color:#51637a}
+.cfTip strong{display:block;color:#8d550c}.cfBody{overflow:auto;overscroll-behavior:contain;padding:0 18px;min-height:72px}
+.cfRow{display:grid;grid-template-columns:1fr 1fr 56px;align-items:center;gap:12px;padding:12px 0;border-top:1px solid #e1e9ef;overflow-wrap:anywhere;line-height:1.65}
+.cfRow>span{color:#53657c}.cfRow.pass>span{color:#03796e}.cfRow.fail>span{color:#a43419}
+.cfRow input{width:20px;height:20px;justify-self:center;accent-color:#067967;cursor:pointer}
+.cfDialog .cfApply{background:#066e62;color:#fff;border-color:#066e62}.cfName small{display:block;color:#586c82;font-size:12px}
+.cfPager{justify-content:center}.cfDialog footer>span{min-width:140px}.cfDialog button:disabled{opacity:.53}
+@media(max-height:540px){.cfDialog[open]{display:block;overflow:auto}.cfBody{max-height:40vh}}

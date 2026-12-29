@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';base-uri 'none';form-action 'none'">
+<title>两版图纸对比指南 · 采衡 3D</title>
+<style>
+:root{color-scheme:light;--ink:#172b3b;--muted:#50697a;--line:#dae4e9;--green:#087c72;--warm:#945716}
+*{box-sizing:border-box}
+body{margin:0;background:#f2f6f8;color:var(--ink);font:15px/1.72 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1030px;margin:30px auto 60px;background:white;box-shadow:0 5px 30px #152d3c0b;border-radius:10px;padding:34px 53px 46px;border-top:5px solid var(--green)}
+header{display:flex;justify-content:space-between;color:var(--green);font-size:13px;letter-spacing:.05em;font-weight:620}
+header span{color:var(--warm)}
+h1,h2,h3,p{margin:0}
+h1{font-size:32px;line-height:1.35;letter-spacing:.02em;margin-top:16px}
+h2{font-size:21px;line-height:1.4;margin:0 0 15px}
+h2 span{color:var(--green);font-size:15px;margin-right:12px}
+h3{font-size:16px;margin:12px 0 5px}
+p+p{margin-top:8px}
+strong,b{font-weight:620}
+a{color:#066c63;text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover{color:#07433d}
+nav,.intro,footer{color:var(--muted)}
+.intro{font-size:16px;margin:8px 0 19px}
+nav{display:flex;gap:8px 24px;flex-wrap:wrap;border-block:1px solid var(--line);padding:12px 0;font-size:14px}
+nav a{text-decoration:none;font-weight:560}
+section{padding:28px 0 23px;border-bottom:1px solid var(--line);scroll-margin:16px}
+.grid{display:grid;gap:24px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid h3{margin:0 0 5px;color:#275363}
+.grid p{color:var(--muted);font-size:14px}
+.flow{display:flex;align-items:center;gap:18px;padding:11px 14px;margin-bottom:18px;background:#f3f7f9;border-radius:5px;color:var(--muted)}
+.flow b{color:var(--green)}
+.flow b:first-child{color:var(--warm)}
+.flow em{font-style:normal;font-size:13px;margin-left:auto}
+table{width:100%;border-collapse:collapse;line-height:1.58;text-align:left;font-size:14px;overflow-wrap:anywhere}
+th,td{padding:9px 12px;vertical-align:top;border-bottom:1px solid var(--line)}
+th{color:#3e5967;font-size:13px;background:#f1f6f8}
+td:first-child{min-width:123px;font-weight:570;color:#245261}
+tr:last-child td{border-bottom:0}
+aside,blockquote{margin:16px 0 0;padding:12px 16px;color:#1c504b;background:#edf7f5;border-left:3px solid #148478;font-size:14px}
+aside.warn{background:#fff7e9;color:#7d4d17;border-color:#c58238}
+ul{padding-left:20px;margin:9px 0}
+li+li{margin-top:6px}
+.note{font-size:13.5px;color:var(--muted);margin-top:12px}
+kbd{display:inline-block;padding:0 5px;min-width:23px;border-radius:4px;border:1px solid #c6d4da;color:#244553;background:#f5f8fa;font:13px/1.55 system-ui;text-align:center}
+footer{font-size:13px;padding-top:17px;display:flex;justify-content:space-between;gap:16px}
+@media(max-width:740px){
+ main{padding:19px 17px;margin:0;border-radius:0}
+ .grid{grid-template-columns:1fr;gap:15px}
+ .flow{flex-wrap:wrap;gap:6px 12px}
+ .flow em{margin:0;flex-basis:100%}
+ h1{font-size:26px}
+ h2{font-size:19px}
+ section{padding-block:21px}
+ th,td{padding:8px 5px}
+ td:first-child{min-width:76px;width:24%}
+ table{font-size:13px}
+ footer{flex-direction:column;gap:5px}
+}
+@media print{
+ @page{size:A4;margin:14mm 13mm}
+ body,main{background:white;margin:0;padding:0;font-size:10pt;line-height:1.52;box-shadow:none;border:0}
+ nav,footer a{display:none}
+ h1{font-size:20pt;margin-top:7px}
+ h2{font-size:14pt;margin-bottom:8px}
+ h3,h2,tr,blockquote,aside{break-inside:avoid}
+ h2,h3{break-after:avoid}
+ section{padding:14px 0}
+ table,.intro,.grid p,.note,aside,blockquote,.flow em,li{font-size:9pt}
+ th,td{padding:5px 7px}
+ .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+ .flow{padding:6px;margin-bottom:8px}
+ aside,blockquote{margin-top:8px;padding:8px 10px}
+ #values{break-before:page}
+}
+</style>
+</head>
+<body id="top">
+<main>
+<header>采衡 3D　/　采购操作指南<span>内部评审</span></header>
+<h1>两版图纸对比</h1>
+<p class="intro">供应商以图纸变更为由提出调价时，先查哪一件动了、证据在哪里，再问实际会增加哪些工序或费用。</p>
+<nav aria-label="指南目录">
+<a href="#start">打开两版图</a><a href="#pair">确认对应</a><a href="#view">看图与回选</a><a href="#values">读懂数值</a><a href="#ask">调价追问</a><a href="#save">内部留存</a><a href="#stock">三图核料</a>
+</nav>
+<section id="start">
+<h2><span>01</span>选两张图，先找改动位置</h2>
+<div class="flow"><b style="color:#ae4b10">旧版 · 参考图</b><span>→</span><b style="color:#006c93">新版 · 当前图</b><em>清单差值取新版减旧版，百分比以旧版为基数</em></div>
+<div class="grid">
+<div><h3>选择两版</h3><p>点「改版」或按 <kbd>V</kbd>。分别选择本机 STEP、STP 或自包含 GLB 文件，也可一次拖入两份。确认先后顺序，点 ⇄ 可交换。每份 GLB 需单独核实单位。</p></div>
+<div><h3>确定范围</h3><p>「用主视图」会纳入当前已载入的全部零件，包括隐藏件。爆炸、剖切和放大不影响原始位置。已有局部选读时先查范围。文件在本机处理，关闭对比保留原来的主视图。</p></div>
+<div><h3>开始对比</h3><p>默认把旧版旋转、平移到新版，保留原始尺寸、左右手性。两图使用同一工程基准，且要核查孔位、整体偏移或装配移动时，可直接选「图纸原位」。</p></div>
+</div>
+<h3>先确认套合，再看颜色</h3>
+<p>系统尝试多种方向，按两边表面的贴合程度选择并细调。展开「对齐依据与范围」可查旋转、平移与抽样误差。在对称件、重复阵列、短薄片或共有表面较少时，先看侧耳、孔距和方向标记。套合可信度仅描述几何拟合情况。若方向不合适，检查单位、选择范围，或按原位核对。</p>
+<table><thead><tr><th>要做的事</th><th>操作</th></tr></thead><tbody>
+<tr><td>找到内部改动</td><td>「叠合」默认开启「透视差异」。橙色指旧版表面，蓝色指新版表面，灰色指其余表面。想看实际遮挡时关掉透视，筛查深腔时勾选「只看差异」。左右拖动旋转，右键平移，滚轮缩放，双击复位。</td></tr>
+<tr><td>逐处查改动</td><td>点模型旁的编号或右侧区域，自动放大到峰值附近。箭头切换上一处、下一处，圆环标出峰值位置。聚焦时另一版差异淡显。相邻采样点会归到同一区域，列表按峰值排序。编号只优先显示能放下的前 12 处，可从右侧继续逐项查看。</td></tr>
+<tr><td>看清前后关系</td><td>「并排」联动两侧相机。「滑动」用下方滑杆移动分界。也可以单独点旧版、新版。点击表面时，区分当前点到另一版网格最近处的距离与整片区域的峰值。并排时十字线联动，滚轮在鼠标位置缩放。位移分量按新减旧计算。改孔、圆角、相邻薄壁处的最近点可能在另一特征上，须再核基准与特征身份。透视时优先读取差异面，可能在外壁后方。核对型材时可将选点送到「查毛坯」查看沿挤压方向的材料区间。</td></tr>
+<tr><td>回到零件</td><td>放大某处后点「在零件清单定位」，查峰值件的图号、体积、包络和配对情况。清单保留原图坐标，中心偏移与套合后的表面距离分别显示。点击「单件自动对齐」可单独对齐选中的两个零件，返回整体对齐可检查相对位置。</td></tr>
+<tr><td>调整灵敏度</td><td>三维图默认阈值 0.1 mm。输入新值点「更新」，使用已算好的距离重绘，保持当前对齐变换。左侧着色和右侧区域同时刷新。零件清单的「核对条件」可另行设置。</td></tr>
+</tbody></table>
+<aside class="warn"><strong>表面偏差是双向的无符号距离。</strong> 以顶点和三角面重心到对侧最近表面取样，任一采样点超过阈值就为整个三角面着色。表中面积只加总重心超阈的面片。粗网格会放大着色范围，也可能漏掉孔、窄槽、微小倒角。颜色无法直接换算增减料体积。请按受控图复核尺寸、公差和真实工艺变更。</aside>
+<p class="note">为控制内存，两版合计最多 100 万三角面、300 万顶点、3,000 个零件实例。超出时可查「零件清单」并对齐单件，或按分总成拆分文件。一个单件对仍需满足上限。主视图可以沿用已加载的 Creo 几何，两个选图框直接接受 STEP、STP 和 GLB。</p>
+</section>
+<section id="pair">
+<h2><span>02</span>先确认是同一件，再看差异</h2>
+<aside class="warn"><b>核齐载入范围。</b> 两图任一侧是 STEP 选读、Creo 选件转入或有跳过的空网格，记录和导出会标明范围，未配对件先列「对应待核」。例如旧图有 5 件，新图只选读 1 件，另外 4 件可能未载入。先按完整原图、装配位号和变更单查证，再手动确认增减。外部裁剪过的文件可能没有范围标记，请另核完整性。</aside>
+<p>在「零件清单」中打开筛选中的「待对应」。用图号、名称、装配路径、材料或 <b>#编号</b> 缩小范围。编号只在当前导入的图内有效。表中一条已配对记录代表两边各一件，未配对记录每件各占一条。</p>
+<table>
+<thead><tr><th>看到的信号</th><th>怎么处理</th></tr></thead>
+<tbody>
+<tr><td>已配成一对</td><td>点行查看对应依据。「较强」「一般」说明身份依据的强弱。工具优先用文件指纹、唯一的名称与路径等信息，也会参考图号前缀、原位和相近量测。名称前缀仍需按图号表核实。</td></tr>
+<tr><td>同名或改名</td><td>展开「查找…件并人工对应」，点候选预览两侧读数与局部外形。核对图号和装配位号后点「确认为同一件」。候选默认显示前 10 条，可继续搜索。配错时点「解除对应」，或立即撤销上一步人工操作。</td></tr>
+<tr><td>左右件或图号冲突</td><td>即使体积和外尺寸完全相同，明确的左右标记相反或图号不同也需人工核对。请先看配合面、接口朝向和分总成位号，避免把换手件误判为一次改名。</td></tr>
+<tr><td>仅当前 / 仅参考</td><td>先查改名、换位、漏导、组件拆分及合并，再按变更单分别确认新增或移除。点击「撤回单边确认」可重新配对。一拆多或多合一需另列对应关系，勿强行凑成一对。</td></tr>
+<tr><td>证据不足</td><td>点行查看具体原因。缺材料、缺面、曲面、开口或多组体积不一致时，先补齐原图或证据。一个条目可有多种信号，分类筛选只列主类，按信号文字搜索可找到兼有其他差异的项目。</td></tr>
+</tbody>
+</table>
+<aside>示例　四个同名定位销同时换了安装位置，几何尺寸也相同。先调出带位号的装配图，再逐件配对。导入顺序、距离最近或体积相同都不足以单独证明身份。</aside>
+</section>
+<section id="view">
+<h2><span>03</span>看局部外形，回模型核实</h2>
+<p>在清单内点「查看局部 3D」可用简易的双件视图。橙色是参考件，青绿色是当前件。拖动同步旋转，滚轮缩放，双击复位。键盘聚焦画面后也可用方向键、<kbd>+</kbd>、<kbd>−</kbd> 和 <kbd>Home</kbd>。</p>
+<ul>
+<li><b>并排</b>将两件分别居中，保持同一缩放比例。先辨认左右件、孔槽与连接特征。</li>
+<li><b>同坐标</b>按原装配坐标叠图，便于查位置变化。<b>居中叠图</b>去掉包络中心偏移，保留各自方向。颜色叠加只辅助观察，不能给出偏差值。</li>
+<li>新版使用主视图时，可以勾选多个当前件后点「回选模型」，或直接点「回选当前件」。勾选会跨页、跨筛选保留。「勾选筛选内当前件」覆盖结果的全部页。返回模型后可按 <kbd>F</kbd> 放大选中范围，再量尺寸、剖切或查零件树。</li>
+</ul>
+<p class="note">小屏可在「对照清单」和「当前条目」之间切换。没有局部 3D 时，仍可查看数值和原始依据。</p>
+</section>
+<section id="values">
+<h2><span>04</span>分清体积、包络与位置</h2>
+<p>展开「查看网格和实体原始读数」。在每件内部，分别核对可用的闭合网格体积、实体积分和原图校验值，单位均为 mm³。表中的对照量换算为 cm³，1 cm³ 等于 1,000 mm³。</p>
+<aside class="warn"><b>体积交叉核对</b>　按「网格 / 积分」「积分 / 原图」「网格 / 原图」计算前项减后项再除以后项的相对差。任一组绝对值超过 2% 即暂停该件体积比较。此规则只筛查数据一致性，与产品公差分开。</aside>
+<p class="note">虚构示例　网格为 100 cm³，积分为 99.5 cm³，原图为 96 cm³。虽然网格与积分相差约 0.50%，网格与原图相差约 4.17%，仍须暂缓计量。应核对文件版本、校验值来源、导入完整性和薄壁截面。</p>
+<table>
+<thead><tr><th>量测项</th><th>可用依据与边界</th></tr></thead>
+<tbody>
+<tr><td>体积</td><td>本机 STEP 明确为实体时须取得有效积分并通过独立网格复核。Creo 原件若仅有可靠闭合网格，可用网格估算，已有原图校验值时也要核对。用配套 STEP 补充的积分会单独标明。只有两侧都有合格积分才按积分比较。其他可比较组合统一使用两侧网格。</td></tr>
+<tr><td>无有效体积</td><td>曲面、缺面、导入面数变化、开口或退化网格等情况会暂停比较。原图校验值单独存在时不能替代几何。过大的单件可能只核包络。空缺读数显示「—」，不得按零处理。</td></tr>
+<tr><td>外尺寸与中心</td><td>沿原装配 X、Y、Z 轴取包络，中心取包络中心。方向改变会影响包络，局部外形改变也能引起中心偏移。矩阵姿态差可能来自导出基准变化。表面积和轮廓信号来自网格，仅供定位复核。</td></tr>
+<tr><td>共同平移</td><td>至少 3 对量测接近的零件中，至少 3 对且占 80% 以上有共同平移时会提示。先确认换了坐标原点，再勾选扣除。只调整中心偏移量和相关分类，原位坐标、原始差向量与同坐标叠图仍保留。</td></tr>
+<tr><td>材料标注</td><td>只对照原图的材料文字。相同牌号仍要核对状态、颜色和表面处理。没有材料时需补受控规格，不能从着色推断材料或重量。</td></tr>
+</tbody>
+</table>
+<p class="note">「核对条件」默认尺寸与中心阈值为 0.1 mm，网格相对量阈值为 1%，网格体积还需超过 0.01 mm³ 的绝对差。实体积分差按 0.01 mm³、参考积分的 0.01% 和两侧积分估计误差之和取较大值筛查。以上条件都不能替代产品验收标准。</p>
+</section>
+<section id="ask">
+<h2><span>05</span>请供应商把变化落到报价依据</h2>
+<p>点开条目查看针对该件的采购追问。把图号、版本、位号和批量补齐后，可按实际情况选用以下问题。</p>
+<blockquote>请在受控图上圈出本轮变更面。按相同数量与交付范围并列新旧毛坯规格、投料、余料抵扣、节拍、良率和检验工时。请单列修模、夹具、检具及试样费用，说明有无摊入件价，并注明税费、运费和生效批次。</blockquote>
+<blockquote>请提供切换前后的零件对应表、首件检验项目和样件计划。旧版在库、在途与在制品分别有多少，可以沿用、返工或报废多少，费用由谁承担？请附审批依据及切换日期。</blockquote>
+<p class="note">未见显著差异仍可能有孔位、螺纹、公差、膜厚或外观等级变化。形状相近、净体积相同或读数通过交叉核对，都不能证明两件可互换。</p>
+</section>
+<section id="save">
+<h2><span>06</span>留存内部核对表</h2>
+<p>三维页的「导出差异明细 CSV」保留两版图名、对齐矩阵、筛查阈值、两侧面积及各区域峰值件和坐标，坐标以新版为准。清单页的「导出 CSV」和「打印版 HTML」按当前搜索与分类导出全部结果页。复选框只控制回选范围。文件可能包含图名、零件名、装配路径和材料信息，仅供内部复核。打印时打开下载的 HTML，再用浏览器打印。</p>
+<p>核对在本机运行。关闭窗口会释放本次单独载入的两版三维数据，在当前图会话中保留数值、人工对应和可用的最近一张参考件缩略图。重新选择同一文件且指纹、导入条件和实例信息一致时，可继续查看局部三维。切换主图、释放对照或退出程序会清空本次核对，请提前导出。</p>
+</section>
+<section id="stock">
+<h2><span>07</span>三图核料 · 同一根原坯能否沿用</h2>
+<p>先对齐旧版与新版。每图只选一个完整零件，或在零件清单中选一对并点「单件自动对齐」。两版都使用设计坐标时可选「图纸原位」。检查安装面、轴、侧耳和孔位后，点「三图核料」。切换对齐方式时需重新载入毛坯。</p>
+<h3>第三张图从哪里来</h3>
+<p><b>「旧版反推」是试算。</b>沿所选轴合并整件投影，保留贯通空腔，按指定外扩、内收、首端和尾端加长生成等截面直料。投影下限保留全部贯通空腔，四项预留归零。「按要求预留」把设定的四项要求用于生成试坯。旧版反推未考虑分流模、最小孔壁、焊合线和表处，不能凭历史估重推断供方用料。贯孔需后钻时可切换全部补实，部分补实请导入实际截面实体。</p>
+<p><b>「导入原坯 STEP」读取供方图。</b>也可把一份 .stp 或 .step 拖到核料页，限 24 MB、12 万三角面以内的单实体等截面直料。系统校验首尾、侧壁、中间截面和体积，并在 24 个正交姿态中筛查可用于等截面的方向。按旧版外框居中，优先减少旧版投影包络缺料，再比较余量需求。同一位置用于核对新版。多个方向等效时请用装夹基准复核。</p>
+<p>「调整毛坯」可换挤压轴。需要时更改供方轴、转角和 U/V/轴向偏移，点「重新核料」。角度绕料轴从 U 转向 V 为正。供方图与成品同基准时，选择同成品轴、图纸同坐标原位，清零偏移。居中试排不会搜索全部任意角度、偏心位置和装夹方案。</p>
+<h3>先分清缺成品材料和缺工艺余量</h3>
+<table><thead><tr><th>图上结果</th><th>怎样复核</th></tr></thead><tbody>
+<tr><td>红色缺料</td><td>成品投影有部分落入毛坯外侧或坯料空腔，或端面超过料长。负值的绝对值是该点需要补回的材料距离。点区域编号可看位置与对应料边坐标，局部缺口最多列前 40 个。截面缺料面积只统计横截面，两端短料另计。</td></tr>
+<tr><td>黄色余量不足</td><td>成品可覆盖的部位仍须核对工艺要求。外形、内腔是单边值。若整根毛坯无通腔且覆盖成品投影，内腔显示「实料」，须核后加工，不把到毛坯外缘的距离算作孔壁余量。首端接近轴向坐标下限，尾端接近上限，独立判断。测得 0.10 mm、要求 0.20 mm 时还差 0.10 mm。可修改要求，按回车复算。</td></tr>
+<tr><td>绿色达到</td><td>仅对当前几何、姿态与试设值有效。加工公差、型材弯扭、锯切精度、刀具可达性和装夹长度要另外确认。</td></tr>
+</tbody></table>
+<p>三维引线标记取样点，虚线指向被遮挡的一侧。端面上的红、黄线是全长投影的风险范围。点引线标签或右侧余量表可放大，双击复位。全长投影和剖切均可滚轮缩放、拖动平移。</p>
+<h3>按位置查本次新增了什么</h3>
+<p>展开「截面缺料」，分别看成品缺料和仅缺工艺余量。系统对同一毛坯、同一基准下的两组区域求交集和双向差集，分为「两版同处」「新增」「旧版独有」。即使总面积没变，移到另一侧的缺口也会计入新增。点带箭头的面积，在全长投影中定位紫红轮廓。若有余量不足转为成品缺料或反向变化，另列重合面积，不重复相加。</p>
+<p>投影只说明横截面位置。两版同处缺料时，系统在较大的重合区取一条轴线检查实际缺料区间。样点有差异时继续查附近位置，样点相同也不能排除别处有变化。首尾按端面余量另列，不能把投影面积乘以全长当作缺料体积。</p>
+<h3>点变化处，沿挤压轴查材料</h3>
+<p>在「三维差异」点选一处后切到核料，或直接点叠合图上的成品表面、全长投影或剖面。下方的两项坐标使用新版图纸坐标系。需要精确复查时可改数值并按回车。以 Y 向挤压为例，固定 X、Z 后，横条分别给出旧版、新版、毛坯沿 Y 的有料区间。条中断开表示中间无料。点新增或移除区间可剖切到该段中点，点「三维定位」可回到模型查看。</p>
+<p>成品区间通过轴线与三角面相交取得。轴线压在侧壁、相切或交点无法配对时不推断缺料，可以换点或明确选择相邻点。相邻点在横向两个坐标上各试移 0.05 mm，优先显示能看到增减的有效位置，复制时会保留原取点坐标。</p>
+<p>「联动剖切」同时截取两版与毛坯，蓝色表示这一截面新增，橙色表示移除。未取点时，尺寸标注优先取通过横向第二坐标零点的最长新增段。取点后只标穿过该点的连续差异段。横向新增宽度、沿轴增加长度、剖面净增面积和单边加工余量各有含义。局部增加的材料可能已在原等截面直料内。</p>
+<h3>公差与弯扭怎样影响余量</h3>
+<p>先按名义图纸核对，再展开「公差与弯扭」。各项填单侧不利上限，0 代表未计。若图纸给了全公差带、每米弯曲量或每米扭角，请按实际基准、定尺和工艺要求换算后再填。输入框不会改动毛坯，也不会改变名义缺料区。</p>
+<p>截面扣减量取轮廓内退、√(U² + V²)、最大弯曲偏移和 2R sin(θ/2) 之和。U、V 为两向定位误差上限，R 为毛坯定位中心到轮廓的最大半径，θ 为该段相对定位截面的最大扭拧角。该估计假定各截面绕同一名义轴旋转，外缘缩入与腔孔扩出的不利变化均不超过所填轮廓值。首尾分别扣轴向定位上限和本端短切上限。</p>
+<p class="note">名义余量减去上述扣减量，得到输入条件下的保守下界。各项极值可能无法同时出现，负下界只提示风险。若名义投影已缺料或临界，局部最深缺口只有采样估计，暂停推算截面下界。端面斜切、局部变形、夹紧回弹和刀具可达性须另核。</p>
+<h3>保留依据，核对历史估重</h3>
+<p>反推试坯只能试算。导入 STEP 后先按来图几何初筛，可在「毛坯尺寸与定位」记录来图图号、版次和装夹基准，在「要求余量」与「公差与弯扭」分别填写工艺和偏差依据。录入资料不会自动验证文件受控状态或实际供货。展开「两版数据与核对依据」可查缺哪些资料。</p>
+<p>核历史估重时，填写旧版每件毛坯的参考克重、材料密度与来源。所选方向的等截面直料零余量下限约为旧版全长投影面积（mm²）× 旧版轴向长度（mm）× 密度（g/cm³）÷ 1000。保留所有投影通腔，不计锯缝。参考值低于下限时，先核方向、版次、料型、密度与称重口径。重量达到下限仍须查局部缺料。换轴后不自动套用原方向的对照。</p>
+<p>按网格计算的缺料深度为局部采样估计，极窄缺口与圆弧受网格精度影响。小于 0.00005 mm 的间距变化用于抑制数值噪声，小于 0.0001 mm² 的区域不单独定位归因。界面小数位不能作验收公差。</p>
+<p>若旧版也缺料，先核原坯和基准。请供应商在原图上标明位置、缺料尺寸、实测截面与所需余量，说明移位、改下料、改装夹和改模的可行性。「复制核对」可留存两版参数、资料依据、当前取点及剖面结果。文本含图名和坐标，对外前请核对内容。</p>
+<p>「核对图」可预览、复制当前三维视角、全长投影或联动剖切，也可保存为本机 PNG，保留图上标注、正在核对的版本、名义余量和依据提示。点选材料后也会列出该点的沿轴材料区间。隐藏图层仍参与计算。图片省去文件名、历史估重、手填依据原文，几何与尺寸本身仍属内部资料。试坯推算不能替代供方原坯图。</p>
+</section>
+<footer><span>采衡 3D　/　差异线索须按受控图纸与变更单复核，定价及放行另行审批。</span><a href="#top">返回顶部 ↑</a></footer>
+</main>
+</body>
+</html>

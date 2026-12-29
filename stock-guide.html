@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>采衡 3D · 毛坯摆向与投料比较</title>
+<link rel="icon" href="assets/brand.svg">
+<script defer src="stock-guide.js"></script>
+<style>
+:root{--ink:#172b3b;--muted:#526978;--accent:#08776c;--line:#dce6eb}
+*{box-sizing:border-box}body{margin:0;background:#f3f6f8;color:var(--ink);font:15px/1.75 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:980px;margin:auto;background:white;padding:clamp(18px,5vw,45px)}
+h1,h2,h3,p,ul,ol,figure{margin:0}p,ul,ol{margin-top:8px}li{margin:5px 0}ul,ol{padding-left:1.55em}
+nav,nav b,.range,dl div,.legend{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+nav{font-size:14px}nav b{font-size:16px;margin-right:auto}a{color:var(--accent);text-underline-offset:4px;text-decoration-color:#99c5be}
+header{margin:23px 0;padding:24px 28px;background:#193a48;color:#fff;border-radius:12px}
+header small{color:#9cdbd1;letter-spacing:.07em}header p{color:#dae8eb}
+h1{font-size:clamp(24px,3vw,31px);line-height:1.4;margin:5px 0}
+h2{font-size:20px;line-height:1.4;padding-top:23px;margin:26px 0 12px;border-top:1px solid var(--line)}
+h2 span{color:var(--accent);margin-right:12px}h3{font-size:16px}
+.demo{border:1px solid var(--line);overflow:hidden;display:grid;grid-template-columns:42fr 58fr;border-radius:12px}
+figure{background:#f5f8fa;padding:12px;display:grid;align-content:center}
+svg{display:block;width:100%;max-width:340px;margin:auto}
+.legend{font-size:12px;justify-content:center;color:var(--muted);gap:18px}
+.legend span:before{content:"";display:inline-block;width:12px;height:10px;background:#6699ab;margin-right:5px;border-radius:2px}
+.legend span:last-child:before{background:#f6dab4;border:1px solid #bb7126}
+.inputs{padding:20px 24px;font-size:14px;align-self:center}
+.range{margin:14px 0 8px;font-size:14px;color:#33525e;gap:7px}
+.range input{flex:1;min-width:80px;accent-color:var(--accent);cursor:pointer}
+.range output{min-width:45px;text-align:right;color:var(--accent);font-weight:700;font-size:20px}
+dl{margin:12px 0}dl div{justify-content:space-between;gap:7px;padding:8px 0;border-top:1px solid #e3eaee}
+dt{color:var(--muted)}dd{margin:0;font-weight:610}.highlight{color:var(--accent);font-size:16px}
+.muted,small{font-size:12px;color:var(--muted)}aside{padding:13px 18px;margin:15px 0;border-radius:7px;color:#28554f;background:#edf7f4;font-size:14px}
+.warn{color:#834709;background:#fff5e7}
+table{border-collapse:collapse;width:100%;font-size:14px}td,th{padding:9px 10px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}th{background:#f3f7f8}td:first-child{font-weight:600;white-space:nowrap}
+footer{border-top:1px solid var(--line);margin-top:26px;padding-top:16px;color:var(--muted);font-size:13px}
+@media(max-width:700px){.demo{grid-template-columns:1fr}nav b{width:100%}header,.inputs{padding:16px}td,th{padding:8px 5px}svg{max-width:280px}}
+@media print{main{padding:0}body{background:white}nav a,.range input{display:none}h2{break-after:avoid}tr,.demo,aside{break-inside:avoid}header,header small,header p{color:var(--ink);background:white;padding:0}}
+</style>
+</head>
+<body><main>
+<nav><b><img src="assets/brand.svg" width="27" height="27" alt="">采衡 3D　/　毛坯摆向</b>
+<a href="guide.html">看图指南</a><a href="procurement-guide.html">采购测算说明</a></nav>
+<header><small>单件核价 · CNC 加工</small>
+<h1>换个摆向，要多买多少材料？</h1>
+<p>装配中斜放的零件，按世界坐标取长宽高会把周围的空隙也包进去。先比较几种摆向，再让供应商确认实际备料规格、装夹面和加工路线。</p></header>
+<div class="demo">
+<figure>
+<svg viewBox="0 0 310 305" role="img" aria-label="同一块长方形板旋转时，外侧矩形包络随装配方向改变">
+<defs><pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M0 20V0H20" stroke="#d8e3e7" fill="none"/></pattern></defs>
+<rect x="6" y="6" width="298" height="290" fill="url(#grid)"/>
+<g transform="translate(155 151)">
+<rect id="envelope" x="-113.137" y="-113.137" width="226.274" height="226.274" rx=".5" fill="#f4d29c" fill-opacity=".48" stroke="#b76a1c" stroke-width="1.7" stroke-dasharray="6 3"/>
+<g id="plate" transform="rotate(-45)">
+<rect x="-120" y="-40" width="240" height="80" fill="#6494a7" stroke="#31596a" stroke-width="1.7"/>
+<path d="M-106 -22H106M-106 -26V-18M106 -26V-18" stroke="#d6f3f5" fill="none"/>
+<text x="0" y="11" text-anchor="middle" font-size="15" fill="#fff">60 × 20 mm</text>
+</g>
+</g>
+<path d="M20 234V281H67M16 239L20 234 24 239M62 277L67 281 62 285" stroke="#617784" stroke-width="1.5" fill="none"/>
+<g font-size="11" fill="#445e6d"><text x="16" y="229">Y</text><text x="71" y="285">X</text></g>
+</svg>
+<figcaption class="legend"><span>零件</span><span>装配矩形坯</span></figcaption>
+</figure>
+<div class="inputs"><h3>拖动角度，观察同一零件的包络变化</h3>
+<p>示例板长 60、宽 20、厚 10 mm。假设密度为 2.70 g/cm³，未税料价为 22 元/kg。</p>
+<label class="range">装配角度<input type="range" min="0" max="90" step="1" value="45" id="angle"><output id="degrees" for="angle">45°</output></label>
+<dl aria-live="polite">
+<div><dt>装配时 X × Y</dt><dd id="xy">56.569 × 56.569 mm</dd></div>
+<div><dt>装配矩形坯</dt><dd id="gross">32 cm³ · 86.4 g</dd></div>
+<div><dt>沿板边摆正</dt><dd>12 cm³ · 32.4 g</dd></div>
+<div><dt>摆正后少投料</dt><dd class="highlight" id="difference">54 g · 62.5%</dd></div>
+<div><dt>未税材料费差额</dt><dd id="cost">1.188 元/件</dd></div>
+</dl>
+<p class="muted">示例采用理想几何，仅在水平面内旋转。为说明方向影响，忽略加工余量、规格进位、锯缝、排样和损耗。</p></div>
+</div>
+
+<h2><span>01</span>选单件，比较矩形坯和圆棒</h2>
+<ol>
+<li>选择一个零件，从采购面板打开「毛坯摆向」。计算使用零件在装配中的原始位置。爆炸图、剖切和视图缩放不会改变数值。</li>
+<li>「方案对比」把装配 XYZ 基准、同类用料较少的候选和已指定的方向放在一起。切换「矩形坯」或「圆棒」查看其他摆法。表中百分比相对同余量、同进位设置的装配矩形坯计算，负数表示少投料。</li>
+<li>点击一行，在左侧叠加查看零件和毛坯。拖动旋转，右键平移，滚轮缩放。「沿轴」从端部看横截面，「侧视」检查长度和突出部。可关闭毛坯叠加来辨认零件本身。</li>
+<li>有固定装夹面时点「点面定轴」，再点预览中的平面。曲面取的是局部三角面法向。也可以先旋转到所需视角后点「沿视线」，或直接在 X、Y、Z 三栏输入非零向量。若打开时有活动剖面，会列入其法向作为候选方向。</li>
+</ol>
+<aside><b>用料少只是一项依据。</b> 例如，圆棒能包住零件不等于可直接车削。还要确认偏心、型腔、键槽、偏置装夹、刀具可达性、基准余量和供应商备料习惯。</aside>
+
+<h2><span>02</span>先留余量，再按规格进位</h2>
+<table><thead><tr><th>设置</th><th>矩形坯</th><th>圆棒</th></tr></thead>
+<tbody>
+<tr><td>侧面每侧</td><td>U 和 V 各加两倍单边余量。</td><td>给半径加单边余量，直径增加两倍。</td></tr>
+<tr><td>端面每端</td><td>W 加两倍端面余量。</td><td>沿棒轴的长度加两倍端面余量。</td></tr>
+<tr><td>横向进位</td><td>分别向上取整 U 和 V。</td><td>向上取整直径。</td></tr>
+<tr><td>长度进位</td><td colspan="2">沿 W 方向向上取整长度。默认步长 0.001 mm，可根据供应商可供规格单独调整。</td></tr>
+</tbody></table>
+<p>例如，网格包络为 Ø20 × 100 mm，径向每侧留 0.5 mm，两端各留 1 mm，得到 Ø21 × 102 mm。如横向每 2 mm 进位，长度每 5 mm 进位，则投料按 Ø22 × 105 mm 计算。进位产生的增量也会计入材料费。</p>
+<aside class="warn"><b>留意临界尺寸。</b> 机器计算末位的微小波动不会直接跨档。若网格实际需要 Ø22.0000005 mm，按 1 mm 进位会得到 Ø23 mm。界面提示跨档时，可切换到 0.001 mm 查看 Ø22.001 mm 的测算，并对照原始 CAD 与材料尺寸公差。进位只是规则，实际供货尺寸需单独确认。</aside>
+
+<h2><span>03</span>看清材料费的计算范围</h2>
+<ul>
+<li>矩形坯体积为 U × V × W。圆棒体积为 π × 直径² × 长度 ÷ 4。尺寸单位为 mm，体积除以 1,000 后用 cm³ 显示。</li>
+<li>单件投料 kg 为毛坯体积 cm³ × 密度 g/cm³ ÷ 1,000。未税材料费按单件投料乘未税元/kg 计算。两种形态暂用相同密度和单价，若棒材与板料价格不同需分别询价。</li>
+<li>净材利用率为采购面板中的单件净体积除以毛坯体积。净体积不可用时，只比较毛坯。缺密度或单价时，对应的重量或金额不显示。</li>
+<li>点「带入 CNC 试算」应用当前方案。采购面板会另计指定的损耗、良率、机时、模具和其他费用。请避免把已留的切损再次计入。材料费差额不能直接作为整件报价的降幅。</li>
+</ul>
+
+<h2><span>04</span>结果能说明什么</h2>
+<p>方向候选来自世界坐标轴、局部轴、形状主轴、主要面法向、近似平行的棱边和多组侧壁方向。指定 W 后，在垂直 W 的投影平面内寻找较紧的矩形或包围圆。只比较有限候选，不能保证全局最小体积。</p>
+<p>大网格可能抽样选择方向，轻量预览也可能只画部分三角面。最终尺寸会按该件全部顶点重新计算。带入试算和恢复底稿时，会核对坐标系、尺寸、余量与实际覆盖。闭合曲面在网格中被折线近似，真实圆弧、倒角和细小凸台仍可能超出网格，尤其要留意零余量方案。</p>
+<p>部分设备无法启动后台计算时，程序会减少候选，必要时只显示装配基准。单件超过 350 万个位置顶点或 350 万个三角面时，请降低导入精度或分件测算。关键报价尺寸应按受控图纸和供应商工艺核实。</p>
+<footer>建议请供应商在报价中列明坯料形态、采购规格、开料方向、每端余量、可用余料、材料牌号和未税单价，确保双方采用同一计价范围。</footer>
+</main></body></html>

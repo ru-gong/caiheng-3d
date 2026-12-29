@@ -1,0 +1,67 @@
+<!DOCTYPE html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>采衡 3D ｜ 从看图到询价</title><link rel="icon" href="assets/brand.svg">
+<style>
+:root{--teal:#08766c;--line:#dbe5e9}*{box-sizing:border-box}body{font:15px/1.8 system-ui,"Microsoft YaHei",sans-serif;margin:0;color:#1a3140;background:#f3f6f7}main{max-width:1080px;margin:auto;padding:20px}a{color:var(--teal);text-underline-offset:4px;text-decoration-color:#8cbab0}nav,header,.links{display:flex;align-items:center;flex-wrap:wrap;gap:8px 20px}nav{padding:0 0 18px;font-size:14px}nav b{margin-right:auto;color:#254859;display:flex;align-items:center;gap:8px;font-size:17px}h1,h2,h3,p{margin:0}header{background:#193a48;color:white;padding:28px 34px;border-radius:14px;justify-content:space-between}header>div{flex:1}header img{border-radius:8px;height:169px;max-width:100%;object-fit:cover}header small{color:#8fddd1;letter-spacing:.08em}h1{font-size:clamp(25px,3vw,34px);line-height:1.4;margin:9px 0 10px}header p{color:#d8e7ec;min-width:240px}section{background:white;border:1px solid var(--line);margin:16px 0;border-radius:12px;padding:22px 28px}h2{font-size:21px;margin-bottom:12px}h2 span{color:var(--teal);font-size:16px;font-weight:550;margin-right:16px}h3{color:var(--teal);font-size:16px;margin:15px 0 5px}p{margin:6px 0}aside{border-left:3px solid #e7a74b;padding:12px 18px;background:#fff7eb;color:#734917;margin-top:18px}table{border-spacing:0;width:100%}td,th{text-align:left;padding:10px 6px;border-bottom:1px solid var(--line);vertical-align:top}td:first-child{width:24%;font-weight:600}th{font-size:13px;color:#526678}kbd{border:1px solid #c9d7dc;background:#f6f9fa;border-radius:5px;padding:2px 6px;font:600 13px system-ui;white-space:nowrap}footer{font-size:13px;padding:6px 0 30px;color:#607680}figure{margin:15px 0}figure img{width:100%;border-radius:8px;border:1px solid var(--line)}figcaption{font-size:13px;color:#607580}.cols{display:grid;grid-template-columns:1fr 1fr;gap:8px 24px}.links{padding:12px 0 0}.links a{font-weight:600}summary{cursor:pointer;color:var(--teal);font-weight:600}
+@media(max-width:740px){main{padding:10px}section,header{padding:15px}header img{display:none}.cols{display:block}td:first-child{width:30%}body{font-size:14px}}
+@media print{body{background:white;font-size:11pt}header{color:black;background:white}header p,header small{color:black}main{padding:0}section{padding:0;border:0}td,figure,h3{break-inside:avoid}nav{display:none}a{color:inherit}}
+</style>
+<main>
+<nav><b><img width="28" src="assets/brand.svg" alt="">采衡 3D</b><a href="平台与图纸说明.html">启动与 Creo</a><a href="procurement-guide.html">测算依据</a><a href="supplier-guide.html">工艺询价单</a><a href="THIRD-PARTY.html">第三方许可</a></nav>
+<header><div><small>采衡 3D 通用版　/　采购工程</small><h1>从查看装配到核对报价</h1><p>用教学模组练习选件、测孔距与检查装配，再打开自己的图纸核对工艺、材料和报价。</p></div><img src="assets/sample.jpg" alt="教学驱动模组"></header>
+<section><h2><span>01</span>第一次打开</h2>
+<p><b>从教学装配开始</b>　打开「DM-86 驱动模组」，用<a href="view-guide.html#assembly">装配清单</a>核对 32 个位置。点选任意零件，切换「3D 外观」和「工程看图」检查外形和边线。两种模式共用视角、选件、剖面和爆炸位置。</p>
+<p><b>首次部署</b>　按源码目录的 README 准备本地依赖。查看和导入图纸可用浏览器模式。大图选读、STEP 原件面积与体积复核、两件曲面间隙复核还需要构建并运行本机内核。<a href="平台与图纸说明.html">查看启动方法</a></p>
+<p><a href="view-guide.html"><b>看图与配合检查</b></a>　按 <kbd>/</kbd> 找零件，<kbd>D</kbd> 看安装位置，<kbd>J</kbd> 查相邻件。</p>
+<p><b>要找哪个功能，直接按 <kbd>⌘ K</kbd> 或 <kbd>Ctrl K</kbd> 搜中文。</b> 试试“剖切”“测厚”“铝价”“吨位”“阳极氧化”。只选两件时，列表会优先显示原位最短距离。</p>
+<table><tr><th>手上的任务</th><th>推荐顺序</th></tr>
+<tr><td>供应商等着看图</td><td><a href="step-guide.html">大图选读</a> 或 <a href="creo-guide.html">原件目录</a> → 穿透找件 <kbd>Q</kbd> → 选中放大 <kbd>F</kbd> → 演示 <kbd>P</kbd></td></tr>
+<tr><td>质疑用量</td><td><a href="quality-guide.html">验图 K</a> → <a href="interference-guide.html">重叠抽查</a> → <a href="properties-guide.html">STEP 实体复核</a> → <a href="bom-guide.html">核对 BOM 用量 L</a></td></tr>
+<tr><td>旧毛坯能否沿用</td><td>改版 V → 前后两版成品 → <a href="revision-guide.html#stock">三图核料</a> → 导入原坯 STEP → 核对装夹、缺料和四项余量</td></tr>
+<tr><td>讨论改模、干涉</td><td><a href="revision-guide.html">改版 V</a> → <a href="clearance-guide.html">两件最近处 J</a> → <a href="section-guide.html">任意截面 S</a> → <a href="properties-guide.html#gap">增厚与公差余量</a></td></tr>
+<tr><td>拆供应商报价</td><td><a href="station-guide.html">型材截面</a>、<a href="cutlist-guide.html">定尺排料</a>、<a href="stock-guide.html">毛坯摆向</a>、<a href="press-guide.html">机台与穴数</a>、<a href="coating-guide.html">表处询价</a>、<a href="repricing-guide.html">原料调价</a></td></tr>
+<tr><td>向多家询价</td><td><a href="rfq-guide.html">生成询价 HTML 并回收 JSON</a> → <a href="offer-guide.html">比较同一批量的方案 R</a> → 内部保存评审底稿</td></tr></table>
+<p>保持启动窗口开启，使用支持 WebGL 2 的新版 Edge、Chrome 或 Safari 打开窗口显示的本机网址。完成部署后，日常看图无需联网或安装 CAD 软件。</p>
+<p>点<b>打开图纸</b>，也可把一份 STP、STEP 或自包含的静态 GLB 拖进窗口。点上方图纸名，检查包络、解析用时、单位和未显示的空记录。STEP 按文件声明换算毫米，外部 GLB 默认为米，旧版毫米文件要先改单位并用已知尺寸复核。</p>
+<p>在本机内核模式下，<a href="step-guide.html#branch">大型 STEP 可以按需打开</a>。先选装配或实体，等着色完成再测量。超过 640 MiB 自动进入选读，原图上限 2 GiB。在个人电脑打开后点击图纸名，勾选保留 STEP 网格并点“保存设置”，立即将本图按当前精度加入<b>本机快开</b>。下次仍选原文件，以同一文件、精度、本机地址、浏览器和用户配置为准。最多 3 份、合计 300 MB。共用电脑请关闭并清除缓存。关闭开关不会删除已有网格。</p>
+<aside><a href="creo-guide.html">Creo 原件</a>可直接读 .prt.7 或 .asm.3 等保存文件。整机请开目录，核对选定版本、装配依赖和原件位置。部分文件能显示可旋转的边线、曲面或闭合网格，符合条件的件可转入主图。还可补选同名 STEP，先核版本与坐标。<a href="平台与图纸说明.html">查看导出方法</a></aside></section>
+<section><h2><span>02</span>找到内部件，拆开讲清楚</h2><p>点「穿透选取」，在装配上单击。鼠标移到候选行，内层件会透过外壳高亮，移出列表即可取消预览。点击候选行确认，按 F 单独查看。</p>
+<table><tr><th>想做什么</th><th>操作</th></tr>
+<tr><td>找到外壳后的转子</td><td>用内置驱动模组练习。按 <kbd>Q</kbd>，点机壳中间，按由近到远的列表选 R03 转子。周边会转为透明，左侧树自动展开并高亮。按 <kbd>G</kbd> 恢复不透明。</td></tr>
+<tr><td>让几件一起放大</td><td>逐个单击模型或树行可追加和取消。勾选整组、<kbd>Shift</kbd> 连选区间，或搜索后全选结果。按 <kbd>F</kbd> 隔离并放大这些零件，继续勾选会重新取景。再按 <kbd>F</kbd> 返回原来的可见状态。双击零件只看一件。</td></tr>
+<tr><td>找到重复件</td><td>清空选择，看右侧「快速查看」。同名件集中在一行，点名称只看代表件，点右侧数量一起放大已载入的同名实例。可按大件或同名数量切换。请核对图号、版本和隐藏项。</td></tr><tr><td>整理无名零件</td><td>先勾选，再点树底部的“归组”。给单件设内部别名，或将多件归为同一个采购组。下次配合原图载入底稿，可用别名搜索，按分组选择、隐藏和放大。</td></tr>
+<tr><td>对照工序</td><td><kbd>H</kbd> 隐藏所选，<kbd>Shift H</kbd> 恢复全部。右键可选同名件。<kbd>E</kbd> 一键爆炸，拖动比例，切换装配分组、轴向或逐层拆开。爆炸是几何示意，装配顺序和干涉需另审。</td></tr>
+<tr><td>旋转与显示</td><td>左键围绕产品中心旋转，右键平移，滚轮向指针位置缩放。放大长件时绕可见轴段，近看细节时绕可见局部。平移后旋转仍保留偏心构图。<kbd>空格</kbd> 适配，<kbd>0</kbd> 等轴，<kbd>Esc</kbd> 逐级退出。按 <kbd>O</kbd> 切换正交投影，可配合前、右、顶视图看孔位和对齐关系。带边着色菜单可切换按件分色、图纸原色、线框或轻量模式。小屏工具栏可横向滑动。</td></tr></table>
+<div class="cols"><figure><img loading="lazy" src="assets/through.jpg" alt="穿透后树与转子对应"><figcaption>穿透选择 R03 后的透视定位</figcaption></figure><figure><img loading="lazy" src="assets/exploded.jpg" alt="驱动模组爆炸图"><figcaption>螺钉、法兰与端盖的相对位置</figcaption></figure></div>
+<p>如果原图导出时已丢失结构和零件名，查看器只能显示原有层级、实体或网格编号。多块网格可能属于同一个零件，同名也可能是不同规格。</p></section>
+<section><h2><span>03</span>量尺寸与任意剖面</h2><p>按 M 后，鼠标悬停到几何上，先看高亮区域和提示。点类测量可限定为面上、圆心、线段或顶点。点标注旁的 × 或记录中的「删除」只移除一项。「清空测量」包括隐藏与二维记录，临时不想看可取消勾选。<a href="section-guide.html">剖切面板</a>的「重置当前位置和角度」只调整当前截面。</p>
+<p>在概览点 H01 壳体，按 <kbd>M</kbd>。选“圆径测量”，点前端四角的小孔边缘，示例直径约 5.3 mm。换“圆心距”再点同一端面两个相邻小孔，圆心距应约 64 mm。若点在不同深度，标注会包含轴向差，平行孔的轴线距在明细中另列。无法自动识别圆时，在同一圆周上分散取三点。</p>
+<div class="cols"><figure><img src="assets/ortho.jpg" loading="lazy" alt="正交投影量孔距"><figcaption>切到正交视图核对后加工孔位。</figcaption></figure><figure><img src="assets/scan.jpg" loading="lazy" alt="扫描壳体圆边"><figcaption>圆边按直径归类。点两根轴直接标孔距。</figcaption></figure></div><p>隔离 H01 后也可直接点<b>扫描圆边</b>。点直径组会高亮这组圆边，选“标直径”，或者依次点两根轴量中心距。H01 的 4 个角孔两端各有圆边，所以 Ø 5.3 mm 组会列出 8 边、4 轴。可下载 CSV 对照 CNC 工序。识别结果包含内圈、外圆和台阶，分组按显示直径保留两位小数，轴线偏移小于 0.03 mm 且夹角小于 0.08° 时近似合并。中断圆、低精度多边形、贴合面会漏检。切削工步、螺纹、方向和公差仍需核图。</p>
+<p>“法向厚度”沿所点三角面法向查对侧，适合封闭实体。圆角、薄壁和复合壳要换角度或剖面复核。还可量平行面距、点到面、两面夹角、三点角度、坐标和外形。智能吸附开启时按住 Alt 可自由取点。</p>
+<p><kbd>X</kbd> <kbd>Y</kbd> <kbd>Z</kbd> 直接中剖，<kbd>S</kbd> 进入剖切面板。点“新建截面”再改位置或角度可保留上一张。可用选中件中心、拾取平面、三点定面及方位角 / 仰角建斜剖面。调反向能看另一侧。</p>
+<p>点<b>二维截面测量</b>，按零件筛选，滚轮缩放，沿交线取两点，或量局部 U、V 分量。保存 SVG 可保留二维标注。截面积按可见件逐件累加，跨件重叠重复计算。开口或复杂交线需核实。原位配合测量要先收拢爆炸图。</p>
+<figure><img loading="lazy" src="assets/cut.jpg" alt="多色剖切与截面管理"><figcaption>教学模型可切换多张截面，用于解释内部位置关系。</figcaption></figure></section>
+<section><h2><span>04</span>从几何量到询价条件</h2><p>点「工艺对比 ↓」，选「＋ 添加工艺」即可保留现有方案并试算另一种。先核对净重和投料，再按缺项提示补原料价。型材外形余量、内腔余量均按单边输入，首尾加长和锯缝单算。收到新图后，按 V <a href="revision-guide.html">自动对齐两版图纸</a>，逐处放大差异。</p>
+<p>先确认材料牌号与密度。右侧“测算”按所选件同材试算，默认参数只是示例。混材用 <kbd>B</kbd> 打开<b>材料清单</b>，逐件或批量赋材。两个面板的参数独立保存，未赋材或无可信重量的项目不计入合计。手填体积、重量请在备注中写明版本和依据。</p>
+<table><tr><th>工艺</th><th>优先核对</th></tr>
+<tr><td>挤压型材</td><td>选择 H01，工艺切到挤压型材。点<a href="extrusion-guide.html">三维试坯</a>，用正投影叠合全长材料，切换后钻孔。核对毛料截面、米重、下料长度、锯缝、头尾损耗及加工去料。带孔成品净重可能低于实际投料。</td></tr>
+<tr><td>压铸与注塑</td><td>设置开模方向，检查投影与孔洞、穴数、流道及溢流比例、压力和安全系数。估算锁模力单位 tf。用“拔模角初筛”定位小斜度面，请模厂确认分型线、纹理、斜顶、滑块和侧抽。机台还需核实注射量、模厚、拉杆间距与开模行程。</td></tr>
+<tr><td>CNC 与钣金</td><td>轴向包络不等于最小毛坯。按夹持与余量校正 CNC 坯料，检查去料率。钣金填展开尺寸和实厚，另核排版、折弯扣除、毛刺和外观保护。</td></tr>
+<tr><td>拆价</td><td>统一税费、币种、数量与交付条件后输入料价、利用率、良率、周期、工时费、后加工及模具摊销。用“价格敏感项”找优先求证的成本。空白费用未计，不能把试算小计当作完整报价。</td></tr></table>
+<div class="cols"><figure><img loading="lazy" src="assets/materials.jpg" alt="两种材料的分别计重"><figcaption>示例给转子和轴分别赋材，合计来自未舍入数值。</figcaption></figure><figure><img loading="lazy" src="assets/draft.jpg" alt="前端法兰的拔模角初筛"><figcaption>法兰的示例开模方向，不代表工艺已经确定。</figcaption></figure></div>
+<aside>所有网格结果用于比选和追问。严公差、体积与模具选型须复核受控原图、材料数据及供应商方案。压铸与注塑参数不可直接套用。<a href="procurement-guide.html">查看计算口径与来源</a></aside>
+<div class="links"><a href="supplier-guide.html">打开五类工艺的询价问题与验收证据清单 →</a></div></section>
+<section><h2><span>05</span>用示例件走一遍</h2><p>先试一组重复件。清空选择，在「快速查看」点「同名多」，点接触针旁边的 × 5，再点「返回整机」。返回后仍保留选件。清空再开始下一组。</p><div class="cols"><figure><img loading="lazy" src="assets/quick-counts.jpg" alt="按同名数量排序"><figcaption>同名件数量可直接点击</figcaption></figure><figure><img loading="lazy" src="assets/quick-five.jpg" alt="五件合并取景"><figcaption>按原位置一起查看</figcaption></figure></div>
+<p>打开「更多图纸 → DM-86 驱动模组」。清空选择，在树里勾选 H01 和 H02，按 <kbd>F</kbd> 放大。按 <kbd>J</kbd> 核对原位网格间隙。若已启用本机内核，也可以复核 STEP 曲面间距，在「原件面积与体积」中取得表处询价用的复核面积。</p>
+<div class="cols"><figure><img loading="lazy" src="assets/step-shell.jpg" alt="壳体与端盖原位复核"><figcaption><a href="properties-guide.html#gap">两件间隙和表处厚度</a></figcaption></figure><figure><img loading="lazy" src="assets/coated.jpg" alt="表面范围与计价"><figcaption><a href="properties-guide.html#quote">最低批费怎样影响报价</a></figcaption></figure></div>
+<p>改为单选 H01。按 <kbd>⌘ / Ctrl K</kbd> 搜“型材”，核对挤压方向和不同位置的截面，再核毛料、定尺和余料。比较加工费前，先澄清每吨价格、每米重量和实际投料的关系。</p>
+<div class="cols"><figure><img loading="lazy" src="assets/station-rod.jpg" alt="沿轴核对截面"><figcaption><a href="station-guide.html">沿轴对照不同截面</a></figcaption></figure><figure><img loading="lazy" src="assets/cuts-100.jpg" alt="定尺锯切"><figcaption><a href="cutlist-guide.html">核对下料和尾料</a></figcaption></figure></div><p>如果供方提出铝价上涨，在「测算 → 原料调价」点「试用示例」。核对两期价格与废料归属，比较材料净变化和供方提出的调价。原料调价请另存内部 HTML，数据不写入评审底稿。</p><figure><img loading="lazy" src="assets/repricing-demo.jpg" alt="原料价差、废料抵扣和供方要求"><figcaption><a href="repricing-guide.html">虚构算例 · 供方要求每组涨 1 元，材料变动解释 0.82 元，余下 0.18 元的依据是什么？</a></figcaption></figure>
+</section><section><h2><span>06</span>供应商讲图和外发范围</h2>
+<p>先用 <kbd>F</kbd> 隔离沟通范围，隐藏无关标注。<kbd>N</kbd> 点图放置批注，或在「导出 → 批注与历史底稿」记录当前视图。填写要求、待验证风险、负责人和反馈，必要时选“纳入供应商版”。<kbd>P</kbd> 进入演示会锁定当前可见件，隐藏侧栏、悬浮件名和内部标记。可旋转、切换投影，未剖切时还能按 E 爆炸。演示仍展示画面上的尺寸，退出后能访问整机。需限制交付范围时，请按下表核对导出内容。</p>
+<table><tr><th>导出物</th><th>内容与用途</th></tr>
+<tr><td>供应商澄清单</td><td>只包含明确勾选的记录、图号和批量、文字、视图截图、尺寸及工艺假设。自动排除独立财务字段，不含三维模型。请预览检查图中背景、图号、所有文字与反馈，再决定是否外发。</td></tr>
+<tr><td>供应商答复</td><td>保存同版内部底稿。供应商在独立澄清单中逐项填写并下载答复 JSON，自行回传。你打开相同底稿，在「导出 → 批注与历史底稿」中点“导入供应商答复”，检查来源、条目与内容，确认后只追加到内部记录。更改图号、批量、问题正文或外发范围可能导致旧回复无法匹配，保留发出时的底稿。回复不会自动关闭风险，也不会出现在下一份供应商版。</td></tr>
+<tr><td>所选零件交互讲图</td><td>可旋转、爆炸、剖切的独立 HTML。默认零件匿名，最多 500 件、合计 80 万三角面。<b>完整的选件网格可提取</b>，包括截面背后的部分。勾选「同时导出」后也包含隐藏选件。只在允许提供三维几何时使用。</td></tr>
+<tr><td><a href="light-glb-guide.html">轻量 GLB</a></td><td>默认导出已选且可见的完整几何。允许接收方离线旋转和量测。匿名编号仍会暴露外形和装配位置。</td></tr><tr><td><a href="rfq-guide.html">询价单 / 报价回执</a></td><td>在方案比价中另行登记公开要求。逐家确认回执来源与报价单位，避免把供方报价或内部测算转给其他厂家。</td></tr><tr><td>内部评审 / 底稿</td><td>含内部试算与批注。HTML 便于阅读打印。JSON 保存相机、选择、测量、截面、材料清单和试算设置，不包含原始 CAD 文件。先打开同一份图纸和解析精度，再载入 JSON。请在切换与关闭前下载保存，并确认文件已写入。</td></tr>
+<tr><td>CSV / PNG / SVG</td><td>可导出选件清单或当前可见清单。材料 CSV 含备注，需按内部记录处理。PNG 包含当前三维视图和测量标注。SVG 对应网格剖面交线，仅供核对。</td></tr></table></section>
+<footer>内置 DM-86 为虚构的教学装配，材料、价格及工艺均为演示假设。部署后可在本机离线运行，访问外部参考资料需要联网。</footer>
+</main></html>

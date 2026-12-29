@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>采衡 3D · 启动与 Creo 看图说明</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#172b3b;background:#f4f7f9;font:15px/1.8 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+main{max-width:850px;margin:32px auto;padding:38px 46px;background:#fff;border:1px solid #dfe6eb;border-radius:16px}
+header{border-bottom:1px solid #dfe6eb;padding-bottom:22px}small{color:#087c72;font-weight:650;letter-spacing:1.2px}
+h1{font-size:27px;line-height:1.4;margin:10px 0 8px}h2{font-size:19px;line-height:1.4;margin:27px 0 10px}
+p{margin:7px 0}a{color:#087c72;text-underline-offset:3px}li{padding-left:4px;margin-bottom:7px}ul,ol{padding-left:22px;margin-top:8px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:8px 0 14px;background:#f4f7f9;padding:12px;border-radius:6px}
+code{font-size:13px}footer,header p{font-size:13px;color:#637583}footer{margin-top:28px;padding-top:18px;border-top:1px solid #dfe6eb}
+@media(max-width:600px){main{padding:22px;margin:0;border:0;border-radius:0}h1{font-size:23px}}
+</style>
+<main>
+<header><small>采衡 3D 通用版 / 本地使用</small><h1>从源码启动，打开自己的图纸</h1>
+<p>首次启动显示虚构的 DM-86 驱动模组。点击「打开图纸」或拖入一份 STEP、STP 或自包含 GLB。可随时从图纸菜单重新打开示例。</p></header>
+<h2>第一次运行</h2>
+<p>在源码根目录打开终端，使用 Python 3.8 或更高版本准备依赖。Windows 可把以下命令的 <code>python3</code> 换为 <code>py -3</code>。第一次获取依赖需要联网，也可使用 README 中的离线归档方式。</p>
+<pre><code>python3 tools/prepare.py
+python3 launcher/serve.py</code></pre>
+<p>静态模式可直接在浏览器打开教学模型和本机图纸。完整的 STEP 加速、按需选读和原件几何复核需要本机引擎。在源码根目录参阅 <code>native/BUILD.md</code> 安装编译环境。构建后请用以下命令启动。</p>
+<pre><code>python3 launcher/start.py</code></pre>
+<p>保留终端窗口，用支持 WebGL 2 的桌面浏览器打开窗口显示的地址。服务仅监听本机，首选 <code>127.0.0.1:8712</code>。端口占用时以实际输出为准。按 Ctrl+C 停止。请勿直接双击 index.html。</p>
+<h2>查看装配</h2>
+<p>在「3D 外观」和「工程看图」间切换可保留当前视角与选择。点「快速检查」打开当前装配清单，按零件名、装配路径或 #编号定位。以已载入范围为准，按需选读时清单只列出当前子集。按 J 可查一个零件的相邻件，或测量已选两件的表面距离。</p>
+<p><a href="./guide.html">完整操作指南</a>　<a href="./view-guide.html">测量与配合</a>　<a href="./THIRD-PARTY.html">第三方许可</a></p>
+<h2>打开 Creo 原件和对应图纸</h2>
+<p>支持识别 <code>.prt</code>、<code>.asm</code> 及带保存序号的原件，如 <code>bracket.prt.7</code>。可读取部分保存信息与装配结构，解析可支持的原件边线、表面和显示网格。装配请直接打开目录，核对引用、坐标、保存序号和未展开成员。检查通过的闭合件可转入主图。<a href="./creo-guide.html">原件操作与限制</a></p><p>原件解析依赖文件内实际存在的保存数据，无法重建全部特征、约束、简化表示和设计意图。关键核价请优先补足同版单文件 STEP、受控尺寸图和材料规格。<a href="./step-guide.html">打开大型 STEP</a></p>
+<ol>
+<li>在 Creo Parametric 中打开目标零件或装配，确认版本、单位、装配表示、成员和抑制状态。选择「文件 → 另存为 → 保存副本」，文件类型选 STEP。</li>
+<li>优先使用 AP242 或 AP214，包含实体几何。装配请将「导出装配为」设为「单一文件」，让所有成员几何保存在一个文件内。请保留零件名称和装配结构。</li>
+<li>在查看器中直接导入导出件，或将 <code>bracket.prt.7</code> 与 <code>bracket.stp</code> 一同拖入。也支持 <code>bracket.prt.7.step</code> 和同名 GLB。配对只核对文件名，使用前务必核实导出件版本及单位。</li>
+</ol>
+<p>带数字的保存序号表示文件迭代，不能据此判断正式发布状态。没有读到成员记录时，不能推断装配缺件。目录内同名文件的数量也不能替代装机清单。</p>
+<h2>如果启动遇到问题</h2>
+<p>检查当前目录下的 <code>index.html</code>、<code>assets</code>、<code>vendor</code> 和 <code>launcher</code>。执行 <code>python3 tools/prepare.py --check</code> 可检查前端依赖。出现空白页面时请检查浏览器的 WebGL 2 与硬件加速设置。共享电脑请在图纸设置中清除快开缓存。</p>
+<footer>PTC 官方资料（阅读链接需联网）　<a href="https://support.ptc.com/help/creo/creo_pma/r2027/chinese_cn/data_exchange/interface/File_Structure_List_on_Export_Step_Menu.html" target="_blank" rel="noopener noreferrer">装配 STEP 导出的文件结构</a>　<a href="https://support.ptc.com/help/creo/creo_pma/r2027/usascii/fundamentals/fundamentals/About_Saving_Files.html" target="_blank" rel="noopener noreferrer">文件迭代与保存原件</a>。</footer>
+</main>
+</html>

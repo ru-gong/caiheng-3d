@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>从成品还原挤压毛坯 · 采衡 3D</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f8f9;color:#1a3242;font:15px/1.8 system-ui,"PingFang SC",sans-serif}main{width:min(920px,94%);margin:36px auto;padding:4% 5%;background:white;border:1px solid #dce6e9;border-radius:16px}nav,small{font-size:13px;color:#526b77}a{color:#00766b;text-underline-offset:3px}h1,h2{line-height:1.4}h1{font-size:29px;letter-spacing:-.4px}h2{font-size:19px;margin-top:32px}section{background:#f2f7f7;border-radius:10px;padding:16px 20px}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}td,th{padding:10px 8px;border-bottom:1px solid #e2eaed;text-align:left;vertical-align:top}td:first-child{width:25%;font-weight:600}b{color:#00766b}aside{padding:12px 15px;background:#fff7e8;color:#7c4b0b;border-left:3px solid #d79236}li+li{margin-top:6px}svg{width:100%;height:auto;display:block;background:#f6f9fa;border-radius:12px;margin:16px 0}text{font:15px system-ui;fill:#344f60;text-anchor:middle}footer{border-top:1px solid #dce6e9;padding-top:18px;margin-top:28px;font-size:13px}@media print{body,main{background:white;margin:0;border:none;padding:0}h2{break-after:avoid}tr,svg,section{break-inside:avoid}}
+</style>
+<main><nav><a href="guide.html">采衡 3D</a>　/　<a href="procurement-guide.html">采购测算</a>　/　挤压型材</nav>
+<h1>一根型材，要买多少铝？</h1>
+<p>先找挤压方向，再把整件沿这个方向看过去。对于直线等截面型材，只要某个位置在长度方向上还有材料，原坯在这个位置就要有料。保留开口槽、内腔和加强筋，检查哪些孔要后钻。</p>
+<svg viewBox="0 0 710 193" role="img" aria-label="空心件局部开窗与通长贯孔的区别"><defs>
+<path id="tube" d="M0 0H130V95H0Z M14 14V81H116V14Z M65 13H75V27H65Z" fill-rule="evenodd"/>
+</defs>
+<g fill="#148377">
+<path transform="translate(49 26)" d="M0 0H130V95H0Z M14 14V81H116V14H75V27H65V14H14Z M-1 31H15V62H-1Z" fill-rule="evenodd"/>
+<path transform="translate(290 26)" d="M0 0H130V95H0Z M14 14V81H116V14H75V27H65V14H14Z" fill-rule="evenodd"/>
+<path transform="translate(530 26)" d="M0 0H130V95H0Z M14 14V81H116V14H75V27H65V14H14Z" fill-rule="evenodd"/></g>
+<path d="M48 57H65V88H48Z" fill="#f6f9fa"/><path d="M530 57h14v31h-14Z" fill="#e6a545"/>
+<path d="M210 74h49m-9 -8 9 8-9 8m210-8h40m-9-8 9 8-9 8" fill="none" stroke="#8fa3af" stroke-width="2"/>
+<g><text x="114" y="158">局部切口</text><text x="355" y="158">另一位置的完好管壁</text><text x="595" y="158">全长叠合，补回金色区</text></g></svg>
+<aside>绿色轮廓对应几何覆盖下限。它依赖图纸、单位、轴向与网格精度。挤压模口、芯头强度、分流焊合、拉伸矫直、加工面及公差需要工程和供方确认。折弯、焊接件、压铸件及装配体不适用这套倒推。</aside>
+<h2>在图上复核</h2>
+<ol><li>单选一个成品，点「挤压毛坯」或选择「挤压型材」。自动模式粗算三个正交方向的等截面体积，优先推荐耗料较少的方向。短切片常沿厚度方向挤出。斜放件用「自定」输入方向向量。</li>
+<li>点截面图打开「三维对照与换料」。拖动旋转，滚轮缩放，滑动分界线看成品与试坯。切到「截面」，点编号或孔号补实后钻孔。「仅留最大孔」保留 1 号孔腔，补实其余全部孔腔。需要保留多个腔室时逐孔指定。孔腔按面积排序，最多列出前 30 个，未选孔腔保持贯通。开口槽如需后铣，须单独索取毛坯图核对。</li>
+<li>选「异形挤压」「同心圆管」或「实心圆棒」。异形截面按全长覆盖加补实，内筋可直接保留。普通圆管要整圈留足料，圆棒无内腔。换料型后会清除先前的截面覆盖、米重、挤压费和回收数据，须重新核价。</li>
+<li><b>外形余量和内腔余量分别填写，单位都是单边 mm。</b>外形沿外轮廓扩料，敞口槽会变窄。内腔只收小保留的贯通孔，选过补实的孔不会再加一次。小孔可能闭合，开口槽也可能封口，请对照金色新增区。只加工局部的面需要供方毛坯图。某一侧不留余量时填 0。首端、尾端加长只增加锯切长度，单刀锯缝另计投料。</li>
+<li>点「应用到当前零件」。供应商米重或实际截面二选一，覆盖重量核算，图形仍为试坯。低于覆盖下限会提示冲突并暂停计价。换轴会清除原截面、加长及回收数据。旧底稿里的统一单边余量会同时带入外形和内腔，数值不折半。原单项切损按一刀锯缝处理，请核对端面加长。</li>
+<li>有供应商 STEP 时点「用供应商毛坯 STEP 核对缺料」。选一份 24 MB 以内、单实体的等截面直料图，网格限 12 万面。默认外框居中，可旋转、平移、选择正负轴。红色提示成品所需材料缺失，橙色提示试坯补实或余量区缺料。长度单独判断。核对两图轴向与基准，找出侧耳、筋、孔边及止口的局部缺料。比较只在当前窗口进行，不会改写底稿或单价。还要用原图确认尺寸、公差和表面处理后要求。</li></ol>
+<section><b>同心管示例</b>　几何外径下限 50 mm，内径上限 20 mm。若外形每边加 0.25 mm、内腔每边加 1 mm，采购外径至少 50.5 mm，内径至多 18 mm。若采用外径 51 mm、内径 17 mm 的规格，按 51 和 17 直接算重量，余量已含在内。</section>
+<h2>重量和成本各自怎么算</h2>
+<table><tr><td>成品净重</td><td>净体积 cm³ × 密度 g/cm³。平均净截面和 25%、50%、75% 处的实切面积用于识别加工变化。</td></tr>
+<tr><td>几何试坯</td><td>对指定方向的网格三角面投影取并集，同一处只算一次。补实勾选孔后再加截面余量。投影用局部整数坐标，单个小于等于 0.00001 mm² 的碎片忽略。独立 2,048 方格采样偏差超过 1.5%、多块分离或闭合检查异常时暂停自动计价。1.5% 仅为数值筛查。</td></tr>
+<tr><td>同心圆料</td><td>以全长投影的外框中心为轴。外半径至少到达轮廓最远点，内孔半径至多到达最近边，先核筋顶。外径下限加两倍外形余量，内径上限减两倍内腔余量。轴心落在材料内时不能留同心通孔。实心棒只用外形余量。手填直径为采购尺寸，已经包含余量。计量截面 = π ×（外径² − 内径²）÷ 4。显示用多边形近似，未优化偏心装夹、刀具可达性及模具。换原坯前须核实工艺、供应规格与图面公差。</td></tr>
+<tr><td>型材米重</td><td>金属截面 mm² × 密度 g/cm³ ÷ 1,000，单位 kg/m。请核材质和状态。采购复核优先取同模号、同批已称重样段，扣除包装后用重量除以长度。</td></tr>
+<tr><td>锯切毛坯重</td><td>米重 ×（轴向成品跨度 + 首端加长 + 尾端加长），长度用 mm，重量得 g。切走的锯缝已离开坯件。</td></tr>
+<tr><td>单件投料</td><td>毛坯重 + 米重 × 一刀锯缝。按整批采购点<a href="cutlist-guide.html">定尺排料</a>，净长、两端总加长分列，排料按实际锯缝、头尾切除、余料、整支和起订量重新核算，勿把两套投料相加。</td></tr>
+<tr><td>加工与回收</td><td>加工去料 = 毛坯重 − 净重。可抵扣克重以实际能回款的加工屑为准，锯屑、尾料另核。未税试算按投料 kg ×（原料价 + 挤压费）− 可抵扣 kg × 回收价。若供方已报净料包干价，勿重复抵扣。</td></tr>
+<tr><td>预算与良率</td><td>净重 ÷ 预算收得率仅作对照，不重复放大投料。按投产件计的材料、挤压、机台及后加工合计除以成品良率，再加模具费 ÷ 合格品摊销量。实际报废环节、回收、税运、利润按报价边界核实。</td></tr></table>
+<h2>手算一遍</h2>
+<section>例　毛坯截面 250 mm²，密度 2.70，成品长 800 mm，两端各加 1 mm，锯缝 3 mm。<br>米重 <b>0.675 kg/m</b>　锯切毛坯 <b>541.35 g</b>　锯损 <b>2.025 g</b>　单件投料 <b>543.375 g</b>。<br>示例参数均可更改，余量和刀宽应依据工艺及现场记录。</section>
+<h2>询价要收齐的资料</h2>
+<p>模号与截面版次、合金状态、最大外接圆、最薄壁、分流焊合线、贯孔及后加工孔、挤出纹和外观面。再核端面基准、夹持与加工余量、截面及形位偏差、阳极后尺寸、同批实测米重、锯切排料和余料归属。端切、计费面积、模具和夹具单独列明。</p>
+<footer>工艺依据可查 <a href="https://aec.org/extrusion-design-tips" rel="noreferrer">美国铝挤压协会 AEC 的截面分类</a>、<a href="https://aec.org/cuttingforming" rel="noreferrer">切断和二次加工</a>、<a href="https://www.hydro.com/en/global/aluminium/products/extruded-profiles/services/custom-made-dies/" rel="noreferrer">Hydro 的模具设计说明</a>和<a href="https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=96115EDFF974DE6A1CFAFBEC31102FC4" rel="noreferrer">GB/T 14846-2014 铝及铝合金挤压型材尺寸偏差</a>。具体公差级别按订单和受控图约定。上述投影与试算方法属于本工具的工程估算。仅点开外部资料需联网。</footer>
+</main></html>

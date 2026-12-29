@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';base-uri 'none';form-action 'none'">
+<title>询价单与报价回收 · 采衡 3D</title>
+<style>
+:root{color-scheme:light;--ink:#172b3b;--sub:#506777;--line:#dce5ea;--green:#087c72}
+*{box-sizing:border-box}
+body{background:#f2f6f8;font:15px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);margin:0;font-variant-numeric:tabular-nums}
+main{max-width:990px;background:white;border-radius:10px;margin:32px auto 54px;border-top:5px solid var(--green);padding:33px 48px 41px;box-shadow:0 4px 26px #152d3c0a}
+header,footer,nav{display:flex;align-items:center;gap:10px 20px;flex-wrap:wrap;font-size:13px}
+header,footer{justify-content:space-between}
+header{font-weight:600;letter-spacing:.04em;color:var(--green)}
+header b{color:#955c1e}
+h1,h2,h3,p{margin:0}
+h1{font-size:30px;margin-top:14px;line-height:1.4}
+h2{font-size:21px;line-height:1.4;margin-bottom:13px}
+h2 span{color:var(--green);font-size:15px;margin-right:11px}
+p+p{margin-top:9px}
+strong,b{font-weight:620}
+nav{padding:10px 0;border-block:1px solid var(--line);font-size:14px;margin-top:22px}
+a{color:#087368;text-decoration:none}a:hover{text-decoration:underline}
+.lead{font-size:16px;color:var(--sub);margin:7px 0 20px}
+section{padding:24px 0;border-bottom:1px solid var(--line);scroll-margin:15px}
+p,li,th,td{overflow-wrap:anywhere}
+table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.58;text-align:left;margin-top:13px}
+th,td{padding:9px 11px;vertical-align:top;border-bottom:1px solid var(--line)}
+th{color:#3f5b6a;background:#f3f7f9;font-size:13px}
+td:first-child{color:#224956;font-weight:570;width:23%}tbody tr:last-child td{border-bottom:0}
+kbd{display:inline-block;min-width:23px;padding:0 5px;color:#244553;border:1px solid #ced9dd;background:#f6f8fa;border-radius:4px;font:13px/1.55 system-ui;text-align:center}
+ol,ul{padding-left:21px;margin:11px 0 0}li+li{margin-top:7px}li::marker{color:var(--green);font-weight:650}
+small,.note,footer{color:var(--sub);font-size:13px}.note{margin-top:10px}
+aside,blockquote{padding:12px 15px;background:#edf7f5;color:#24534f;border-left:3px solid #0c8a7b;margin:14px 0 0;font-size:14px}
+aside.warn{background:#fff6e8;color:#754917;border-color:#c58b43}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;background:#f3f8f9;border-radius:8px;padding:16px 19px}
+.grid h3{font-size:15px;margin-bottom:5px;color:#0a7367}
+.grid p{color:var(--sub);font-size:14px}
+footer{padding-top:17px}
+@media(max-width:700px){
+ main{margin:0;border-radius:0;padding:20px 16px}.grid{grid-template-columns:1fr;gap:13px}
+ h1{font-size:26px}h2{font-size:19px}section{padding-block:21px}
+ td:first-child{width:25%}td,th{padding:8px 6px;font-size:13px}
+}
+@media print{
+ @page{size:A4;margin:14mm}
+ body,main{background:white;margin:0;padding:0;border:0;box-shadow:none;font-size:10pt;line-height:1.55}
+ nav,footer a{display:none}h1{font-size:20pt}h2{font-size:14pt;margin-bottom:8px}
+ p,.lead,table,.grid p,aside,blockquote,li,.note{font-size:9.5pt}
+ h2,h3{break-after:avoid}aside,tr,blockquote,.grid{break-inside:avoid}
+ section{padding:13px 0}td,th{padding:6px 8px}
+ aside,blockquote{margin-top:8px;padding:9px 10px}#receive{break-before:page}
+}
+</style>
+</head>
+<body id="top"><main>
+<header>采衡 3D　/　采购操作指南<b>内部使用</b></header>
+<h1>生成询价单，回收供方报价</h1>
+<p class="lead">用一份公开范围向多家询价。供应商只需浏览器即可填写，回传的 JSON 可直接追加为待核方案。</p>
+<div class="grid">
+<div><h3>采购询价单 · HTML</h3><p>采购逐项核准后，单独交给相应供应商。每一轮用同一份文件。</p></div>
+<div><h3>报价回执 · JSON</h3><p>由供应商填写和下载，每个方案一份。含该厂的报价与原始说明。</p></div>
+<div><h3>评审底稿 · JSON</h3><p>采购自己保存，留存询价标识、内部记录和各家回执，严禁混发。</p></div>
+</div>
+<nav><a href="#issue">登记询价</a><a href="#fill">供方填报</a><a href="#receive">回收与追加</a><a href="#problems">退回与排查</a><a href="#keep">保存与追溯</a></nav>
+<section id="issue">
+<h2><span>01</span>采购先确认允许公开的范围</h2>
+<ol>
+<li>在模型选择一组实际采购对象，按 <kbd>R</kbd> 打开方案比价，核对比价组，再点「询价与回收」。演示组不开放外发功能。</li>
+<li>手写允许提供给本轮供方的规格、公开版次、每组计价单位、合格需求数量、交付范围、采购问题及北京时间截止点。问题可留空。图名、图纸、截图、历史报价和内部评审都不会自动带出。</li>
+<li>数量用空格或顿号分开，从小到大填 1 至 10 档正整数。订 1500 套请填 <b>1500</b>，不要填 1,500。两档请填 <b>1500、3000</b>。各档为独立整批需求。引用现有需求时，点「查看本组需求数量」，核对后再确认带入。</li>
+<li>点「生成外发预览」。逐项核对实际外发文件，特别留意复制进来的价格、联系人、供应商、项目代号或保密要求。空白比价组可单独勾选将本轮范围和前三个数量同步到内部比价组。若已有需求数量，只补范围，保留原需求。请在登记前确定内部计价范围，登记后更改会暂停收件。</li>
+<li>确认后点「登记并下载询价单 HTML」。核对下载目录，另存内部评审底稿。询价文件只在本机生成，交付和收件由双方按约定渠道完成。</li>
+</ol>
+<aside class="warn"><b>同版给多家，沿用同一轮。</b> 需要重下时选「回收报价 → 重下同版询价单」。新轮次会停收旧轮回执，先确认旧轮已收齐。若实际交付范围变更，应手写新版本并重新登记。</aside>
+<p class="note">虚构示例　每组为一套左、右支架及四颗紧固件。询价数量为 100、500、2,000 套，按每个数量单独报价和整批发货。请单列包装、运输、初样与检具费用，说明检具所有权、外观限度样和首件检验安排。</p>
+</section>
+<section id="fill">
+<h2><span>02</span>供方在本机填写</h2>
+<p>以下文字可用于向对方说明操作。实际文件、截止时间和传递渠道请按本轮确认。</p>
+<blockquote>请把询价单 HTML 下载到电脑，用支持 JavaScript 的浏览器打开，核对版次、计价单位和交付范围。请为每个方案填写独立编号，注明偏差和质量验证依据。最后点「核对填写内容」，确认后下载报价回执 JSON，将原始 JSON 单独交回。页面不会自动保存，关闭前请先检查下载文件。</blockquote>
+<ul>
+<li>阶梯起量先列出询价数量，供方可按实际政策修改。首阶须覆盖起订量，后续起量递增。按整包倍数向上取整后，整批采用达到的最高档单价。</li>
+<li>金额统一使用人民币、同一含税或未税口径。税率 13% 填 13，预计合格率 98% 填 98。另收运费时须确认对应税率。免费或已包含的包装、运费和打样费请明确填 0。</li>
+<li>模具、检具分别选择无费用、单列、已含或到量止摊。约定止摊时写明每个计价单位的内含摊额和累计止摊数量，避免同时另收总额。</li>
+<li>按交货量付费时需填预计合格率。样件和量产交期按自然日填，另写起算点。交期或其他条件随批量变化且无法在一张表表达时，请分方案提交。</li>
+</ul>
+</section>
+<section id="receive">
+<h2><span>03</span>采购核对回执后再追加</h2>
+<ol>
+<li>回到相同比价组。如果已退出程序，先打开原图并载入发出时的内部底稿。点「询价与回收 → 回收报价」，核对当前轮次，选择或拖入一份原始 JSON。</li>
+<li>先看供方原话、方案编号、凭证号、有效期、偏差、质量验证与风险。再看按询价数量试算的整批下单量和含税、未税首单金额。核实计价单位和本组交付边界。</li>
+<li>遇到同名、超时、交付偏差或价格异常时，请先查证。保留为单独方案时需额外确认。点「确认追加」只写入本组，旧报价仍保留。只有从未填写过的空白首位可作为第一份回执的位置。</li>
+<li>供方自报一致时，采购仍须在报价页手动确认范围。若供方明确提出偏差，会继续标示偏差。请对照正式报价、图纸和质量证据确认后再使用价差。</li>
+<li>确认回收后再次保存底稿。底稿含原始回执。供方页面在编辑后离开时会尝试提醒，部分浏览器可能不显示提醒。请先下载 JSON，核对文件存在再关闭。</li>
+</ol>
+<aside>询价标识只帮助对应轮次。文件本身不能证明发送人身份、签章、收件时间或报价真实性。请用既有业务渠道核对凭证和回复来源。</aside>
+</section>
+<section id="problems">
+<h2><span>04</span>回执被拦下时怎么处理</h2>
+<table>
+<thead><tr><th>提示</th><th>处理办法</th></tr></thead>
+<tbody>
+<tr><td>无对应询价</td><td>检查图纸版本、比价组和内部底稿。只有回执文件时，无法自动恢复原来的询价登记。</td></tr>
+<tr><td>内容或版本不一致</td><td>核查询价标识、版次、单位、阶梯需求、交付范围、问题及截止时间。旧轮已停止收件时，请供方按当前文件重新回复。</td></tr>
+<tr><td>登记后范围已改</td><td>本组内部规格与登记时不同。确认版本后，再从原底稿核收或发起新轮次，避免把旧版报价挂到新需求。</td></tr>
+<tr><td>编号或内容重复</td><td>先在「询价记录」查看是否已收件。同一供方修订报价时请使用独立编号并说明变动。仅更换编号的重复内容也会被拦下。</td></tr>
+<tr><td>旧轮回执仅存查</td><td>规格、版次、计价单位、交付范围或问题已变。请按本轮重新收件并选择本轮报价作基准。能核实旧编号仅用于不同范围的历史回执时，确认提醒后可在本轮沿用编号。新旧报价分开保存。</td></tr>
+<tr><td>字段缺失或格式错误</td><td>请使用供方页面生成的原始 JSON。不要改成 Excel、手改键名、重新编码或拼接回执。若供应商已有其他格式的表格，可回到比价页手工录入或使用「粘贴报价」。</td></tr>
+<tr><td>计算超限</td><td>核实是否把百分数填成小数、把百件价填成单价、把年度量填成单笔需求。未能核对的金额请保留原始报价另核。</td></tr>
+</tbody>
+</table>
+</section>
+<section id="keep">
+<h2><span>05</span>留存原始说明，内部文件分开保管</h2>
+<p>「询价记录」按轮次保留已登记的公开内容和已追加的供方原话。比价页后续修改或移除单个方案，原始回执仍在记录中。删除整组将同时删除该组询价历史。关闭程序、换图或整理记录前，请先保存新的内部评审底稿。</p>
+<p>调整已回收的阶梯、费用、税率、数量条件或交期后，试算标明「采购改值」。原先的「范围一致」会撤回，复核改动后再确认。旧底稿若含改过的回收报价，首次打开也可能需要重新核对。复制凭证文字不能取得原回执的关联，手填报价请填独立的凭证编号。</p>
+<p>若登记时内部范围留空，回到比价页的「范围与工艺」，点「带入本轮询价范围」。这会保留原始记录与需求数量。若已误填其他范围，请先留存原文，核对无误后清空范围再带入。实际版本或计价单位有变化时，请重新询价。</p>
+<p>比价表中保留回执自报的供方及方案编号。若手动改成其他身份，即使选择「范围一致」，回执也仅供存查。恢复原供方与编号后再核对。其他厂商或修订报价要另开方案并使用独立凭证。</p>
+<p>若误删本轮报价，点<b>询价记录 → 选择回执 → 预览恢复报价</b>，核对后恢复为待核方案。只恢复供方当时的原始内容，不恢复之后手工改过的字段。历史轮、当前范围已变或报价仍在列表的回执不能重复恢复。</p>
+<p>新登记的范围与上轮不同时，已有的“范围一致”将转为待核。旧回执保留原轮次和单位，暂停用新需求重算。若仅调整数量或截止时间，同口径历史报价仍可用于试算，需另核适用区间和有效期。</p>
+<p class="note">每组最多 12 份现行报价、24 轮询价及累计 48 份回执，每份回执最多 120 KB。单价和包装费最多 6 位小数，整批费用及税率最多 2 位小数。供应商收到的文件只应是已核准的询价单，切勿附上比价打印版、CSV、其他厂商回执或内部底稿。</p>
+</section>
+<footer><a href="./offer-guide.html">返回方案比价指南 ↗</a><a href="#top">返回顶部 ↑</a></footer>
+</main></body></html>

@@ -1,0 +1,40 @@
+# Generated locally by tools/prepare.py
+/vendor/occt/occt-import-js.js
+/vendor/occt/occt-import-js.wasm
+/vendor/three/examples/jsm/libs/draco/gltf/
+
+# Local builds and test environments
+.build/
+/launcher/viewer
+/launcher/viewer.exe
+/native/macos/
+/native/windows/
+/native/linux/
+node_modules/
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+*.log
+.env
+.env.*
+/dist/
+/release/
+
+# Keep working drawings and private reviews outside the source tree.
+*.glb
+*.gltf
+*.step
+*.stp
+!assets/drive.step
+*.prt
+*.prt.*
+*.asm
+*.asm.*
+*.xlsx
+*.csv
+*.zip
+*.tgz
+*.json
+!vendor/manifest.json
+!vendor/occt/manifest.json

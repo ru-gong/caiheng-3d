@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';base-uri 'none';form-action 'none'">
+<title>定尺排料 · 采衡 3D</title>
+<style>
+:root{color-scheme:light;--ink:#172b3b;--green:#087c72;--sub:#4e6372;--line:#dfe6eb;--soft:#f4f7f9}
+*{box-sizing:border-box}body{font:15px/1.73 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",Arial,sans-serif;margin:0;background:var(--soft);color:var(--ink);font-variant-numeric:tabular-nums}
+main{margin:28px auto 48px;padding:32px 45px 36px;max-width:980px;background:white;border-radius:12px;border-top:5px solid var(--green);box-shadow:0 6px 24px #1234400a}
+header,nav,footer{display:flex;align-items:center;flex-wrap:wrap;gap:8px 20px;font-size:13px;color:var(--sub)}
+header,footer{justify-content:space-between}nav{margin:18px 0 24px;padding:12px 0;border-block:1px solid var(--line)}a{color:var(--green);text-decoration:none}a:hover{text-decoration:underline}
+h1{font-size:28px;margin:18px 0 3px;letter-spacing:.01em;line-height:1.35}h2{font-size:20px;margin:27px 0 9px;line-height:1.4}h3{font-size:16px;margin:15px 0 4px}
+h2 span{color:var(--green);font-size:13px;margin-right:11px}p{margin:5px 0 11px;color:var(--sub)}li{margin:5px 0}strong{font-weight:650}
+ol,ul{padding-left:1.5em;margin:7px 0 14px}.note,.warn{padding:12px 16px;border-radius:6px;background:#eaf6f3;color:#195e56;font-size:14px}.warn{background:#fff6e6;color:#79501e}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:11px 0 15px}th,td{padding:8px 12px;vertical-align:top;text-align:left;border-bottom:1px solid var(--line)}th{background:var(--soft);font-weight:630}td:first-child{white-space:nowrap}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:20px}code{font:inherit;font-variant-numeric:tabular-nums;background:var(--soft);padding:2px 4px;border-radius:4px}
+.diagram{height:26px;display:flex;overflow:hidden;border-radius:5px;margin:13px 0 5px}.diagram i{box-shadow:inset -1px 0 #fff7}small{font-size:13px;color:var(--sub)}
+.totals{display:flex;flex-wrap:wrap;gap:9px 26px;padding:10px 0}.totals b{display:block;font-size:19px;color:var(--green)}
+footer{border-top:1px solid var(--line);padding-top:15px;margin-top:25px}.mini{font-size:14px}
+@media(max-width:665px){main{margin:0;padding:20px 16px;border-radius:0}.cols{grid-template-columns:1fr;gap:0}h1{font-size:23px}td,th{padding:7px 4px}td:first-child{white-space:normal}table{font-size:13px}}
+@media print{@page{margin:15mm}body{font-size:11pt;background:white}main{margin:0;max-width:none;border:0;box-shadow:none;padding:0}nav,footer a{display:none}h2,h3{break-after:avoid}tr,.note,.warn,.totals{break-inside:avoid}h2{margin-top:17px}th,td{padding:4px 6px}.diagram,th,.note,.warn{print-color-adjust:exact;-webkit-print-color-adjust:exact}.cols{display:block}}
+</style>
+</head>
+<body>
+<main id="top">
+<header><strong>采衡 3D　/　采购试算</strong><span>拉型材与棒料　·　内部核价</span></header>
+<h1>定尺排料，先分清耗料和采购量</h1>
+<p>同一种截面有多种长度时，把整批需求放在一起，试算需要切几支、买几支、余下多少。供应商按整支、米数或公斤起订时，可以直接核对采购差额。</p>
+<nav aria-label="本页目录"><a href="#start">开始排料</a><a href="#cut">锯缝与尾料</a><a href="#cost">采购口径</a><a href="#sample">虚构算例</a><a href="#proof">下界与局限</a><a href="#ask">询价核对</a></nav>
+
+<section id="start">
+<h2><span>01</span>从选件建立一个方案</h2>
+<ol>
+<li>在采购侧栏的型材或定向圆棒结果中打开<strong>定尺排料</strong>。新方案可带入当前选件的名称、轴向净长、两端总加长、米重和未税公斤价。侧栏锯缝不带入，按本批实际刀宽另填。已有方案保留上次编辑值，点<strong>核对带入值</strong>先看差异再替换。</li>
+<li>核对牌号、状态、截面和表面要求，填整支定尺及单刀锯缝。填各行<strong>成品净长、该批总件数</strong>。数量不会自动乘装配用量。行内加长留空沿用统一值，填 0 只取消这一行的加长。</li>
+<li>同截面不同长度可点<strong>添加长度</strong>。要带入另一个图件，先关闭排料页，在模型中选中它，重新打开，切换到原方案，点<strong>追加当前选件</strong>并确认。只带入名称与长度条件，件数需另填。原方案的米重、价格和锯切条件不变。</li>
+<li>可从表格复制下列三列或四列数据，列间用制表符。点<strong>粘贴表格</strong>，检查行数和件数再追加。重复行也计入需求，避免把已带入的图件再粘贴一次。</li>
+</ol>
+<table aria-label="可复制的虚构示例">
+<thead><tr><th>名称</th><th>净长 mm</th><th>件数</th><th>加长 mm</th></tr></thead>
+<tbody><tr><td>长边</td><td>1980</td><td>8</td><td>2</td></tr><tr><td>横梁</td><td>1250</td><td>6</td><td>4</td></tr><tr><td>短边</td><td>780</td><td>6</td><td>2</td></tr></tbody>
+</table>
+<p class="mini">上表为演练数据。可省略表头或整列加长。净长与加长只接受毫米，小数点用英文句点，最多 3 位小数。件数为正整数。请勿粘贴带公式、合计行、备注列或其他单位的数据。</p>
+<p class="warn">同材仍可能有不同热处理状态、壁厚、纹理方向或外观批次要求。请先确认能合排。带入长度按 0.001 mm 向上取整，挤压型材只从单件带入。图件经过孔槽加工时，净体积折算的米重可能低估原坯，请索取供方截面米重及公差。</p>
+</section>
+
+<section id="cut">
+<h2><span>02</span>每支只扣一次实际损耗</h2>
+<table>
+<thead><tr><th>条件</th><th>填写与计算</th></tr></thead>
+<tbody>
+<tr><td>两端总切除</td><td>头端、尾端分别填写。每个非零值已经包含一刀锯缝，不能小于刀宽。无端切填 0。整支定尺减去两端总切除即为可用长。</td></tr>
+<tr><td>加工加长</td><td>每件两端合计值。净长加此值为毛坯长。不会另加侧栏的切损、材料利用率或良率。</td></tr>
+<tr><td>定向圆棒</td><td>从毛坯方案带入圆棒时，轴向净长与带余量毛坯长各自向上取到 0.001 mm，差额填入该行加长，已含两端面余量，避免重复添加。原坯米重按含径向余量的直径估算。</td></tr>
+<tr><td>分切与齐端</td><td>默认每件预留一刀，末件也计。确认端面可直接使用后才能允许齐端，此时仅毛坯恰好用尽可用长度才少切一刀。尾部仍剩一小段、却短于一刀宽时不能硬塞该件。</td></tr>
+<tr><td>复用门槛</td><td>余长达到门槛就列可复用，否则列短尾废料。填 0 表示正余长全可复用。留空则正余长全部待判，暂停给出本单耗料与废料合计。无实际复用能力时可把门槛设为整支定尺。</td></tr>
+<tr><td>图中比例</td><td>同一排法合并标出支数。顺序标注毛坯长与每支件数。端部色块含该端锯缝。每支超过 50 件时按下料行合并色块，含该行加长与分切刀宽。细缝可能小于屏幕像素，请以表格为准。</td></tr>
+<tr><td>按长度</td><td>不同需求行若对应相同毛坯长度，会另列汇总表，合并件数、实际分切刀数和总米数。原始行保留便于追溯，两表不可重复相加。</td></tr>
+</tbody>
+</table>
+<p class="note"><strong>长度平衡</strong>　成品净长 + 加工加长 + 全部锯缝 + 端部实废 + 短尾废料 + 可复用尾料 + 待判尾料 = 开料总长。再加未开封整支 = 采购总长。端部实废已经扣除端切锯缝。</p>
+</section>
+
+<section id="cost">
+<h2><span>03</span>采购额、净长折值和本单耗料分开看</h2>
+<ul>
+<li><strong>采购支数</strong>　米或公斤起订先按整支长度或估重向上折整支，取开料和起订两者中的较大值，再向上取整包倍数。无起订填 0，无整包限制填 1。按重量起订又缺米重时，采购量和未开封量待核。</li>
+<li><strong>整支采购额</strong>　采购总长 m × 原坯米重 kg/m × 未税价 元/kg。包括未开封库存。未填米重或单价时相应结果留待核。明确免费来料才填零价。</li>
+<li><strong>成品净长折值</strong>　仅按成品净长折算原坯的理论料值。切槽、铣孔或后加工的实际净重需另核。</li>
+<li><strong>本单耗料</strong>　开料总长减可复用尾料。包含加工加长和废料。未开封整支不切，也不计入本单耗料。废料合计包含锯缝、端部实废和短尾。</li>
+</ul>
+<p>折算料值是对同一批料的不同观察口径，不能累加。单项均独立四舍五入到分，合计以总长计算。整支采购额未扣回收残值，也未含加工、运费、税费、良率损耗或库存持有成本。</p>
+<p>在结果区展开<strong>换一种整支定尺</strong>，用空格隔开最多 6 个备选长度，先比较支数和金额。此处沿用现有单价和起订条件。代入前需向供应商确认该长度可供货，并复核单价与起订限制。</p>
+</section>
+
+<section id="sample">
+<h2><span>04</span>虚构算例　20 件异长框料</h2>
+<p>点击<strong>虚构示例</strong>可复现。按上表排料，每支 6,000 mm，两端各切 5 mm，锯缝 3 mm，复用门槛 250 mm。起订 8 支、每包 2 支。假设原坯米重 1.2 kg/m，未税单价 25 元/kg。</p>
+<div class="diagram" role="img" aria-label="48 米中开料 30 米，另有 18 米整支留存"><i style="width:62.5%;background:#168678"></i><i style="width:37.5%;background:#bdcfdd"></i></div>
+<small>开料 5 支，共 30 m　/　未开封 3 支，共 18 m</small>
+<div class="totals"><span>采购 8 支，57.6 kg<b>¥1,440.00</b></span><span>成品净长 28.02 m 折值<b>¥840.60</b></span><span>本单耗料 28.252 m 折值<b>¥847.56</b></span></div>
+<p>开料 30 m 中，成品净长 28.02 m，加长 0.052 m，全部锯缝 0.09 m，端部实废 0.02 m，短尾 0.07 m，可复用尾料 1.748 m。共 20 刀分切、10 刀端切。</p>
+<p class="note">先问清多买的 3 支由谁保管、1.748 m 尾料能否用于下一批。只有在分批提货、余料归属或回收单价得到书面确认后，才适合谈抵扣或下批冲减。</p>
+</section>
+
+<section id="proof">
+<h2><span>05</span>怎样判断结果还有多少改进空间</h2>
+<div class="cols">
+<div><h3>两个下界取较大者</h3>
+<p>每件占位为毛坯长加一刀。容量为可用长，允许齐端时容量再加一刀。总占位除容量向上取整，得到总长下界。</p>
+<p>按占位从大到小依次看前几种长度。容量除该组最短占位向下取整，即每支最多能放的该组件数。组内总件数除该上限向上取整，对各组取最大值即长件数量下界。</p></div>
+<div><h3>试排有边界</h3>
+<p>尝试长件优先、总用量优先、长短交替或相邻换序等组合，优先少开整支，再比较锯缝、短尾和复用尾料的分散程度。</p>
+<p>达到下界时，在本页规则下开料支数已最少。余料分布和采购总价仍可继续比较。高出下界时，差值只代表尚未排除的改进空间，未必能省出对应支数。</p></div>
+</div>
+<p class="warn">本工具只试算单一截面的直切排料，未处理斜切、夹持禁区、料头缺陷、切割顺序约束、已有散料混用、长度公差或多种定尺混排。正式开料前由现场工艺人员复核，勿直接作机床指令。</p>
+</section>
+
+<section id="ask">
+<h2><span>06</span>拿结果向供应商核对</h2>
+<ul>
+<li>报价按整支理论重量、实际过磅，还是按成品长度结算？能否提供截面图、理论米重、公差及首批过磅记录？</li>
+<li>两端切除量是否已经含锯缝？每件两端各留多少？夹持最短尾料和齐端直用条件是什么？能否发一张实排单核对支数、件数和余长？</li>
+<li>起订限制按单规格、单色号，还是可跨批合并？改用其他定尺后，单价、起订、交期和运输包装限制各变多少？</li>
+<li>剩下的整支和尾料归谁？留存期限、批次追溯、下单冲减和废料回收凭证怎样约定？</li>
+</ul>
+<h3>保存与复核</h3>
+<p>编辑后随评审底稿一起保存，需要留存请主动保存底稿。每个选件组各有一份方案，另有一份手填方案。单方案最多 120 行、100 万件、100 万采购支，最多 128 个方案。恢复时保留未填完的字段，修正后才能试算。演练和临时换定尺比较不写入底稿。</p>
+<p>内部 CSV 包含方案名、材料、原图件名称或用户填写的行名、从 0 起的来源实例 ID、报价条件与备注。采购金额只在整支采购行列一次，核算长度时只加“长度平衡”各行。CSV 只供复核，恢复方案请用评审底稿。与供方沟通前请先筛除内部信息。</p>
+</section>
+<footer><span>采衡 3D　·　定尺排料　·　离线说明</span><a href="#top">回到顶部 ↑</a></footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,61 @@
+{
+  "package": "three",
+  "version": "0.165.0",
+  "source": "https://registry.npmjs.org/three/-/three-0.165.0.tgz",
+  "archive_sha256": "fbe58b074968955ac2089b0cd70acd7dd9f3992e137760cb56541c2dbeae9952",
+  "files": {
+    "LICENSE": {
+      "sha256": "4c40a1ef62450b857c3b2aaf294936304cd552d965fbcd9d32d4c5bcf4ba4454",
+      "bytes": 1081
+    },
+    "build/three.module.js": {
+      "sha256": "955b5b884d2988b59e389f1006a09fa4a9ad4ee1f13215bb34e93442f132cf5b",
+      "bytes": 1284975,
+      "upstream": {
+        "sha256": "5916c8dfb5f4e3eede312de305345868d4a0a8105383b080c6985565d6e79b46",
+        "bytes": 1284652
+      },
+      "modification": "WebGLBindingStates uses prefixed program keys to reduce sparse allocations."
+    },
+    "examples/jsm/controls/OrbitControls.js": {
+      "sha256": "f260591ef315aa04888152e7f121865214e33fb54727145cf4e4445058db1297",
+      "bytes": 32250
+    },
+    "examples/jsm/loaders/GLTFLoader.js": {
+      "sha256": "32e8ea1535e3016302dec82371beccd60e9cd371ee09fd8daee2ac45e8148a56",
+      "bytes": 109831
+    },
+    "examples/jsm/loaders/DRACOLoader.js": {
+      "sha256": "cc54e930544deb21180d2b3425138556b7e4d27a01c8f58caf132eb8d8b731a5",
+      "bytes": 13637
+    },
+    "examples/jsm/utils/BufferGeometryUtils.js": {
+      "sha256": "c25b7930e570e9ec56173cd3b866ec8d2e10016630db3937efb439daf1cedbf6",
+      "bytes": 31768
+    },
+    "examples/jsm/libs/draco/README.md": {
+      "sha256": "8b9d277bf5743f4ce8d85d63c16690071b53f81796e877d4d395af943bde02a0",
+      "bytes": 1489
+    },
+    "examples/jsm/libs/draco/gltf/draco_decoder.js": {
+      "sha256": "8625489da79a805f4f2a7d511c3e52d8b4085608a9d2a4d5f4f9de5db0aea04f",
+      "bytes": 512465
+    },
+    "examples/jsm/libs/draco/gltf/draco_decoder.wasm": {
+      "sha256": "a680d927bed9cb864ddbd63521868891af2bfbe755092761b4837487618df8ac",
+      "bytes": 192420
+    },
+    "examples/jsm/libs/draco/gltf/draco_wasm_wrapper.js": {
+      "sha256": "8bb2952d2ba7d67e1414f8df819410cb0434a666be53f671fff75f68843d76f6",
+      "bytes": 58456
+    }
+  },
+  "additional_licenses": [
+    {
+      "path": "three/examples/jsm/libs/draco/LICENSE",
+      "source": "https://raw.githubusercontent.com/google/draco/master/LICENSE",
+      "sha256": "d3709b0fb4b8a94bbb1d02b8a2e484f258b0d9c5c5a01f940391f3fe662cd1a4",
+      "bytes": 13898
+    }
+  ]
+}

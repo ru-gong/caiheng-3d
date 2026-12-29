@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>浏览器后备读取 STEP · 采衡 3D</title>
+<link rel="icon" href="assets/brand.svg">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3f6f7;color:#193444;font:15px/1.75 system-ui,"PingFang SC","Microsoft YaHei",sans-serif}
+main{max-width:946px;margin:auto;padding:22px 24px 48px}
+nav{display:flex;align-items:center;gap:10px;font-size:14px;margin-bottom:17px}
+nav b{margin-right:auto;font-size:17px}nav img{width:30px;height:30px}
+a{color:#076c65;text-underline-offset:4px}
+header{background:#193a48;color:#fff;border-radius:14px;padding:26px 30px}
+header small{color:#9ae1d6;letter-spacing:.08em}header p{color:#d8e7ec;max-width:46em}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(24px,4vw,34px);line-height:1.35;margin:7px 0 10px}
+h2{font-size:20px;line-height:1.45;margin-bottom:10px}
+h3{font-size:15px;color:#066e65}p+p{margin-top:9px}
+section{margin-top:14px;padding:20px 28px;background:#fff;border:1px solid #dbe5e9;border-radius:12px}
+ol{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin:16px 0 5px;counter-reset:step}
+li{counter-increment:step}li h3{display:flex;align-items:center;gap:8px;margin-bottom:7px}
+li h3:before{content:counter(step);display:grid;place-items:center;text-align:center;width:24px;height:24px;background:#e3f2ef;border-radius:50%;font-variant-numeric:tabular-nums}
+aside{margin-top:14px;padding:10px 15px;border-left:3px solid #d59136;background:#fff7eb;color:#714d19}
+table{border-spacing:0;width:100%;font-variant-numeric:tabular-nums}
+th,td{padding:10px 6px;border-bottom:1px solid #dbe5e9;text-align:right;vertical-align:middle}
+th:first-child{text-align:left}thead th{font-size:13px;color:#536876}
+td strong{color:#00665d;font-size:17px}
+.note,footer{font-size:13px;color:#586f7c;margin:12px 0 0}
+footer{display:flex;gap:22px;flex-wrap:wrap;margin-top:18px}
+@media(max-width:670px){main{padding:12px}header,section{padding:18px}ol{grid-template-columns:1fr;gap:15px}li h3{margin-bottom:3px}th,td{padding:8px 3px;font-size:13px}td strong{font-size:15px}thead th{font-size:12px}}
+@media print{body{background:white;font-size:10pt}main{max-width:none;padding:0}section{break-inside:avoid;padding:12px 16px}header{padding:8px 0}header,header p,header small{background:white;color:#193a48}nav,footer{display:none}}
+</style>
+</head>
+<body>
+<main>
+<nav><img src="assets/brand.svg" alt=""><b>采衡 3D</b><a href="guide.html">操作手册</a></nav>
+<header>
+<small>离线使用　/　STEP 与 STP</small>
+<h1>浏览器如何接手大图读取</h1>
+<p>日常打开图纸，保留「自动加速」即可。有本机内核时优先使用本机内核。没有可用的本机结果时，查看器会尝试在浏览器中使用已安装的本地解析器继续读取。</p>
+</header>
+<section>
+<h2>手动切换与核对</h2>
+<ol>
+<li><h3>打开图纸设置</h3>点顶部图纸名，在「STEP 解析方式」中选择「浏览器并行」。首次查看可先关闭「精细解析 STEP」。</li>
+<li><h3>重新读取</h3>选择「应用并重新打开当前图」。已有测量和批注时，先保存评审底稿。切换新图时也可先选「保存设置」。</li>
+<li><h3>确认解析结果</h3>再次点图纸名，查看「解析方式」。显示「浏览器并行」时会标明分组数。显示「浏览器兼容」时，整份文件由一个工作线程读取。</li>
+</ol>
+<aside>开壳和单片曲面也能在树中单列。补回的曲面数只表示重试生成的网格数量，不能作为采购件数。核价时先对照零件清单，确认参与体积和重量计算的对象是闭合实体。</aside>
+</section>
+<section>
+<h2>为什么有些图不会并行</h2>
+<p><strong>图纸结构。</strong>当前仅对 8 至 64 MiB、毫米单位、Rhino 8 导出的特定 AP203 单产品图启用分组。图中需要同时有实体、多孔开壳和大量可独立读取的裁剪曲面。多层装配、样式或颜色关联、复杂变换和其他未验证的组织方式均留给整图读取。</p>
+<p><strong>设备条件。</strong>普通解析要求浏览器报告至少 6 个逻辑处理器。若报告内存不超过 4 GB，直接兼容读取。精细并行要求至少 8 个逻辑处理器，且浏览器明确报告至少 8 GB 内存。浏览器未提供内存信息时，精细解析改走兼容读取。默认同时最多 4 个解析线程，另有 1 个线程负责分组和复核。</p>
+<p><strong>异常处理。</strong>分组后按源顺序还原。组件关系、共用网格、多孔曲面边界等检查未通过，或并行超时，程序会放弃分组结果，用原始文件重新整图读取。手动取消则停止本次任务。浏览器若完全禁用工作线程，请使用带本机内核的离线启动程序或更换支持工作线程的浏览器。</p>
+</section>
+<section>
+<h2>如何比较读取结果</h2>
+<p>关闭快开缓存，用同一份文件和相同精度分别尝试「浏览器并行」和「旧版兼容」。点图纸名确认实际解析方式。先核对单位、零件和曲面覆盖范围，再比对相同位置的尺寸与截面。显示耗时会受设备、内存和图纸结构影响。</p>
+<aside>三角网格只近似表达曲面。薄边、小圆角和精密配合请回到受控 CAD 与公差图核对。遇到外观缺口、组件数异常或结果差异，建议用「本机完整修复」重新打开并复核原图。</aside>
+</section>
+<section>
+<h2>共用电脑上的图纸保密</h2>
+<p>浏览器后备读取使用本地资源。对敏感图纸，保持「在此浏览器保留 STEP 网格」关闭。若此前开启过快开，关闭开关后旧缓存仍保留。需要移除时可在图纸设置中使用「清空缓存」，这会同时清除该查看器在当前浏览器保存的其他快开图纸。</p>
+</section>
+<footer><a href="guide.html">返回操作手册</a><a href="平台与图纸说明.html">启动与兼容性</a><a href="procurement-guide.html">采购测算说明</a></footer>
+</main>
+</body>
+</html>

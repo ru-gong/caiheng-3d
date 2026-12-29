@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>采衡 3D · 沿轴查截面与型材米重</title>
+<link rel="icon" href="assets/brand.svg">
+<style>
+:root{--ink:#172b3b;--muted:#526978;--green:#08776c;--line:#dce6eb;--amber:#a44912}
+*{box-sizing:border-box}
+body{margin:0;background:#f3f6f8;color:var(--ink);font:15px/1.72 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:980px;margin:auto;background:white;padding:clamp(18px,5vw,45px)}
+h1,h2,h3,p,ul,ol,figure,fieldset{margin:0}
+p,ul,ol{margin-top:8px}li{margin:6px 0}ul,ol{padding-left:1.55em}
+nav,nav b{display:flex;gap:12px;align-items:center;flex-wrap:wrap}nav{font-size:14px}nav b{font-size:16px;margin-right:auto}
+a{color:var(--green);text-underline-offset:4px;text-decoration-color:#9accc4}
+header{margin:24px 0;padding:22px 27px;background:#193a48;color:#fff;border-radius:12px}
+header small{color:#9cdbd1;letter-spacing:.07em}header p{color:#dae8eb}
+h1{font-size:clamp(24px,3vw,31px);line-height:1.4;margin:5px 0}
+h2{font-size:20px;line-height:1.4;padding-top:23px;margin:26px 0 12px;border-top:1px solid var(--line)}
+h2 span{color:var(--green);margin-right:12px}h3{font-size:16px}
+fieldset{min-width:0;padding:17px;border:1px solid var(--line);border-radius:10px}
+legend{font-size:14px;padding:0 8px;color:var(--muted)}
+input{margin:0 4px 0 0;accent-color:var(--green);cursor:pointer}
+label{margin-right:15px;font-size:14px;cursor:pointer}
+input:checked+label{font-weight:650;color:var(--green)}
+.demo{display:grid;grid-template-columns:5fr 3fr;align-items:center;gap:14px;margin-top:14px}
+figure{padding:8px 12px;background:#f5f9fb;border-radius:9px}
+figcaption{color:var(--muted);font-size:12px;text-align:center}
+svg{display:block;width:100%;max-width:510px;margin:auto}
+svg text{fill:var(--muted);font-size:14px}
+svg .red{fill:var(--amber)}
+.view{display:none;padding:5px 10px;font-size:14px}
+.view strong{color:var(--green);font-size:23px;display:block}
+.view.cut strong{color:var(--amber)}
+#plain:checked~.demo .plain,#cut:checked~.demo .cut,#avg:checked~.demo .avg{display:block}
+.point{opacity:0}#plain:checked~.demo .a,#cut:checked~.demo .b{opacity:1}
+aside{padding:12px 17px;margin:14px 0;border-radius:7px;color:#28554f;background:#edf7f4;font-size:14px}
+.warn{color:#864508;background:#fff5e7}
+table{border-collapse:collapse;width:100%;font-size:14px}
+td,th{padding:9px 10px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:#f3f7f8}td:first-child{font-weight:610;white-space:nowrap}
+details{font-size:14px;color:var(--muted);margin-top:15px}
+summary{color:var(--green);cursor:pointer;font-weight:620}
+footer{border-top:1px solid var(--line);margin-top:26px;padding-top:16px;color:var(--muted);font-size:13px}
+@media(max-width:680px){
+  .demo{grid-template-columns:1fr}
+  nav b{width:100%}header,fieldset{padding:14px}
+  td,th{padding:8px 5px}label{margin-right:7px}h2{font-size:19px}
+}
+@media print{
+  body{background:white}main{padding:0}nav a,label,input{display:none}
+  .view{display:block}.demo{display:block}.point{opacity:1}
+  h2,h3{break-after:avoid}figure,tr,aside{break-inside:avoid}
+  header,header small,header p{background:white;color:var(--ink);padding:0}
+}
+</style>
+</head>
+<body><main>
+<nav><b><img src="assets/brand.svg" width="27" height="27" alt="">采衡 3D　/　沿轴查截面</b>
+<a href="guide.html">看图指南</a><a href="section-guide.html">二维截面测量</a><a href="procurement-guide.html">采购测算</a></nav>
+<header><small>单件核价 · 型材</small>
+<h1>这处截面能代表整支毛料吗？</h1>
+<p>沿挤压方向比较多个位置，先找出孔槽、削薄和端部变化，再回到主图核实未加工段。曲线只用于网格初筛，选点不会自动改价。</p></header>
+
+<fieldset>
+<legend>点选示例，比较同一件的三种读数</legend>
+<input id="plain" type="radio" name="demo" checked><label for="plain">未加工段</label>
+<input id="cut" type="radio" name="demo"><label for="cut">槽内</label>
+<input id="avg" type="radio" name="demo"><label for="avg">全长平均</label>
+<div class="demo">
+<figure>
+<svg viewBox="0 0 494 253" role="img" aria-label="局部放大图。距起端 61 至 63 毫米开槽，参考截面积从 120 降到 40 平方毫米，两个相邻均布点落在槽外。">
+  <path d="M38 93V28H229V71H277V28H465V93Z" fill="#c9e8e3" stroke="#106e66" stroke-width="2"/>
+  <path d="M229 28H277V71H229Z" stroke="#bf611c" stroke-dasharray="4 3" fill="#fdf0df"/>
+  <text x="253" y="17" text-anchor="middle" class="red">宽 2 mm</text>
+  <text x="47" y="53">厚 15 mm</text><text x="290" y="86">余 5 mm</text>
+  <path d="M38 128H465M38 192H465M38 216H465" fill="none" stroke="#cbdbe3"/>
+  <text x="32" y="133" text-anchor="end">120</text><text x="32" y="197" text-anchor="end">40</text>
+  <path d="M38 128H229V192H277V128H465" stroke="#08776c" fill="none" stroke-width="2.5"/>
+  <g stroke="#96aebb" stroke-dasharray="3 3">
+    <path d="M98 28V216M395 28V216"/>
+  </g>
+  <g fill="#08776c"><circle cx="98" cy="128" r="5"/><circle cx="395" cy="128" r="5"/></g>
+  <circle cx="253" cy="192" r="6" fill="#c15c1c"/>
+  <g class="point a" stroke="#163949" fill="none" stroke-width="2.2">
+    <path d="M98 24V97"/><circle cx="98" cy="128" r="10"/></g>
+  <g class="point b" stroke="#163949" fill="none" stroke-width="2.2">
+    <path d="M253 24V97"/><circle cx="253" cy="192" r="11"/></g>
+  <text x="98" y="154" text-anchor="middle">均布点</text>
+  <text x="395" y="154" text-anchor="middle">均布点</text>
+  <text x="253" y="171" text-anchor="middle" class="red">补查点</text>
+  <text x="98" y="239" text-anchor="middle">55.56</text>
+  <text x="253" y="239" text-anchor="middle">62</text>
+  <text x="395" y="239" text-anchor="middle">67.90</text>
+</svg>
+<figcaption>距起端的位置（mm）与截面积（mm²） · 局部示意</figcaption>
+</figure>
+<div>
+<div class="view plain"><h3>毛料截面假设</h3><strong>0.324 kg/m</strong>
+<p>假设直条长 1,000 mm，截面 15 × 8 mm，密度 2.70 g/cm³。此处面积 120 mm²。</p>
+<p>若开槽属于后加工，先用这段与供应商的挤压截面图核对。</p></div>
+<div class="view cut"><h3>通过局部槽底</h3><strong>0.108 kg/m</strong>
+<p>距起端 61 到 63 mm 的位置，槽贯穿 8 mm 宽度，深 10 mm。槽内只剩 5 × 8 = 40 mm²。</p>
+<p>按此处推算整支，会把用料低估三分之二。两侧的均布点都没有切到槽。</p></div>
+<div class="view avg"><h3>成品净体积 ÷ 轴向跨度</h3><strong>0.323568 kg/m</strong>
+<p>原坯体积 120,000 mm³，局部开槽去掉 160 mm³。等效净截面为 119.84 mm²。</p>
+<p>成品平均值只比毛料少约 0.13%，仍然存在需单独计费的开槽工序。</p></div>
+</div>
+</div>
+</fieldset>
+
+<h2><span>01</span>从波动位置回到原件</h2>
+<ol>
+<li>只选一个零件，在采购核价中选型材工艺，核对密度和挤压方向，点「沿轴查截面」。斜放的零件可在采购面板填自定方向向量。</li>
+<li>先看全长。切换「截面积」「交线周长」「形心偏移」，检查端部或跨中有无变化。任一指标达到阈值都会将该样点标为橙色，交线待核的位置用叉号标记。</li>
+<li>点「重点复核」中的一组进入局部，或直接点曲线。黑圈对应当前样点，右侧带橙色十字的轮廓图显示截面和形心。用滑杆或左右键逐点对比。滑杆按样点次序移动，图表横向按实际距离显示。</li>
+<li>点「在主图剖开」建立对应截面，打开「二维截面测量」核对壁厚、孔距和圆角。要复核原坯米重，可改选一段无孔槽且垂直于挤压方向的截面，按<a href="section-guide.html">型材米重说明</a>手动确认。</li>
+</ol>
+
+<h2><span>02</span>怎样看读数</h2>
+<table>
+<thead><tr><th>读数</th><th>计算口径与复核用途</th></tr></thead>
+<tbody>
+<tr><td>距起端</td><td>按原装配坐标向指定轴投影，起端取最小投影，跨度取最大值减最小值。反向会对调起端与尾端。主图截面名称中的轴向坐标可为负，等于起端投影加上距起端的距离。</td></tr>
+<tr><td>截面积</td><td>沿三角网格交线积分，内腔扣除。持续缩小或端部突变可能与斜切、倒角和加工余量有关。</td></tr>
+<tr><td>交线周长</td><td>同一位置所有内、外边界长度之和。小孔或槽可能只去掉少量面积，但让周长明显增加。</td></tr>
+<tr><td>形心偏移</td><td>在统一的截面 U、V 坐标内，比较材料面积形心与均布点形心坐标中位值的距离。即使面积相同，弯折、错位或方向偏斜也可能引起变化。</td></tr>
+<tr><td>等效净截面</td><td>成品网格净体积 ÷ 轴向跨度。该值包含已加工的孔槽影响，不含切损、头尾料和备料余量。</td></tr>
+<tr><td>中位截面</td><td>取有效均布样点面积的中位数，端部加密和几何补查点不参与。若多数位置均已加工，中位数也可能偏小。</td></tr>
+<tr><td>参考米重</td><td>面积（mm²）× 密度（g/cm³）÷ 1,000，结果为 kg/m。只有当截面代表整支未加工直料时，才适合核对挤压米重。无有效密度时显示横线。</td></tr>
+</tbody></table>
+<aside>关注阈值默认 1%，可选 0.1% 至 5%。面积、周长相对各自的均布中位数计算变化百分比。形心距离除以有效均布点的截面包络对角线中位值。阈值是找变化的灵敏度，不能用作尺寸公差。相邻异常点合并列示，显示的起止位置仅是样点范围。</aside>
+
+<h2><span>03</span>向供应商核对</h2>
+<ul>
+<li>请提供未加工的挤压截面图、材料牌号与密度、理论米重和实测米重范围。截面以哪一版图纸为准？</li>
+<li>哪些孔槽是二次加工形成的？加工前的壁厚、单件下料长、锯缝、定尺和头尾损耗分别是多少？</li>
+<li>若端部、薄筋或截面形心有变化，请说明关键尺寸控制、直线度、扭拧和变形复测方法。报价如何分开材料、开模及后加工费用？</li>
+</ul>
+<aside class="warn">抽样结果无法证明可挤压成形、达到验收要求或没有孔槽。等面积、等周长且形心相同的形状变化仍可能漏检。接近切线、端面和细小圆角的位置受网格精度影响，请对照原始 CAD、供应商工艺图和实测记录。</aside>
+<details><summary>采样、精度与资源上限</summary>
+<p>默认在跨度内取 81 个等分区间的中点，预计交线较多时改用 41 个。在两端按跨度比例和毫米距离加密。另按网格面在轴向的投影变化，在台阶两侧、密集变化区和部分间隙内补点，最多补 88 个，降档时最多 18 个。样点尽量避开顶点并去重，显示调整后的实际位置。</p>
+<p>图表只连接相邻样点，峰谷之间的真实轮廓需另切复查。重叠实体、自交或极小网格缺陷仍可能干扰积分。主图会连接交线形成轮廓，细微间隙的处理可能使读数略有差异。轴向数据采用原位坐标，忽略临时爆炸位置。</p>
+<p>单件限 80 万顶点、120 万三角形和 1,800 万次三角形与样点相交计算。单个样点超过 7 万段交线时省略预览。优先使用本机后台线程，线程不可用时仅对较小网格尝试计算。关闭弹窗或点「取消」可终止。请对超限件使用普通精度或简化后的闭合网格，开口曲面可回主图手动剖切。</p>
+</details>
+<footer>采衡 3D · 本地网格分析 · 以上试件、密度和尺寸仅用于解释计算方法。</footer>
+</main></body></html>

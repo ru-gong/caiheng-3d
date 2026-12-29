@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>采衡 3D · 轻量 GLB 交接</title>
+<link rel="icon" href="assets/brand.svg">
+<style>
+:root{--ink:#172b3b;--muted:#526978;--green:#08776c;--amber:#9a4210;--line:#dce6eb}
+*{box-sizing:border-box}
+body{margin:0;background:#f3f6f8;color:var(--ink);font:15px/1.72 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:970px;margin:auto;background:white;padding:clamp(18px,5vw,45px)}
+h1,h2,h3,p,ul,ol,figure,fieldset{margin:0}
+p,ul,ol{margin-top:8px}li{margin:6px 0}ul,ol{padding-left:1.55em}
+nav,nav b{display:flex;gap:12px;align-items:center;flex-wrap:wrap}nav{font-size:14px}nav b{font-size:16px;margin-right:auto}
+a{color:var(--green);text-underline-offset:4px;text-decoration-color:#9accc4}
+header{margin:24px 0 17px;padding:22px 27px;background:#193a48;color:white;border-radius:12px}
+header small{color:#9cdbd1;letter-spacing:.07em}header p{color:#dae8eb}
+h1{font-size:clamp(24px,3vw,31px);line-height:1.4;margin:5px 0}
+h2{font-size:20px;line-height:1.4;padding-top:23px;margin:26px 0 12px;border-top:1px solid var(--line)}
+h2 span{color:var(--green);margin-right:12px}h3{font-size:16px}
+fieldset{min-width:0;padding:16px;border:1px solid var(--line);border-radius:10px}
+legend{font-size:14px;padding:0 8px;color:var(--muted)}
+input{margin:0 3px 0 0;accent-color:var(--green);cursor:pointer}
+label{margin-right:15px;font-size:14px;cursor:pointer}
+input:checked+label{font-weight:650;color:var(--green)}
+.demo{display:grid;grid-template-columns:5fr 4fr;align-items:center;gap:14px;margin-top:13px}
+figure{padding:8px 12px;background:#f5f9fb;border-radius:9px}
+figcaption{color:var(--muted);font-size:12px;text-align:center}
+svg{display:block;width:100%;max-width:440px;margin:auto}
+svg text{fill:#2d586a;font-size:15px;font-weight:600}
+svg .shape{stroke-width:2;stroke-linejoin:round}
+svg .hidden,svg .shown{opacity:.2}
+#hidden:checked~.demo svg .hidden,#shown:checked~.demo svg .shown{opacity:1}
+article{display:none;padding:4px 11px;font-size:14px}
+article strong{color:var(--green);font-size:20px;display:block}
+article.hidden strong,article.shown strong{color:var(--amber)}
+#selected:checked~.demo .selected,#hidden:checked~.demo article.hidden,#shown:checked~.demo article.shown{display:block}
+aside{padding:12px 17px;margin:14px 0;border-radius:7px;color:#28554f;background:#edf7f4;font-size:14px}
+.warn{color:#804414;background:#fff5e7;border-left:4px solid #d9904a}
+table{border-collapse:collapse;width:100%;font-size:14px}
+td,th{padding:10px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:#f3f7f8}td:first-child{font-weight:610;white-space:nowrap}
+details,footer{font-size:14px;color:var(--muted);margin-top:15px}
+summary{color:var(--green);cursor:pointer;font-weight:620}
+footer{border-top:1px solid var(--line);margin-top:26px;padding-top:16px;font-size:13px}
+@media(max-width:660px){
+  .demo{grid-template-columns:1fr}nav b{width:100%}header,fieldset{padding:14px}
+  td,th{padding:8px 5px;font-size:13px}label{margin-right:8px}h2{font-size:19px}
+}
+@media print{
+  body{background:white}main{padding:0}nav a,label,input,.demo figure{display:none}
+  article{display:block}.demo{display:block}
+  h2,h3{break-after:avoid}article,tr,aside{break-inside:avoid}
+  header,header small,header p{background:white;color:var(--ink);padding:0}
+}
+</style>
+</head>
+<body><main>
+<nav><b><img src="assets/brand.svg" width="27" height="27" alt="">采衡 3D　/　轻量 GLB 交接</b>
+<a href="guide.html">看图指南</a><a href="supplier-guide.html">供应商沟通</a></nav>
+<header><small>本地交接 · 便于低配置电脑看图</small>
+<h1>把需要讨论的零件单独打包</h1>
+<p>先在本机打开 STEP，再把核对过的选件保存成一个自包含的 GLB。接收方可以直接查看网格、旋转、剖切和量距，省去重新解析原始 STEP 的步骤。</p></header>
+<aside class="warn"><b>收件人可以提取并复用完整选件网格。</b>匿名编号仍然保留外形、尺寸、孔位和装配关系。剖面外、透明、被遮挡、背面和屏幕外的部分也会写入。外发前请自行核对授权和披露范围。仅需说明问题时，可改用核对过的局部截图。</aside>
+
+<h2><span>01</span>哪些件会进入文件</h2>
+<fieldset>
+<legend>点选范围，观察深色显示的导出件</legend>
+<input type="radio" id="selected" name="demo" checked><label for="selected">默认</label>
+<input type="radio" id="hidden" name="demo"><label for="hidden">另含隐藏选件</label>
+<input type="radio" id="shown" name="demo"><label for="shown">全部显示件</label>
+<div class="demo">
+<figure>
+<svg viewBox="0 0 422 160" role="img" aria-label="A 已选且可见，B 已选但隐藏，C 可见但未选。点选范围可比较具体导出对象。">
+  <g class="shape" stroke="#116b66" fill="#8fcfc4">
+    <path d="M16 53L42 31H122V94L97 116H16Z"/>
+    <path d="M16 53H97L122 31H42Z" fill="#c2e9e2"/>
+    <path d="M97 53L122 31V94L97 116Z" fill="#5da69c"/>
+    <circle cx="56" cy="84" r="20" fill="#f5f9fb"/><circle cx="56" cy="84" r="11" fill="#5da69c"/>
+  </g>
+  <g class="hidden shape" stroke="#984413">
+    <path d="M156 80L220 42Q245 27 259 50Q271 75 247 88L187 121Z" fill="#e7a36a"/>
+    <path d="M177 63L222 37Q239 30 248 39L190 75Z" fill="#ffd8b2"/>
+    <ellipse cx="173" cy="98" rx="22" ry="28" transform="rotate(-31 173 98)" fill="#f6c596"/>
+    <ellipse cx="173" cy="98" rx="9" ry="13" transform="rotate(-31 173 98)" fill="#bc7941"/>
+  </g>
+  <g class="shown shape" stroke="#325e8b">
+    <path d="M300 63L327 40H403V87L377 110H300Z" fill="#7fa9ce"/>
+    <path d="M300 63H377L403 40H327Z" fill="#c4def4"/>
+    <path d="M377 63L403 40V87L377 110Z" fill="#5485af"/>
+    <circle cx="320" cy="87" r="7" fill="#e8f4ff"/><circle cx="356" cy="87" r="7" fill="#e8f4ff"/>
+  </g>
+  <text x="68" y="149" text-anchor="middle">A 已选可见</text>
+  <text x="209" y="149" text-anchor="middle">B 已选隐藏</text>
+  <text x="351" y="149" text-anchor="middle">C 可见未选</text>
+</svg>
+<figcaption>三件示意 · 淡色件不在本次范围中</figcaption>
+</figure>
+<div>
+<article class="selected"><strong>只导出 A</strong><p>默认取已选件与当前显示件的交集。没有选到可见件时，导出按钮会保持禁用。</p></article>
+<article class="hidden"><strong>导出 A 和 B</strong><p>手动勾选包含隐藏选件后，B 的完整几何也会导出。未选择的 C 仍然排除。</p></article>
+<article class="shown"><strong>改为导出 A 和 C</strong><p>所有当前显示件都在范围中，包括屏幕外、被遮挡和未选中的 C。此选项会关闭隐藏选件开关。</p></article>
+</div>
+</div>
+</fieldset>
+<p>隔离显示期间，隔离范围外的零件按隐藏处理。若当前只读取了子装配或不完整网格，GLB 只保存这次已载入的几何。选择多个零件的父节点时，请特别核对它实际选中了哪些子件。</p>
+
+<h2><span>02</span>生成和保存</h2>
+<ol>
+<li>在零件树选取需要交接的实例，打开「轻量 GLB 交接」。核对件数、三角片总数、隐藏件提示和逐件清单。列表搜索、翻页只影响核对视图，<b>不会缩小导出范围</b>。</li>
+<li>默认使用原文件色，缺少颜色时使用基础配色。若需要展示当前分色，改选「当前基础配色」。选中高亮、鼠标悬停、虚化和透明效果不写入文件。</li>
+<li>默认用 Part_0001 等匿名编号。若确实需要原名，勾选「带入零件原名」，逐件核对右栏的 GLB 内名称。只取原名末段，部分缺失名称、异常字符和疑似价格字段会改用匿名编号。名称仍可能含有项目或客户信息。</li>
+<li>勾选确认后点「生成 GLB」。文件先存在当前窗口内，可中途停止，或在生成后点「放弃并修改」。核对件数、文件大小和居中后的整体尺寸，再点「保存 GLB」。</li>
+<li>在浏览器下载记录中确认保存结果。建议重新打开生成文件检查内容后再决定是否外发。工具不会自动发送文件。关闭窗口也无法撤回已另存、复制或发送的文件。</li>
+</ol>
+
+<h2><span>03</span>在另一台电脑打开</h2>
+<ol>
+<li>运行完整离线查看器。点击「打开图纸」选择 GLB，或直接拖入窗口。无需同时携带原 STEP。</li>
+<li>点顶部图纸名，将「外部 GLB 的坐标单位」设为「米（标准）」。1 个模型单位对应 1,000 mm。若刚改过单位，重新导入并核对一处已知尺寸。</li>
+<li>如需还原交接配色，在「零件配色」选择「图纸原色」。核对件数、相对位置和整体尺寸。</li>
+</ol>
+<table>
+<thead><tr><th>项目</th><th>内容与使用边界</th></tr></thead>
+<tbody>
+<tr><td>几何</td><td>保留范围内三角片，不减面。按索引取实际引用的顶点。坐标采用 GLB 单精度浮点数，米制换算存在舍入。</td></tr>
+<tr><td>位置</td><td>保留原装配相对位置和镜像关系。整组选件按实际网格包络中心移到原点，绝对装配坐标已变化。</td></tr>
+<tr><td>名称和配色</td><td>按实例逐件导出，保留单件基础色。原装配树路径、别名、报价、评审标注、纹理和外部资源不写入文件。</td></tr>
+<tr><td>重新测量</td><td>只能依据网格。原 STEP 精确曲面、原生体积积分和原底稿关联不会保留。需要曲面复核、精确核重或追溯修订时，请回到受控原图。</td></tr>
+</tbody></table>
+<aside><b>轻量来自复用几何。</b>在一份教学装配重复布置的测试图里，8,192 个实例、7,423,488 个三角片共用 20 组几何。原文件配色的 GLB 约 1.53 MiB。若每个实例都有不同颜色、零件几乎不重复，或曲面网格很密，GLB 仍可能比原 STEP 更大。</aside>
+<details><summary>资源限制与生成失败</summary>
+<p>导出在本机分段完成。默认限制约 160 MiB，低内存设备约 60 MiB，另按工作内存、装配规模和方向数量检查。若预估资源不足、索引越界、变换无效或单精度换算会合并三角片端点，工具会停止。建议按子组件分批交接，并在原图中核对异常几何。</p>
+<p>静态网格使用标准 GLB 2.0，位置、法线和拓扑按需共享。没有可用法线时，查看器会在重新打开后重算法线，画面明暗可能有变化。文件不带动态骨骼、变形和动画。</p>
+</details>
+<footer>采衡 3D · 本地技术交接 · 匿名编号仅减少文字披露，几何仍可提取。</footer>
+</main></body></html>

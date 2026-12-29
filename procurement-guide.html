@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>采衡 3D · 采购测算方法与边界</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f7f9;color:#172b3b;font:15px/1.8 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}main{max-width:820px;margin:auto;background:#fff;padding:clamp(20px,5vw,60px)}header{color:#087c72;font-weight:650}h1{font-size:30px;line-height:1.3;margin:16px 0 10px;letter-spacing:-.5px}h2{border-top:1px solid #dfe6eb;margin:30px 0 10px;padding-top:20px;font-size:19px}p,ul{margin:8px 0}aside{font-size:14px;line-height:1.8;background:#edf7f5;border-left:3px solid #087c72;padding:14px 17px;margin:15px 0}ul{padding-left:1.4em}li{margin:5px 0}a{color:#087c72}small{color:#637583}b{font-weight:620}table{font-size:14px;border-collapse:collapse;width:100%}th,td{border-bottom:1px solid #dfe6eb;text-align:left;padding:9px 8px;vertical-align:top}th{background:#f4f7f9}td:first-child{white-space:nowrap;font-weight:600}@media print{main{padding:0}h2,aside{break-inside:avoid}a{color:inherit}}
+</style></head>
+<body><main>
+<header>采衡 3D　/　采购测算</header>
+<h1>从图纸尺寸到询价依据</h1>
+<p>一个零件选一种材料。先核对图纸单位、版本和材料牌号，再选制造工艺。多个零件会按同一种密度合计，保留装配位置。分材时按 B，在混材重量清单中分配材料，再分别核价。</p>
+<aside><b>面板内置参数用于演示换算。</b> 试算前用材料数据表、模厂方案和供应商实际工艺替换密度、压力、穴数、损耗和安全系数。单价与费用初始留空。正式定价、验收和机台选型需另行复核。</aside>
+<p><a href="quality-guide.html">体积与曲面验图</a>　<a href="properties-guide.html">STEP 复核</a>　<a href="bom-guide.html">采购用量</a>　<a href="guide.html">使用指南</a></p><h2>01　几何与重量</h2>
+<p>按原始装配位置计算，爆炸、零件隐藏和视图剖切不会改变测算结果。坐标按毫米处理。长度单位错 10 倍，面积会错 100 倍，质量会错 1,000 倍。</p>
+<table><thead><tr><th>项目</th><th>测算口径</th></tr></thead><tbody>
+<tr><td>包络体积</td><td>所有所选顶点在装配坐标 X、Y、Z 三轴上各取最大跨度，三者相乘。轴向包络包含内部空隙，零件摆向会影响结果。</td></tr>
+<tr><td>表面积</td><td>所有三角面面积相加，含内孔、内壁及互相接触的面。做喷涂、电镀、阳极氧化前需确认遮蔽与不可达面。</td></tr>
+<tr><td>净体积</td><td>优先采用通过核对的实体积分；网格按有向四面体求和取绝对值。按实例逐件累计。不扣除零件间的实体交叠。若零件是网格分片、开放曲面或多壳方向冲突，改填 CAD 实体总净体积。</td></tr>
+<tr><td>估算净重</td><td>净体积（cm³）× 密度（g/cm³）得到克数。显示为 kg 时已除以 1,000。示例铝型材 6063 采用 2.70 g/cm³，见 <a href="https://www.hydro.com/globalassets/08-about-hydro/hydro-worldwide/germany/extrusion-germany/alloy-data-sheets/hydro-en-aw-6063.pdf#page=2" target="_blank" rel="noreferrer">Hydro 技术数据表</a>。其余预置密度也仅作试算起点，需按具体牌号、含纤量和供应状态复核。</td></tr>
+</tbody></table>
+<p>闭合检查会合并重合接缝顶点，并核对每条边均由两个方向相反的面共用。该检查不能识别全部自交、内部重复实体、缩孔或材料不均。曲面与细孔仍有三角网格误差。手填体积只替换净体积，包络、表面积和投影保留模型来源。</p>
+<h2>02　挤压型材</h2><p>单选一件，点「挤压毛坯」。沿轴全长叠合成品投影，保留通腔，找回局部去料。点截面图核对后钻孔，按单边分别填写外形和内腔余量，再分别填写两端加长。外形包含敞口槽，内腔只计保留的贯孔。旧底稿的统一单边余量会同时带入两项。按供应商同版图、实测米重复核后再询价。</p>
+<aside>金属截面 mm² × 密度 g/cm³ ÷ 1,000 = 米重 kg/m<br>米重 × 含端面加长的坯长 mm = 锯切坯重 g<br>投料还要加一刀锯缝。净重 ÷ 收得率仅用于预算对比。</aside><p><a href="./extrusion-guide.html">三维毛坯、来图复核、锯切与铝屑抵扣 →</a></p>
+<h2>03　注塑与压铸</h2>
+<p>以开模方向为视线，将所选三角面投影到垂直平面，按轮廓并集合并重叠，只保留投影方向实际贯通的孔。面板用 1,536 × 1,536 采样网格估算，并与 512 × 512 结果比较。差异超过 1.5% 会提示。两档结果相近也不代表精度保证。</p>
+<p>所选轮廓代表一个穴位。多个零件分开排模时，不宜直接用原装配投影。改填 CAD 排模确认的投影面积，若已经包含全模所有零件，应把模穴数填 1。若该面积已含流道及附加投影，比例填 0%，防止重复。</p>
+<aside>总承压投影（mm²）= 单穴投影（cm²）× 100 × 穴数 ×（1 + 附加投影比例）<br>锁模力初估（tf）= 总承压投影（mm²）× 压力（MPa）× 安全系数 ÷ 9,806.65<br>1 tf 是一公吨力，等于 9.80665 kN。</aside>
+<p>例如注塑件单穴投影 100 cm²、2 穴、流道附加 15%、等效型腔压力 40 MPa、安全系数 1.25，试算锁模力约 117.27 tf。压力、附加比例和系数均为假设。流道投影比例仅影响锁模力，不会自动增加料重。请单独按用料、回料和损耗修正材料利用率。</p>
+<ul>
+<li>注塑使用等效型腔压力。实际开模力取决于充填、保压过程中整个承压面的压力分布。参见 <a href="https://www.keyence.com/ss/products/measure-sys/machining/formula/injection-molding.jsp" target="_blank" rel="noreferrer">KEYENCE 注塑公式</a> 与 <a href="https://help.autodesk.com/cloudhelp/2019/ENU/MoldflowInsight-Modelprep/files/GUID-5C97629F-C5C5-4A6D-BD2A-55FE6A4A5EE2.htm" target="_blank" rel="noreferrer">Autodesk 锁模力建模</a>。</li>
+<li>压铸使用压射阶段的峰值金属比压。计入料饼、浇排系统、溢流及滑块受力，核实增压与瞬时峰值。参见 <a href="https://cwmdiecast.com/wp-content/uploads/2020/06/Die-Casting-Prod-Design-NADCA-min.pdf#page=97" target="_blank" rel="noreferrer">NADCA 压铸设计资料第 4 章</a>。</li>
+<li>最终机型需同时核对模具外形、拉杆内距、模厚、开模行程、顶出、压室或注射容量以及模具的侧向负载。设备名义吨位与模具自身重量是两个量。</li>
+</ul>
+<h2>04　核价与询价</h2>
+<p>选择 CNC 时，默认取包络长宽高，允许改大以计入夹持和加工余量。钣金需填单件展开坯料长、宽、厚。按定尺和排样另计材料利用率。留空的费用不计入小计。</p>
+<aside>除型材外，计价用量 = 毛料质量 ÷ 材料利用率<br>机台费用 = 机时费 × 每周期秒数 ÷ 3,600 ÷ 每模穴数<br>试算小计 =（投料成本 + 机台费用 + 后加工费）÷ 成品良率 + 模具费 ÷ 合格品摊销量</aside>
+<p>型材按上节口径。其余工艺的材料利用率仅计切损、排样、浇道等用料差异，良率仅计合格率，避免重复折损。没有指定坯料时从净重起算。机台费用在非模塑工艺下按一件或一组计。后加工费假定每一投产件均发生。含税口径、运输包装、利润、废料回收抵扣和阶梯价需另行确认。</p>
+<p>输入原料单价后，展开“价格敏感项”可逐项试算每公斤料价上涨 1 元、良率下降 1 个百分点、周期增加 1 秒或摊销量减半的影响。各项独立变动，其余参数保持原值。摊销量减半时向下取整。尚未填写的机时或模具费不参加对应试算。</p>
+<p>点击「工艺对比 ↓」可直接跳到对比栏。用「＋ 添加工艺」或切换制造工艺，保留同一组选件下的各方案。净重和投料统一为 g，按投产一件或一组显示。未税小计按合格一件或一组计算，良率影响小计。净体积共用，材质、密度、料价和其余工艺参数按各方案核对。请先比较列出的已计费用，尤其留意仅含原料的试算。<br>点方案切回，点「补原料价」或「去补录」可直达相应字段。未填单价暂不显示金额，明确填写 0 才按零价试算。恢复底稿后，如型材尚未载入全长投影，点「重算投影」。压铸、注塑的锁模投影与材料计价独立，已有小计时仍需核对吨位。“重置参数”会清除当前选择的全部工艺方案。评审会话含核价底稿，留作内部使用。</p>
+<h2>专项核价</h2><p><a href="station-guide.html">沿轴截面与米重</a>　<a href="cutlist-guide.html">定尺与锯缝</a>　<a href="stock-guide.html">毛坯摆向</a>　<a href="press-guide.html">吨位、穴数、周期与机台</a>　<a href="coating-guide.html">表面处理</a>　<a href="repricing-guide.html">调价与废料抵扣</a></p><p>以上专项与侧栏基础试算分别计算。型材排料已含的锯缝、批费或模具摊销等项目不得重复相加。<a href="offer-guide.html">方案比价</a>时先统一币种、税率、交付数量、工装归属和费用边界。</p><p><small>本页和所有计算均可离线使用。仅点开外部技术资料时需要联网。</small></p>
+</main></body></html>

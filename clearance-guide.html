@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>采衡 3D · 两件最短距离与配合复核</title>
+<link rel="icon" href="assets/brand.svg">
+<style>
+:root{--ink:#172b3b;--muted:#526978;--green:#08776c;--amber:#a44912;--line:#dce6eb}
+*{box-sizing:border-box}
+body{margin:0;background:#f3f6f8;color:var(--ink);font:15px/1.72 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:980px;margin:auto;background:white;padding:clamp(18px,5vw,45px)}
+h1,h2,h3,p,ul,ol,figure,fieldset{margin:0}
+p,ul,ol{margin-top:8px}li{margin:6px 0}ul,ol{padding-left:1.55em}
+nav,nav b{display:flex;gap:12px;align-items:center;flex-wrap:wrap}nav{font-size:14px}nav b{font-size:16px;margin-right:auto}
+a{color:var(--green);text-underline-offset:4px;text-decoration-color:#9accc4}
+header{margin:24px 0;padding:22px 27px;background:#193a48;color:white;border-radius:12px}
+header small{color:#9cdbd1;letter-spacing:.07em}header p{color:#dae8eb}
+h1{font-size:clamp(24px,3vw,31px);line-height:1.4;margin:5px 0}
+h2{font-size:20px;line-height:1.4;padding-top:23px;margin:26px 0 12px;border-top:1px solid var(--line)}
+h2 span{color:var(--green);margin-right:12px}h3{font-size:16px}
+fieldset{min-width:0;padding:17px;border:1px solid var(--line);border-radius:10px}
+legend{font-size:14px;padding:0 8px;color:var(--muted)}
+input{margin:0 3px 0 0;accent-color:var(--green);cursor:pointer}
+label{margin-right:15px;font-size:14px;cursor:pointer}
+input:checked+label{font-weight:650;color:var(--green)}
+.demo{display:grid;grid-template-columns:4fr 5fr;align-items:center;gap:14px;margin-top:14px}
+figure{padding:8px 12px;background:#f5f9fb;border-radius:9px}
+figcaption{color:var(--muted);font-size:12px;text-align:center}
+svg{display:block;width:100%;max-width:340px;margin:auto}
+svg text{fill:#2d586a;font-size:15px;font-weight:600}
+svg .b{fill:#f9c18e;fill-opacity:.8;stroke:#ac4d11;stroke-width:2}
+svg .dim{stroke:#963e0e;stroke-width:2.5;fill:#963e0e}
+svg .read{font-size:14px;fill:#963e0e}
+.choice{display:none}
+article{padding:5px 12px;font-size:14px}
+article strong{color:var(--green);font-size:23px;display:block}
+article.cross strong,article.inside strong{color:var(--amber)}
+#apart:checked~.demo .apart,#cross:checked~.demo .cross,#inside:checked~.demo .inside{display:block}
+aside{padding:12px 17px;margin:14px 0;border-radius:7px;color:#28554f;background:#edf7f4;font-size:14px}
+.warn{color:#864508;background:#fff5e7}
+table{border-collapse:collapse;width:100%;font-size:14px}
+td,th{padding:9px 10px;text-align:right;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:#f3f7f8}td:first-child,th:first-child{text-align:left;font-weight:610}
+details,footer{font-size:14px;color:var(--muted);margin-top:15px}
+summary{color:var(--green);cursor:pointer;font-weight:620}
+kbd{background:#f7fafb;font:13px monospace;padding:2px 6px;border:1px solid var(--line);border-radius:4px}
+footer{border-top:1px solid var(--line);margin-top:26px;padding-top:16px;font-size:13px}
+@media(max-width:660px){
+  .demo{grid-template-columns:1fr}
+  nav b{width:100%}header,fieldset{padding:14px}
+  td,th{padding:8px 4px;font-size:12px}label{margin-right:9px}h2{font-size:19px}
+}
+@media print{
+  body{background:white}main{padding:0}nav a,label,input,.demo figure{display:none}
+  article.choice{display:block}.demo{display:block}
+  h2,h3{break-after:avoid}article,tr,aside{break-inside:avoid}
+  header,header small,header p{background:white;color:var(--ink);padding:0}
+}
+</style>
+</head>
+<body><main>
+<nav><b><img src="assets/brand.svg" width="27" height="27" alt="">采衡 3D　/　两件最短距离</b>
+<a href="guide.html">看图指南</a><a href="section-guide.html">二维截面测量</a><a href="procurement-guide.html">采购测算</a></nav>
+<header><small>装配检查 · 配合风险</small>
+<h1>两件靠得最近的位置在哪里？</h1>
+<p>只选两个零件，在选件面板点「两件最短距离」或按 <kbd>J</kbd>。工具按原装配位置寻找两片表面间最短的直线段，再把最近点带到主图复核。</p></header>
+
+<fieldset>
+<legend>点选三种装配关系，比较表面距离</legend>
+<input id="apart" type="radio" name="demo" checked><label for="apart">分离</label>
+<input id="cross" type="radio" name="demo"><label for="cross">相交</label>
+<input id="inside" type="radio" name="demo"><label for="inside">包含</label>
+<div class="demo">
+<figure>
+<svg viewBox="0 0 320 194" role="img" aria-label="边长 10 和 4 毫米的两个实心方块。分离时相距 2 毫米，边界交叉时为零，同心嵌套时两表面相距 3 毫米。">
+  <rect x="73" y="36" width="120" height="120" fill="#cde8e5" stroke="#126b66" stroke-width="2"/>
+  <text x="86" y="58">A</text><text x="133" y="179" text-anchor="middle">10 mm</text>
+  <g class="choice apart">
+    <rect class="b" x="217" y="72" width="48" height="48"/><text x="235" y="101">B</text>
+    <path class="dim" d="M193 96H217"/><circle class="dim" cx="193" cy="96" r="2.5"/><circle class="dim" cx="217" cy="96" r="2.5"/>
+    <text class="read" x="209" y="60" text-anchor="middle">2 mm</text>
+  </g>
+  <g class="choice cross">
+    <rect class="b" x="169" y="72" width="48" height="48"/><text x="187" y="101">B</text>
+    <circle class="dim" cx="193" cy="72" r="3.4"/><circle class="dim" cx="193" cy="120" r="3.4"/>
+    <text class="read" x="217" y="60" text-anchor="middle">0 mm</text>
+  </g>
+  <g class="choice inside">
+    <rect class="b" x="109" y="72" width="48" height="48"/><text x="127" y="101">B</text>
+    <path class="dim" d="M157 96H193"/><circle class="dim" cx="157" cy="96" r="2.5"/><circle class="dim" cx="193" cy="96" r="2.5"/>
+    <text class="read" x="175" y="86" text-anchor="middle">3 mm</text>
+  </g>
+</svg>
+<figcaption>实心方块中心截面 · A 边长 10 mm，B 边长 4 mm</figcaption>
+</figure>
+<div>
+<article class="choice apart"><h3>两面分开</h3><strong>表面距离 2 mm</strong>
+<p>两方块沿同一轴线放置，中心相距 9 mm。扣除两块在这个方向的半边长，得到 9 − 5 − 2 = 2 mm。</p>
+<p>两平行面的最近点可能有很多组，工具显示其中一组。</p></article>
+<article class="choice cross"><h3>边界有公共点</h3><strong>表面距离 0 mm</strong>
+<p>两方块的表面发生相交。两面刚好接触、局部重合也会得到零距。</p>
+<p>零距不能给出穿透深度。请在主图剖开，确认接触关系、设计意图和可接受的装配条件。</p></article>
+<article class="choice inside"><h3>B 完全处在 A 的材料内部</h3><strong>表面距离 3 mm</strong>
+<p>两方块同心，两层边界相距 5 − 2 = 3 mm。虽然表面间有正距离，两件仍然发生实体重叠。</p>
+<p>要判断 B 处在空腔中还是材料内，还需检查剖面与实体干涉。</p></article>
+</div>
+</div>
+</fieldset>
+
+<h2><span>01</span>从最近点到评审问题</h2>
+<ol>
+<li>在零件树核对两个实例的名称和父组件。同一型号装在不同位置，可以分别选取。已选隐藏件也会参与，临时爆炸、剖切和画面缩放不改变计算位置。</li>
+<li>查看 A、B 的原装配坐标及「B − A」各方向有符号分量。总距离取三维直线长度。若要核对指定方向、特定孔槽或图纸标注的功能面，请另做定向测量。</li>
+<li>点「在主图定位最近点」查看附近的截面，检查端点是否落在关注的配合面。去除无关零件遮挡后，可继续做<a href="section-guide.html">截面测量</a>。点「记入评审」，把位置和待核问题留给供应商。</li>
+<li>如果出现「按 STEP 曲面复核」，可以用当前本机内核匹配原图，再比较曲面距离与网格读数。出现匹配失败、缺面或曲面容差提示时，请在受控原图复核。</li>
+</ol>
+<aside>建议向供应商确认该处是否需要留隙、接触或压入，要求的最小间隙是多少。请说明尺寸偏差、装配偏移、涂层净增厚和工作温升对配合的影响，并提供测量基准、检具和判定标准。</aside>
+
+<h2><span>02</span>曲面离散会影响小间隙</h2>
+<p>下表来自随附教学 STEP 的独立复算，单位均为 mm。数值在本机通过浏览器版 OCCT 生成两档三角网格，另由 OCP 7.9.3.1 直接读取 STEP 曲面计算。不同导入方式的网格可能有差异。</p>
+<table>
+<thead><tr><th>教学件</th><th>普通网格</th><th>精细网格</th><th>STEP 曲面</th></tr></thead>
+<tbody>
+<tr><td>H01 与 H02</td><td>2.0000</td><td>2.0000</td><td>2.0000</td></tr>
+<tr><td>H01 与 S01</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>B01 与 S04</td><td>2.3000</td><td>2.3000</td><td>2.3000</td></tr>
+<tr><td>H02 与 B02</td><td>7.9376</td><td>7.9844</td><td>8.0000</td></tr>
+<tr><td>R03 与 R04</td><td>5.7364</td><td>5.7841</td><td>5.8000</td></tr>
+</tbody></table>
+<p>以 R03 与 R04 为例，曲面被一段段平面近似后，普通网格读数比原曲面小约 0.064 mm。其他零件的偏差方向和大小可能不同。这个差值不能直接加到其他读数上。</p>
+<aside class="warn">标出的精度位数用于定位。网格误差、CAD 几何容差和制造公差分别来自不同环节，不能相互替代。微小间隙、关键配合与验收应以受控原图、工艺要求和检测结果为准。</aside>
+
+<h2><span>03</span>搜索范围和中止条件</h2>
+<ul>
+<li><b>只用已载入的表面。</b>曲面和开壳也能测量，工具不会自动补厚或补面。模型选读、未导出几何和缺面可能使最近位置变化。</li>
+<li><b>网格搜索完成。</b>两件分别建立分层包围盒。用包围盒之间的距离排除不可能更近的区域，再比较三角面的内部投影、边与边、穿面和共面接触。计数是实际比较的三角片对数，其余区域按距离下界排除。若已经找到公共点，表面距离不能再小。</li>
+<li><b>搜索未完成。</b>若达到计算上限，已有结果足以估计范围时，只显示当前网格的距离区间。下界来自尚未排除的区域，上界来自已找到的点对。区间不包括网格与原曲面之间的误差。此时不能定位或把候选值记为最短距离。</li>
+<li><b>取消或重算。</b>点「取消」或关闭窗口会中止后台计算。首次预算 10 秒，达到上限后可延长至 30 秒重算。若校验未完成、线程异常或资源不足，可能无法给出区间。</li>
+</ul>
+<details><summary>资源上限与数值说明</summary>
+<p>合计最多 200 万顶点、120 万三角片，另按顶点、索引和包围盒树预估内存，达到容量上限会提前停止。低内存设备采用较小的预算。首次最多比较 1,200 万对三角片、访问 2,000 万对包围盒。延长计算后，两项预算均为初始的三倍。</p>
+<p>后台线程不可用时，只对不超过 1.8 万三角片、5.4 万顶点的小型选件进行短时兼容计算。普通和精细导入的验证样例分别使用相对线性偏差 0.001、0.00025，角度偏差 0.32、0.16 弧度。</p>
+<p>投影、最近点和变换按双精度数值计算。接近共面或接近平行时，部分方向判断会使用原浮点数的二进制表示进行再计算。原网格已损失的细节无法恢复。坐标很大且间距极小时，请回到设计软件核对。</p>
+</details>
+<footer>采衡 3D · 本地装配测量 · 仅用于工艺沟通和采购评审</footer>
+</main></body></html>

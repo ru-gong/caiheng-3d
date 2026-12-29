@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';base-uri 'none';form-action 'none'">
+<title>方案比价 · 采购操作指南 | 采衡 3D</title>
+<style>
+*{box-sizing:border-box}html{scroll-padding-top:18px}body{margin:0;background:#f3f6f8;color:#172b3b;font:15px/1.75 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}main{max-width:920px;margin:auto;background:#fff;padding:clamp(18px,5vw,60px);border-top:5px solid #087c72}header,nav,footer{display:flex;align-items:center;justify-content:space-between;gap:9px;flex-wrap:wrap}header{color:#087c72;font-weight:630}header b{background:#fff2df;color:#8b4a13;border-radius:4px;padding:2px 9px;font-size:12px}h1{font-size:29px;letter-spacing:-.5px;line-height:1.45;margin:18px 0 8px}h2{margin:30px 0 16px;padding-top:19px;border-top:1px solid #dbe5ea;font-size:21px;line-height:1.5}h2 span{font-weight:550;color:#087c72;padding-right:10px;font-size:15px}h3{font-size:16px;margin:19px 0 8px}p,ul,ol{margin:8px 0}ul,ol{padding-left:1.5em}li+li{margin-top:7px}a{color:#076e64;text-decoration:none}a:hover{text-decoration:underline}nav{justify-content:flex-start;gap:5px 20px;margin:16px 0;padding:10px 0;color:#536777;font-size:14px}strong,b{font-weight:625}aside{font-size:14px;color:#244e4b;border-left:3px solid #087c72;background:#eef7f5;padding:12px 16px;margin:15px 0}aside p:first-child{margin-top:0}aside p:last-child{margin-bottom:0}small,footer{color:#566c7a;font-size:13px}.hint{background:#fff5e6;color:#844d1c;border-color:#d99a4c}.wrap{overflow:auto}table{border-collapse:collapse;font-size:14px;width:100%;margin:8px 0}th,td{padding:9px 10px;text-align:left;vertical-align:top;border-bottom:1px solid #dfe6eb}th{font-weight:580;background:#f3f7fa;color:#435968;white-space:nowrap}.fields td:first-child{width:26%;min-width:125px;color:#355570;font-weight:550}.numbers td,.numbers th{text-align:right;white-space:nowrap}.numbers td:first-child,.numbers th:first-child{text-align:left}.numbers .best{background:#e6f5f1;color:#11695f;font-weight:600}pre{font:13px/1.8 ui-monospace,"Microsoft YaHei",monospace;background:#f5f8fa;padding:10px 14px;border-radius:6px;overflow:auto;tab-size:14;user-select:all}footer{margin-top:30px;padding-top:18px;border-top:1px solid #dfe6eb}kbd{font-family:inherit;color:#415c70;border-bottom:1px solid #cad8df;background:#f3f6f8;border-radius:4px;padding:1px 4px}
+@media(max-width:530px){h1{font-size:24px}h2{font-size:18px}body{font-size:14px}.fields td:first-child{min-width:90px}td,th{padding:8px 6px}}
+@media print{@page{size:A4;margin:14mm}main{padding:0}body{background:white;font-size:10pt}nav,footer,pre{display:none}h2,h3{break-after:avoid}aside,tr,li{break-inside:avoid}table{font-size:9pt}.wrap{overflow:visible}h1{font-size:18pt}h2{font-size:14pt}}
+</style>
+</head>
+<body>
+<main>
+<header>采衡 3D　/　方案比价 <b>仅内部评审</b></header>
+<h1>把几份报价放到同一批量上核对</h1>
+<p>先确定每组要交什么，再看满足合格需求需要付多少钱、什么时候能交，以及哪份报价还缺证据。所有示例均为虚构，税率与价格只作演算。</p>
+<nav><a href="#start">开始比价</a><a href="#rfq">询价与回收</a><a href="#excel">粘贴 Excel</a><a href="#fees">费用与税率</a><a href="#quantity">阶梯与回本</a><a href="#evidence">交期与证据</a><a href="#save">保存与交接</a></nav>
+
+<h2 id="start"><span>01</span>先选对零件，再录报价</h2>
+<ol>
+<li>在零件树或模型中选择一件或一组零件，打开<b>方案比价</b>。例如选一对端盖和四枚紧固件，需求 500 组，就表示要 500 对端盖和 2,000 枚紧固件。按单件采购时只选一个实例。</li>
+<li>点<b>范围与工艺</b>，记下图号、版次、材料状态、表面处理、交货地点、关键验收要求及共同的交期起算点。可以从当前采购测算带入内部参考用量与试算值。更改测算后，需重新带入。</li>
+<li>填写合格需求和比价日。第二、第三档可留空。每档均按独立的一次下单、一次发运核算，不能把各档相加当作年度总额。</li>
+<li>点<b>粘贴报价</b>批量录入，或直接填写编辑栏并用<b>＋ 方案</b>新增。小屏先点<b>填报价 / 粘贴报价</b>。点击表中的方案或待核提示可定位相应字段。</li>
+<li>用<b>基准</b>指定对照报价。报价版本、供货范围、有效期和交期未核齐时，保留可算金额，暂停显示相对价差。</li>
+</ol>
+<aside>顶部可切换已存组合。前几项和总数相同的组合，会在选择框及内部询价页显示实例顺序上的差异，例如“第 4 件 #6”。“序”只在当前列表内用于区分，展开“范围与工艺”核对完整成员后再询价。点<b>回选模型</b>会关闭比价页，在树和模型中选中相应实例。需要核另一套搭配时，调整所选零件后重新打开比价页。</aside>
+
+<h2 id="rfq">还没收到报价时，先生成独立询价单</h2>
+<p>点比价页顶部<b>询价与回收</b>。手写可供本次询价的规格、版次、计价单位、数量、交付条件、问题与截止时间。确认外发预览后，下载单独的供方 HTML。换图或关闭应用前，一定要另存内部评审底稿，以便按当前轮次收件。</p>
+<p>供方在本机用浏览器填写并下载报价回执 JSON。回到同一组合，点<b>回收报价</b>，检查原话、版本、单位和费用后再确认追加。供方自报一致时，采购仍需手工核准范围。<a href="./rfq-guide.html">查看从询价到回收的完整操作 ↗</a></p>
+<p>若从“每组 1 件”改为“每组 1 箱”，旧回执将标记<b>仅存查</b>，保留原轮次与单位，停止参与当前试算。请索取新版报价并在“基准”中选到当前版本。回收报价的供方和方案编号若与原始回执不同，将暂停计价。请还原自报信息或凭独立报价另列方案。登记时内部范围为空的，可在「范围与工艺」点「带入本轮询价范围」。</p>
+<p>回收报价后再改单价、起量、费用、税率或交期，会撤回原有的范围确认。改动列为<b>采购改值</b>，重新核对之前不计相对价差。请对照“询价记录”中的供方原话，保留修改依据。手填方案应填独立报价凭证，不能借用其他方案的回执标识。</p>
+<aside class="hint">“打印版 HTML”含内部比价记录。请只将单独核准的“采购询价单”交给供方，不要附带比价页、回执记录或底稿。</aside>
+
+<h2 id="excel"><span>02</span>从 Excel 或 WPS 一次带入多家报价</h2>
+<p>在<b>粘贴报价</b>中复制中文表头，粘贴到表格第一行，也可下载空白 CSV。若已有供方原表，可以直接复制含表头的单元格区域，用 <kbd>⌘V</kbd> 或 <kbd>Ctrl+V</kbd> 粘贴。只读取复制出来的文本及数字。请先把合并单元格展开，把公式结果核成可见数值。</p>
+<p><b>最少三列</b>为供应商、阶梯起量、单价。简表可以先建草稿，其他缺项随后补齐。下例可用来核对列的含义。</p>
+<div class="wrap"><table><thead><tr><th>方案编号</th><th>供应商</th><th>阶梯起量（组）</th><th>单价（元/组）</th><th>税价口径</th><th>货物税率</th></tr></thead><tbody>
+<tr><td>示例-甲</td><td>虚构一厂</td><td>1</td><td>18.00</td><td>未税</td><td>13%</td></tr>
+<tr><td>示例-甲</td><td></td><td>1000</td><td>16.50</td><td></td><td></td></tr>
+<tr><td>示例-乙</td><td>虚构二厂</td><td>500</td><td>13.56</td><td>含税</td><td>13%</td></tr>
+</tbody></table></div>
+<p>同一方案的每行都填相同编号。起量与单价逐行填，其他列允许只填一次。本例得到两份方案，甲有两档。没有方案编号时，每行独立新增，不按供应商名称合并。</p>
+<p>复制前先把“元/公斤”“元/千件”“元/箱”等换算成每组人民币并记录依据。整批运费、模具及检具总费另列。原表中的币种、计价单位和含税标记即使不导入，也会保留用于冲突检查。</p>
+<h3>确认前重点看四件事</h3>
+<ul>
+<li><b>列名和单位。</b> 展开“列名对应”，逐列检查原表头、首个值和目标字段。未识别列会标为“不导入”。每组多于一件时，单价、阶梯起量、包装、起订量和止摊量都按同一组折算。英文 SET 按套处理，须核对一套是否等于当前一组。表头以件、箱、公斤或十套、千片等倍数计的请查原单换算并注明，再使用组数导入。外币、万元、千克价和工作日须先统一口径并保留换算依据。</li>
+<li><b>税价。</b> 若表中同时有含税与未税价格，只选其中一列，另一列设为“不导入”。包装、样件和工装等也须采用所选口径。税率 13% 可写 13% 或 13。像 0.13 这样的值需先弄清是 13% 还是 0.13%，再补百分号。</li>
+<li><b>冲突。</b> 同号不同供应商、重复起量、同字段数值冲突或摊销重复时，先修正原表再粘贴。可以只勾选没有冲突的方案。修改映射或粘贴内容后要重新勾选。</li>
+<li><b>确认追加。</b> 核对预览后，勾选方案及确认框，再按“确认追加”。相同名称或编号要再次确认。新方案会排在原记录之后，初始空白栏可用于第一份。既有报价保留。导入后的供货范围仍由采购逐项确认。</li>
+</ul>
+<aside class="hint">普通模式点“查看虚构示例”只能预览。要练习全流程，先在比价页点“试用示例”。示例不进入评审底稿，退出演示后修改即丢弃。</aside>
+
+<h2 id="fees"><span>03</span>按这套口径填金额</h2>
+<div class="wrap"><table class="fields"><thead><tr><th>表头与字段</th><th>填写方式</th></tr></thead><tbody>
+<tr><td>方案编号、供应商、工艺路线</td><td>编号在本次粘贴内标识同一报价。不同版本、工艺或供货边界各用一个编号。供应商名相同也可分列。</td></tr>
+<tr><td>阶梯起量、单价、起订量、整包倍数</td><td>起量是这一价格适用的最低组数。起订量是 MOQ。整包倍数从零开始取整。例如 MOQ 为 501 组且整包为 20 组时，最低实付 520 组。无起订或整包限制时相应字段填 1。</td></tr>
+<tr><td>税价口径、货物税率</td><td>写“含税”或“未税”及相应税率。单价保留至多 6 位小数。各行分别按税率换算并四舍五入到分，汇总含税与未税两套金额。实际按双方确认的发票和合同复核。</td></tr>
+<tr><td>结算口径、预计合格率</td><td>选“按合格量付”时预计合格率留空，避免重复加损耗。选“按交货量付”时填采购方预计可接收比例，如 98%。若供方承担无偿补货，需按实际结算和交期承诺判断。</td></tr>
+<tr><td>包装费、运费、运费税率</td><td>包装按计费组数，运费按整批。已含单价或明确不收的填 0。运费另收费时，税率写“同货物”或实际百分数。物流随批量变化时应另建报价，不能沿用固定运费。</td></tr>
+<tr><td>模具口径、检具口径</td><td>两者分别填“无”“另付”“已含”或“到量降价”。另付时只填总费。已含时不再另计，到量是否降价另核。无此费用时金额栏留空。</td></tr>
+<tr><td>模具 / 检具摊额和止摊组数</td><td>“到量降价”时只填每组已含摊额和止摊组数。各档原始单价都必须包含该摊额。若对方已给出扣减后的整单价，选“已含”，避免二次扣减。</td></tr>
+<tr><td>打样总额</td><td>整个项目一次样件费，含样件物流。明确免费或已包含时填 0。量产后返还、抵扣、未达量补款等附带条件需分别做情景核算，不自动抵减。</td></tr>
+<tr><td>样件交期、量产交期</td><td>统一自然日和起算日，各自填到样、到货的总天数。若约定量产从签样起算，应先补入签样前耗时。无需打样且已确认时样件交期可填 0。</td></tr>
+<tr><td>报价凭证、报价日期、有效至、付款与交货条件、风险与待办</td><td>记录报价单号、书面回复、日期、账期、配送责任及待解决的具体事项。日期建议用 YYYY-MM-DD。以比价日核对有效期，复用旧底稿时检查日期是否需要更新。</td></tr>
+</tbody></table></div>
+<h3>单价含摊销，超过约定数量后只扣超量部分</h3>
+<p>单价 10 元，已含模具每组 1 元，前 100 组收取。新下单 150 组，原口径货款为 150 × 10 − 50 × 1 = 1,450 元。已计入其中的 100 元模具摊额不再另加。若从过往订单接续，请用双方确认的剩余收取数量。本工具不累计历次订单。</p>
+
+<h2 id="quantity"><span>04</span>看批量、跨档与回本</h2>
+<p>先按预计合格率把需求折成付费数量，向上取整，满足 MOQ 后再向上取整到整包倍数。按实付数量选满足门槛的最高档，整单用该价格。若报价为分段累进、年度返利或跨批累计，请向供方索取本批等效价格。</p>
+<p><b>未税每需求组</b>用未税首单总额除以合格需求。超量库存不冲减成本。若多买到某一阶的未税整单反而更低，“跨档核对”会同时给出追加量与预计余量，原单保持不变。建议先拿这个差异去谈原需求数量的价格，再考虑库存和运费。</p>
+<h3>虚构示例中，价差方向改变三次</h3>
+<p>进入“试用示例”，点“批量与回本”，选乙对比甲，上限填 6,000 组，再点“计算回本区间”。</p>
+<div class="wrap"><table class="numbers"><thead><tr><th>合格需求</th><th>甲未税总额</th><th>乙未税总额</th><th>乙减甲</th></tr></thead><tbody>
+<tr><td>500 组</td><td class="best">¥12,700.00</td><td>¥33,458.72</td><td>+¥20,758.72</td></tr>
+<tr><td>2,000 组</td><td class="best">¥42,450.00</td><td>¥45,458.72</td><td>+¥3,008.72</td></tr>
+<tr><td>6,000 组</td><td>¥110,250.00</td><td class="best">¥85,334.83</td><td>−¥24,915.17</td></tr>
+</tbody></table></div>
+<aside><p>乙从 2,381 组首次低于甲。到 2,401 组时，乙需要整包装到 2,500 组，金额又高过甲。2,441 至 6,000 组，乙持续不高于甲。这个判断只覆盖本次扫描的需求区间。</p><p>乙的量产交期晚于目标两天。继续核实交期和压铸质量，金额比较不能代替履约判断。</p></aside>
+<p>扫描会检查整包倍数、MOQ、阶梯切换和止摊点。它比较的是不同下单量下两条首单总额曲线，不估算投资回收年限。最多扫描 100 万组。没有共同适用阶梯或单方未税货款舍入为零时，该批量不参与价差与回本判断。</p>
+<p>已含摊额与到量扣减按同档货款在调整前后分别取分后相减。比如两件单价均为 1.13 元，第二件扣除 0.005 元，调整前为 2.26 元，调整后 2.255 元取分仍为 2.26 元。本单实际少付 0 元，不能另扣一分钱。</p>
+<p><b>敏感度</b>分别测试需求增减 20% 及货价上浮 5%。货价上浮只调整扣除已知限量摊额后的货款。内部原料情景按采购测算面板显示的计价用量乘材料涨幅，未计良率修正。需要供方提供调价条款后才能判断实际传导。</p>
+
+<h2 id="evidence"><span>05</span>拿着差异追问供应商</h2>
+<ul>
+<li>同一图号、材料状态和表面等级下，哪些费用包含在量产价？混批、分色、小批补单和整包装有何附加条件？</li>
+<li>若阶梯按实付组数生效，能否按现有需求执行下一档价格？如需上量，能否分批交付？运费、保管和在制品责任怎么拆？</li>
+<li>一次性费用包含几次修模、试模和检验？所有权、模具寿命、降价起点、未达量余款和换版处置如何书面确认？</li>
+<li>若按交货量付款，预计良率的依据是什么？不良品的补货、筛选、复验和延期由谁承担？提供首样结果、检具方案及关闭日期。</li>
+</ul>
+<p>将结论与凭证编号记入“风险和待办”。修改供方、工艺或统一范围后需重新核对。比价结果不构成供方准入、质量放行、定点或下单承诺。</p>
+
+<h2 id="save"><span>06</span>保存、回读与保密</h2>
+<p>关闭比价页会保留当前会话中的真实输入。关闭应用或换图前，请在主界面导出菜单中保存<b>评审底稿 JSON</b>。下次打开同一模型、单位与精度，再载入底稿。导入会先核对实例范围和字段，失败时应继续使用原记录。</p>
+<p>打印版 HTML 是当前组的内部快照，单独打开后使用 <kbd>⌘P</kbd> 或 <kbd>Ctrl+P</kbd> 打印。CSV 也只导出当前组，按全部方案和需求档逐行列出原始条件、费用、差额和待核项。同名件可核对当前图内的实例编号，连续编号合并展示。超长清单请在打印版 HTML 中展开全部成员。需要保留回本结果时，请先完成扫描再导出。HTML 和 CSV 不能替代可回读的内部底稿。</p>
+<aside class="hint">报价、内部工艺试算和比价导出只供内部使用。给供应商讲图时，请从供应商版预览中单独核对勾选内容、截图和文字后再发送。不要把内部底稿、比价 HTML 或 CSV 夹带在对外材料中。</aside>
+<small>上限为每组 12 份报价、每份 10 档、每次粘贴 120 行及 48 列。每组可保留 24 轮询价、合计 48 份原始回执。单份内部底稿可记录 256 组合计 30 万次实例引用。</small>
+<footer><a href="./procurement-guide.html">采购测算方法与边界 ↗</a><a href="./supplier-guide.html">供应商讲图与询价单 ↗</a></footer>
+</main>
+</body>
+</html>

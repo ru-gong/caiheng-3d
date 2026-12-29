@@ -1,0 +1,94 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {createPress} from '../press.js';
+import {supplierHTML} from '../press-output.js';
+import {JSDOM} from './optional-dom.mjs';
+
+test('独立弹窗从侧栏试算、换单位、切页补录、演练、导出、回读到恢复与清除', {skip:!JSDOM},async()=>{
+  const dom=new JSDOM('<!doctype html><body></body>',{url:'http://localhost/'}),w=dom.window;
+  const saved={url:globalThis.URL,doc:globalThis.document};
+  const notices=[],exceptions=[];
+  let file,link,marks=0;
+  w.addEventListener('error',e=>exceptions.push(e.error));
+  globalThis.document=w.document;
+  globalThis.URL={createObjectURL(blob){file=blob;return 'blob:press-local'},revokeObjectURL(){}};
+  w.HTMLDialogElement.prototype.showModal=function(){this.open=true};
+  w.HTMLDialogElement.prototype.close=function(){this.open=false;this.dispatchEvent(new w.Event('close'))};
+  w.HTMLAnchorElement.prototype.click=function(){link=this.download};
+  const app=createPress({notify:t=>notices.push(t),mark:()=>marks++});
+  const get=s=>w.document.querySelector(s);
+  const field=(i,k)=>get('[data-pr-field="'+i+':'+k+'"]');
+  const action=k=>get('[data-pr-action="'+k+'"]');
+  const click=k=>{const el=action(k);assert.ok(el,'button '+k);assert.ok(!el.disabled&&!el.hidden,k);el.click()};
+  const set=(i,k,v)=>{
+    const el=field(i,k);assert.ok(el&&!el.disabled,k);el.value=v;
+    el.dispatchEvent(new w.Event(el.localName==='select'?'change':'input',{bubbles:true}));
+  };
+  const result=()=>get('.pr-results').textContent;
+  const seed={part:{id:0,name:'保密<svg onload=alert(1)>图号'},process:'injection',projected:10000,manualProjected:false,
+    mass:105,density:1.05,material:'<script>不可信材质</script>',axis:'Z',pressure:40,cavities:2,runner:15,safety:1.25,
+    cycle:40,yield:98,hourly:180,tool:10000,lot:20000};
+  const only=()=>app.saveState().books[0];
+  try{
+    app.open();assert.equal(get('dialog'),null);assert.equal(notices.length,1);
+    app.open(seed);
+    assert.ok(get('dialog[open]'));assert.equal(marks,0);assert.equal(app.saveState(),undefined);
+    assert.equal(get('svg,script,iframe'),null);assert.equal(field(0,'area').value,'100');
+    assert.match(result(),/117\.27/);assert.match(result(),/单次容量/);
+    set(0,'vendor','<img src=x>私有甲');set(0,'machine','机台A');set(0,'clamp','125');
+    assert.match(result(),/上浮后锁模差/u);assert.match(result(),/-3\.99/);assert.equal(get('img'),null);
+    set(0,'forceUnit','kN');assert.equal(field(0,'clamp').value,'1225.83125');
+    assert.equal(only().plans[0].forceUnit,'tf');
+    set(0,'clamp','1150');assert.equal(only().plans[0].forceUnit,'kN');
+    set(0,'forceUnit','tf');assert.equal(field(0,'clamp').value,'117.267364');
+    assert.equal(only().plans[0].clamp,'1150');assert.doesNotMatch(result(),/申报锁模力低于/);
+    set(0,'forceUnit','kN');assert.equal(field(0,'clamp').value,'1150');
+    set(0,'clamp','1225.83125');
+    set(0,'forceUnit','tf');assert.equal(field(0,'clamp').value,'125');
+    set(0,'extra','30');set(0,'capacity','255');set(0,'basis','ps');
+    assert.match(result(),/暂不计算料量差/);
+    set(0,'basis','actual');assert.match(result(),/\+15/);
+    set(0,'massUnit','kg');assert.equal(field(0,'capacity').value,'0.255');assert.equal(field(0,'basis').value,'actual');
+    set(0,'capacity','0.254');assert.equal(field(0,'basis').value,'');
+    set(0,'basis','actual');set(-1,'mass','104');assert.equal(field(0,'basis').value,'');
+    set(-1,'qty','5000');set(0,'basis','actual');
+    click('time');assert.equal(field(0,'hourly').value,'180');assert.equal(field(1,'hourly').value,'');
+    assert.ok(get('[data-pr-row="tool"]').hidden);assert.ok(field(0,'tool').disabled);
+    set(0,'fee','extra');assert.ok(!get('[data-pr-row="tool"]').hidden);
+    assert.equal(field(0,'tool').value,'10000');assert.ok(field(1,'tool').disabled);
+    assert.match(result(),/15,104\.00/);
+    set(0,'evidence','测试引用\n<iframe source="private">');set(0,'hourly','-1');
+    assert.ok(action('csv').disabled);assert.equal(only().plans[0].hourly,'-1');
+    click('tech');assert.ok(action('csv').disabled);click('fix');assert.equal(document.activeElement,field(0,'hourly'));
+    set(0,'hourly','180');click('csv');assert.match(link,/内部机台与穴数/);
+    const internal=await file.text();assert.match(internal,/私有甲/);assert.match(internal,/15104\.00/);
+    const snapshot=app.saveState(),beforeDemo=marks;
+    click('demo');assert.ok(!get('[data-pr-role=demo]').hidden);assert.match(result(),/4,291\.97/);
+    set(0,'hourly','99');click('csv');assert.match(link,/虚构演练/);assert.match(await file.text(),/虚构演练/);
+    click('demo');assert.equal(marks,beforeDemo);assert.equal(field(0,'hourly').value,'180');assert.deepEqual(app.saveState(),snapshot);
+    click('questions');assert.equal(get('.pr-source'),null);assert.equal(get('.pr-editor'),null);
+    assert.ok(action('csv').hidden);assert.doesNotMatch(get('.pr-public').textContent,/保密|私有甲|机台A/);
+    click('download');assert.match(link,/技术核对单.html/);assert.equal(await file.text(),supplierHTML('injection'));
+    click('back');assert.equal(get('iframe,img,svg,script'),null);assert.equal(field(0,'evidence').value,'测试引用\n<iframe source="private">');
+    click('close');assert.ok(!get('dialog'));
+    const updated={...seed,pressure:50,mass:109,hourly:200,tool:8000,axis:'X'};
+    app.open(updated);assert.equal(field(0,'pressure').value,'40');
+    click('review');assert.match(get('.pr-confirm').textContent,/40 → 50/);click('cancel');
+    assert.deepEqual(app.saveState(),snapshot);
+    click('review');click('ok');assert.equal(field(0,'pressure').value,'50');assert.equal(field(-1,'mass').value,'104');
+    assert.equal(field(0,'basis').value,'');click('time');assert.equal(field(0,'fee').value,'');
+    assert.equal(field(0,'hourly').value,'200');assert.equal(field(1,'hourly').value,'');
+    const current=app.saveState();
+    assert.throws(()=>app.restoreState(snapshot,[{id:3}]));assert.deepEqual(app.saveState(),current);
+    assert.ok(get('dialog[open]'));assert.equal(app.restoreState(snapshot,[{id:0}]),true);assert.equal(get('dialog'),null);
+    app.open({...seed,process:'die'});assert.equal(field(0,'vendor').value,'');set(1,'vendor','第二份');
+    assert.equal(app.saveState().books.length,2);
+    app.open(seed);assert.equal(w.document.querySelectorAll('dialog').length,1);assert.match(field(0,'vendor').value,/私有甲/);
+    click('clear');click('cancel');assert.equal(app.saveState().books.length,2);
+    click('clear');click('ok');assert.equal(app.saveState().books.length,1);
+    assert.equal(only().plans[1].vendor,'第二份');
+    app.restoreState(undefined);assert.equal(app.saveState(),undefined);assert.equal(get('dialog'),null);
+    assert.deepEqual(exceptions,[]);
+  }finally{app.reset();w.close();globalThis.document=saved.doc;globalThis.URL=saved.url}
+});
+

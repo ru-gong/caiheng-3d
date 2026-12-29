@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>采衡 3D · 智能测量、圆边与孔位、二维截面</title>
+<link rel="icon" href="assets/brand.svg">
+<style>
+:root{--ink:#172b3b;--muted:#546d7c;--line:#dfe6eb;--teal:#08766d}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:#f4f7f9;font:15px/1.78 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:960px;padding:clamp(18px,4vw,44px);margin:auto;background:white}
+nav,nav b{display:flex;align-items:center;gap:12px;flex-wrap:wrap}nav{font-size:14px}nav b{margin-right:auto;font-size:16px}
+a{color:var(--teal);text-decoration-color:#8dbdb6;text-underline-offset:4px}
+header{margin:22px 0;padding:24px 26px;color:white;background:#193a48;border-radius:12px}
+header small{color:#99ded3;letter-spacing:.08em}
+h1{font-size:clamp(23px,3.2vw,31px);line-height:1.42;margin:8px 0}header p{color:#d5e4e9}
+h2{font-size:20px;line-height:1.45;border-top:1px solid var(--line);padding-top:22px;margin:30px 0 12px}h2 span{color:var(--teal);margin-right:12px}
+h3{margin:0;font-size:16px}p,ul,ol{margin:7px 0}li{margin:5px 0}ul,ol{padding-left:1.5em}
+aside,.example{margin:16px 0;padding:15px 19px;border-radius:9px;background:#eef7f5}
+aside{font-size:14px;color:#28514e}aside.warn{background:#fff6e7;color:#814711}
+.example{display:grid;align-items:center;gap:18px;grid-template-columns:1fr 1fr;font-size:14px}
+figure{margin:0}svg{display:block;width:100%}figcaption{font-size:12px;text-align:center;color:var(--muted)}
+strong{color:var(--teal);font-size:17px}table{border-collapse:collapse;width:100%;font-size:14px}td,th{padding:10px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}th{background:#f4f7f9}td:first-child{white-space:nowrap;font-weight:600}
+kbd{color:#205b58;background:#ecf5f3;border:1px solid #c9dedb;border-radius:4px;padding:1px 5px;font:600 .91em/1.6 -apple-system,sans-serif}
+.shortcuts{display:flex;gap:14px;flex-wrap:wrap;font-size:14px}
+#snap,#bores,#section{scroll-margin-top:18px}
+footer{font-size:13px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted)}
+@media(max-width:650px){.example{display:block}figure{margin-bottom:15px}nav b{width:100%}td,th{padding:8px 6px}header{padding:16px}}
+@media print{body{background:white}main{padding:0}nav a{display:none}header{background:white;padding:0}header,header p,header small{color:var(--ink)}h2{break-after:avoid}.example,aside,tr{break-inside:avoid}}
+</style>
+</head>
+<body><main>
+<nav><b><img src="assets/brand.svg" width="26" height="26" alt="">采衡 3D　/　测量与截面</b>
+<a href="guide.html">看图指南</a><a href="procurement-guide.html">采购测算说明</a></nav>
+<header><small>供应商评审 · 网格量测</small>
+<h1>量直边、核孔位，再用截面看内部</h1>
+<p>按 M 打开「测量」。先看橙色高亮和预览值，点一下记录单项，再点另一个对象量两者的距离或夹角。</p></header>
+<div class="shortcuts"><a href="#snap">智能测量</a><a href="#bores">扫描圆边</a><a href="#records">回看测量</a><a href="#section">截面与型材米重</a></div>
+<h2 id="snap">智能测量 · 一个对象还是两个对象</h2>
+<p>新模型默认使用「智能测量」和「自动」吸附。直线、整圆、圆弧和相连平面点一次就有记录。继续点第二个对象，会将这条记录改为两者的尺寸。想保留单项并另起一条，按 <kbd>Enter</kbd> 或点「另起一条」。</p>
+<table><thead><tr><th>先点</th><th>得到的读数</th><th>再点一个对象</th></tr></thead><tbody>
+<tr><td>直线段</td><td>长度和世界轴分量。连续共线的细分边合并，到分叉为止。</td><td>平行线显示首段中点至第二条延长线的垂距，另列有限线段最近距。其他直线显示夹角和最近距。点平面可量线面距离或夹角。</td></tr>
+<tr><td>圆边或圆心</td><td>拟合直径、半径、周长和圆心坐标。内圆和外圆都可拾取。命中由两条同轴、等径整圆连接的圆柱壁时，截圆心按点击处的轴向位置确定。</td><td>再点一个圆读取空间圆心距。两轴夹角在 0.1° 内时，另列首圆平面内的轴线距与沿轴向的高度差。</td></tr>
+<tr><td>圆角弧</td><td>拟合半径、弧长和圆心角。只认至少六段连续弦、总转角约 55° 以上且曲率稳定的弧。</td><td>以拟合圆心为参考，可与点、线、面或另一个圆心量距。转角太小或曲率变化时按网格点复核。</td></tr>
+<tr><td>平面内部</td><td>整块相连共面区的网格面积、世界轴包络和法向。剖切时原表面仍按整块计算。点「量厚」可改读局部法向厚度。</td><td>点另一平面量面距或夹角。同一共面区内的两个不同位置量点距。两面夹角按法向示意，平行容差 0.1°。</td></tr>
+<tr><td>点</td><td>先留下起点。按 <kbd>Enter</kbd> 可只记录坐标。</td><td>点到线段取有限范围内的最近点，点到面允许垂足在边界外。两点距离同时给出世界轴分量。</td></tr>
+</tbody></table>
+<aside><b>吸附对象太多时</b>　指针停在模型上，按 <kbd>Tab</kbd> 循环查看候选，<kbd>Shift</kbd> + <kbd>Tab</kbd> 反向切换。已点第一项可用「改选」。按 <kbd>Backspace</kbd> 或点「撤销」退一步，刚量完一对对象时可回到第一项。<kbd>Esc</kbd> 取消未完成的取点，已记录的读数会保留。</aside>
+<p>装配中多件共边时，先选中一件再开始量。位置接近的候选会优先吸附选中件，第二次优先吸附首个对象所在的零件。请先看橙色预览里的零件名。看到「仅取面上点」时，该处未识别出连续平面或圆柱壁，可先放大或单独显示零件，再指向轮廓。</p>
+<h3>需要精确指定取点方式时</h3>
+<p>可直接切换到「两点距离」「圆心距」「三点角度」等专用模式。智能测量里选了下列吸附目标时按点拾取。量点距时可先选「圆心」再换「顶点」，保留起点。按住 <kbd>Alt</kbd> 可临时在实际网格上自由取点。</p>
+<table><thead><tr><th>目标</th><th>操作</th><th>核对重点</th></tr></thead><tbody>
+<tr><td>面上</td><td>在橙色区域取面上点。「点到面」第二步、「平行面距」和「两面夹角」自动拾取参考面。</td><td>高亮只在相连的网格片间扩展。曲面、窄倒角或高复杂度区域可能只高亮局部，法向取命中的三角面。点到面的垂足可能在边界外。</td></tr>
+<tr><td>圆心</td><td>靠近空心孔的中心，或在「圆心」下指向孔口圆边。确认高亮整圈、十字中心和直径再点。二维图的圆径和圆心距也可点空心中心。</td><td>同心沉孔请分别指向目标圆边。「圆心距」标注两个所选圆心之间的空间直线距离。平行圆另列轴线距与轴向差。两圆同轴且端面相隔 40 mm 时，圆心距为 40 mm，轴线距接近 0。</td></tr>
+<tr><td>线段</td><td>靠近折边或开口边，按高亮线段确定落点。指针可稍微移到实体外侧。</td><td>不把同一平面上的三角剖分对角线当作轮廓。选在弧边上时，线段点仍在网格弦上。</td></tr>
+<tr><td>中点</td><td>指向完整的直线边，中点用三角形标记。</td><td>排除弧边和被剖切截短的直线。分叉处停止合并。</td></tr>
+<tr><td>顶点</td><td>靠近线端，确认方形标记。自动模式优先明显转角。</td><td>在「顶点」模式下也能吸附细分弧线的网格点，请放大核对实际端点。</td></tr>
+</tbody></table>
+<p>显示截面填充时，可把标为「剖切平面」的区域作为面距、点到面或夹角的参考。法向厚度只量零件原有表面。想沿剖面取点可选「只拾取剖面交线」。</p>
+<aside class="warn">吸附基于当前可见三角网格和屏幕距离。超过单件 40 万三角面、120 万顶点或 18 万折边时会限制自动识别，密集装配也只检查附近部分零件。多边形近似圆、残缺圆、遮挡和重叠都可能影响识别。请放大、隔离或调整朝向，未命中时可用面上点或三点拟合复核。公差以受控图纸为准。</aside>
+<h2 id="bores">扫描圆边 · 从直径找到对应孔位</h2>
+<p>收拢爆炸图，关闭剖切。选中一个可见零件，点「扫描圆边」。未选单件时，也可先点「扫描圆边」，再直接点模型里的一个零件。选择直径和轴向分组，用「正视同组」看清重叠孔位。模型上的编号与列表联动，点两处编号量两个所选端面的圆心距。密集时只标部分编号，仍可从列表选轴。点「换端」可核对同一轴位另一侧的圆心坐标。</p>
+<div class="example">
+<figure>
+<svg viewBox="0 0 380 225" role="img" aria-label="台阶孔轴剖示意。宽段直径 11.4 毫米，深 4.9 毫米。窄段直径 6 毫米，长 8.1 毫米。">
+<path d="M54 45H130V94H157V175H54ZM326 45H250V94H223V175H326Z" fill="#c8e7e1" stroke="#137167" stroke-width="1.7"/>
+<path d="M190 10V203" stroke="#7f949e" stroke-dasharray="8 3 2 3"/>
+<g stroke="#324e5d" stroke-width="1.3"><path d="M130 45V18M250 45V18M130 25H250M157 175V201M223 175V201M157 193H223M250 94H348M326 45H348M326 175H348M340 45V175"/><path d="M138 21L130 25 138 29M242 21L250 25 242 29M165 189L157 193 165 197M215 189L223 193 215 197M336 53L340 45 344 53M336 86L340 94 344 86M336 102L340 94 344 102M336 167L340 175 344 167" fill="none"/></g>
+<g fill="#eef7f5"><rect x="156" y="13" width="68" height="24"/><rect x="169" y="181" width="42" height="24"/></g>
+<g font-size="16" text-anchor="middle" fill="#16364b"><text x="190" y="31">Ø 11.4</text><text x="190" y="199">Ø 6</text><text x="362" y="75">4.9</text><text x="362" y="141">8.1</text></g></svg>
+<figcaption>示例装配 H02 前端法兰 · 单个孔位的轴向示意，单位 mm</figcaption></figure>
+<div><h3>一个轴位，两段直径，四条圆边</h3>
+<p>在 H02 选择 Ø 11.4 组，沉孔候选深 4.9 mm。下段 Ø 6，段长 8.1 mm。两段共享同一轴位编号。</p><p>点「标段长」可记录同一圆柱段的两端圆心距。点「过轴剖切」新建经过圆轴线的截面，看清台肩和孔底。</p></div>
+</div>
+<p>直径按 0.01 mm 分组。方向按 0.08° 内归类，两圆轴向夹角在此范围且相互横向偏差小于 0.03 mm 时，按同一轴位显示。CSV 的一行表示一条圆边，同一圆柱段的两端共用段号。单纯同轴不会自动生成段长。</p>
+<p>橙色圆边可穿透其他零件显示。点「隐藏编号」可专看轮廓。选错首轴可按 <kbd>Esc</kbd> 或点「取消」。一件超过 1500 条圆边时，只做几何分组，不判孔壁。超过 4096 条则改用「圆径测量」核对局部。单件扫描上限为 40 万三角面和 90 万顶点。</p>
+<aside class="warn"><b>孔型为网格候选。</b> 程序检查闭合壳体朝向、整圈圆柱壁与孔内遮挡。两边开口、平底或完整环形台肩与较小孔段关系清楚时才提示通孔、盲孔或沉孔。开壳、锥底、相交孔、螺纹、倒角或网格过粗可能只保留圆边及圆柱段。外圆也参与分组，同轴的独立孔可合在一个轴位。计孔、计工时和公差验收请按原图复核。</aside>
+<h2 id="records">回看、复制或删除读数</h2>
+<p>点击记录的数值或「定位」回到测量区域。隐藏的零件或相对位置已改变的跨件尺寸，先恢复测量时的位置。点「ΔXYZ」可查看尺寸从 A 到 B 的世界轴分量，红、绿、蓝依次代表 X、Y、Z。图上只画非零分量，沿视线的尺寸会重叠，可稍转动模型核对。记录和复制内容会补上测量时两端的世界坐标。再点一次关闭。显示状态随评审底稿保存。</p>
+<p>单条「复制」带上尺寸、补充参数和零件名。「复制记录」包含隐藏项，外发前请核对内容。用二维测量记录旁的「看截面」复位，原定义已移动时会另建截面，保留旧定义。</p>
+<p>点测量记录的「删除」或主图尺寸旁的 ×，只删除对应编号。取消勾选只隐藏标注。「清空测量」会移除本图全部测量，包括隐藏和二维记录，保留截面。在三维测量面板刚删除或清空后，可立即点「恢复删除」或「恢复清空」。新测量、换图和零件位置变化会结束这次恢复机会。二维窗口底部可选编号删除。「清空本图标注」只删除当前截面图和筛选范围中显示的记录。已生成的评审截图和导出文件不会随之改写。</p>
+<h2 id="section">建立截面与二维测量</h2>
+<p>用 X、Y、Z 轴、拾取一个面或三点定面建立截面。拖动模型区的剖切偏移，观察内部结构，松开后重算截面。用加减键步进 1 mm，按住 <kbd>Shift</kbd> 微调 0.1 mm。尽量避开端面和切线位置，再打开「二维截面测量」。</p>
+<aside><b>快速回正截面</b>　点「重置当前位置和角度」，当前截面回到可见模型的包络中心，法向为 +X，偏移、方位角和仰角归零，取消反向。保留截面名称、其他截面与剖切开关。只想换位置时，可点「移至选中件中心」。</aside>
+<h3>操作二维截面图</h3>
+<p>滚轮围绕指针缩放，按住左键拖动平移。「适配」回到完整截面。装配中可以用左上角列表只看一个相交件。开启「查找薄处」或「型材米重」后，也可直接点击该件的交线。重叠的交线请用列表区分。</p>
+
+<h2><span>01</span>核对局部壁厚和薄处</h2>
+<ul>
+<li><b>点边量厚</b>　把指针移到一条边的中段，预览橙色读数。单击后留下测量记录。方向是截面内垂直于所选边的方向，量到同一零件内部遇到的第一条对侧边。内孔会扣除，槽内空气和零件间隙不计入壁厚。</li>
+<li><b>查找薄处</b>　选定单件后，对交线分段采样。最多列出四个较薄位置，按测得厚度排序。点击数值放大，确认两端都落在目标壁上，再点「记入测量」。建议在筋根、孔边、卡扣和转角处另建截面交叉核对。</li>
+<li><b>圆孔之间的余料</b>　若两端落在可识别的完整圆边上，且量测方向接近圆心连线或两圆近似同心，可同时看到拟合圆间净距。主标注始终保留实际网格段长。两者不一致时，先核查孔径、孔距和导入精度。</li>
+<li><b>对照复核</b>　斜切会把厚度拉长。尽量让截面包含壁面法线，再用三维「法向厚度」复核。对侧明显倾斜、只有短倒角、边缘交汇或网格开口时，可以改用两点距离并标明取点位置。</li>
+</ul>
+<aside class="warn"><b>薄处候选只覆盖这个切面的有限采样。</b> 自动查找要求对侧偏角不超过 8°，手动点边允许 14°。两端还需有连续壁段支撑，短筋、圆角和尖角可能被过滤。网格较粗会改变孔边、弯曲壁和圆角位置。未列出候选也不能证明壁厚合格。</aside>
+
+<h2><span>02</span>核对圆、圆弧和装配孔距</h2>
+<table><thead><tr><th>工具</th><th>取点方法</th><th>核对重点</th></tr></thead>
+<tbody>
+<tr><td>圆径 Ø</td><td>点一次完整的圆边，查看直径。</td><td>内孔和外圆都可选。孔口有沉台时，移动截面区分大径与小径。</td></tr>
+<tr><td>圆心距</td><td>依次点两条完整圆边。点错首圆时按 Esc。</td><td>读取同一截面上的两个拟合圆心间距。它不描述两根异面轴的最短距离。</td></tr>
+<tr><td>弧半径 R</td><td>点圆角弧段的中部，也可点整圆。</td><td>至少六段连续弦，合计圆心角约 55° 以上，且转向和拟合半径稳定。太短或不规则时请用原图确认。</td></tr>
+<tr><td>两点距离</td><td>点起点和终点，或用 U 水平、V 垂直约束终点。</td><td>U、V 对应截面图内方向，转动剖面后可能与装配坐标轴不同。</td></tr>
+</tbody></table>
+<aside>完整圆拟合要求至少 12 个有效网格顶点。斜切圆孔通常会形成椭圆，建议垂直孔轴重新剖切。接近正圆的椭圆或多边形仍可能通过拟合，显示小数位数不代表加工精度。</aside>
+
+<h2><span>03</span>按毛料正截面估算型材米重</h2>
+<ol>
+<li>收拢爆炸图，选择单件实体。用垂直挤压轴的平面切过未加工直段，避开局部铣槽、横向钻孔、倒角和端部。建议沿轴向再切两处，对比轮廓与面积。</li>
+<li>点「型材米重」。对照材料数据表选择或手填密度，单位为 g/cm³。核实截面方向和位置后勾选确认，读取 kg/m。</li>
+<li>点「带入核价」，检查零件、面积、法向和密度。确认后该件的型材测算使用这次读数。以后移动截面不会自动改价，换材料时请重新核对单价。</li>
+</ol>
+<div class="example">
+<figure>
+<svg viewBox="0 0 370 270" role="img" aria-label="矩形空心管算例。外宽 30 毫米，外高 20 毫米，四面壁厚 2 毫米。">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path fill="#304e5e" d="M0 0 10 5 0 10Z"/></marker></defs>
+<path d="M17 45h300v200H17z M37 65h260v160H37z" fill-rule="evenodd" fill="#a4d6cb" stroke="#08766d" stroke-width="1.8"/>
+<path d="M17 40V13M317 40V13M323 45H351M323 245H351" fill="none" stroke="#607f8b"/>
+<g stroke="#304e5e" stroke-width="1.35" marker-start="url(#arr)" marker-end="url(#arr)">
+<path d="M18 24H316"/><path d="M340 46V244"/></g>
+<g fill="#eef7f5"><rect x="148" y="10" width="38" height="28"/><rect x="324" y="131" width="34" height="28"/></g>
+<g font-size="16" text-anchor="middle" fill="#193a48"><text x="167" y="30">30</text><text x="341" y="150">20</text>
+<text x="167" y="137">内腔 26 × 16</text><text x="167" y="162" font-size="14">不计入材料</text></g>
+<path d="M89 45v20M85 45h8M85 65h8M89 65v25h12" stroke="#b45a18" fill="none" stroke-width="2"/>
+<text x="105" y="95" fill="#97440a" font-size="15">壁厚 2</text></svg>
+<figcaption>示例尺寸均为毫米，忽略圆角</figcaption></figure>
+<div><h3>算例 · 空心矩形铝管</h3>
+<p>外轮廓 30 × 20 mm，壁厚 2 mm。扣除内腔后，材料截面积为 600 − 416 = 184 mm²。</p>
+<p>假设密度为 2.70 g/cm³，米重按截面积 × 密度 ÷ 1,000 计算。</p>
+<strong>184 × 2.70 ÷ 1,000 = 0.4968 kg/m</strong>
+<p>3 米约重 1.4904 kg。报价还需确认挤压余量、锯缝、头尾料、表面处理、包装和最低起订量。</p></div>
+</div>
+<p>米重检查会排除未闭合网格、多个独立材料区、交线自交和明显斜切。若偏离轴向超过 1° 的侧壁累计超过交线总长的 0.5%，会提示换截面。即使检查通过，也无法单凭一处切面推断整件为等截面型材。机加工后的净截面可能低估毛料用量。</p>
+
+<h2><span>04</span>留下可复核的证据</h2>
+<p>用「新建截面」保留已核对的切法，改名时建议写清位置。标注记入三维测量列表，保存评审底稿可保留记录。再次打开同一个截面时，只显示当前平面上启用且可见的标注。「撤销」优先取消未完成取点，再删除当前范围内最后一条可见标注。</p>
+<p>二维窗口的「保存 SVG」只导出当前筛选范围的交线和已记录标注，尺寸单位为毫米。文件可能包含零件名称，外发前检查范围和保密要求。打印比例受打印设置影响。</p>
+<footer>所有数值来自导入后的三角网格。涉及尺寸公差、验收、模具修改或供应商报价承诺时，请对照受控图纸和原始 CAD 实体复核。</footer>
+</main></body></html>

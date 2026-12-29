@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=3">
+<meta name="theme-color" content="#172b3b"><title>采衡 3D 通用版 · 采购工程看图</title>
+<link rel="icon" href="assets/brand.svg">
+<link rel="stylesheet" href="./app.css"><link rel="stylesheet" href="./inspect.css"><link rel="stylesheet" href="./procurement.css"><link rel="stylesheet" href="./extrusion-compare.css"><link rel="stylesheet" href="./material-list.css"><link rel="stylesheet" href="./draft-check.css">
+<link rel="stylesheet" href="./step-ui.css"><link rel="stylesheet" href="./step-branch.css"><link rel="stylesheet" href="./station.css"><link rel="stylesheet" href="./press.css"><link rel="stylesheet" href="./creo.css"><link rel="stylesheet" href="./creo-fill.css"><link rel="stylesheet" href="./offer.css"><link rel="stylesheet" href="./rfq.css"><link rel="stylesheet" href="./cutlist.css"><link rel="stylesheet" href="./stock.css"><link rel="stylesheet" href="./revision.css"><link rel="stylesheet" href="./quality.css"><link rel="stylesheet" href="./clearance.css"><link rel="stylesheet" href="./step-pair.css"><link rel="stylesheet" href="./light-glb.css"><link rel="stylesheet" href="./coating.css"><link rel="stylesheet" href="./repricing.css"><link rel="stylesheet" href="./bom.css">
+<link rel="stylesheet" href="./revision-compare.css"><link rel="stylesheet" href="./stock-match.css"><link rel="stylesheet" href="./stock-scene.css"><link rel="stylesheet" href="./workspace.css">
+<link rel="stylesheet" href="./product.css">
+<script type="importmap">{"imports":{"three":"./vendor/three/build/three.module.js","three/addons/":"./vendor/three/examples/jsm/"}}</script>
+</head>
+<body>
+<header class="top">
+  <div class="logo"><img src="assets/brand.svg" width="31" height="31"><span>采衡 <b>3D</b></span></div>
+  <div class="filegroup"><button id="open" class="primary" data-icon="open" title="打开本地图纸  ⌘/Ctrl O">打开图纸</button><button id="files" aria-label="更多图纸" data-icon="down"></button></div>
+  <button id="fileName" class="fileName" title="图纸信息与单位">正在打开图纸</button><span id="source"></span>
+  <div id="productModes" role="group" aria-label="整机显示" hidden>
+    <button id="productStudio" title="按图纸颜色着色，保留当前视角、选择和测量">3D 外观</button>
+    <button id="productDrawing" title="分件着色和边线，保留当前视角、选择和测量">工程看图</button>
+  </div>
+  <button id="walks" hidden title="核对当前模型与所选零件" aria-haspopup="true">快速检查</button>
+  <div class="space"></div>
+  <button id="findTool" data-icon="search" title="查找功能　⌘/Ctrl K" aria-label="查找功能" aria-keyshortcuts="Meta+k Control+k"><span>找功能</span><kbd>⌘ K</kbd></button>
+  <span class="offline" title="模型仅在这台电脑上处理"><i></i>本机离线</span>
+  <button id="bomBtn" data-icon="list" title="与采购 BOM 核对用量及漏项  L">BOM</button>
+  <button data-icon="check" id="qualityBtn" title="核对曲面、体积和同位项  K">验图</button>
+  <button data-icon="presentation" id="present" title="锁定当前可见零件，隐藏侧栏与采购数据  P">演示</button>
+  <button id="export" class="outlined" data-icon="out">导出</button>
+  <button id="help" data-icon="help" title="操作与快捷键" aria-label="帮助"></button>
+</header>
+<nav id="tools">
+  <button id="treeBtn" data-icon="tree" title="打开或收起零件树  T">零件树</button><i></i>
+  <button id="select" data-icon="pointer" class="active" title="点选零件  Esc">选择</button>
+  <button id="through" data-icon="layers" title="点一下，列出前后遮挡的零件  Q">穿透选取</button><i></i>
+  <button id="measure" data-icon="ruler" title="两点、厚度、孔径与角度  M">测量</button>
+  <button id="section" data-icon="section" title="新建与切换截面  S">剖切</button>
+  <button id="explode" data-icon="explode" title="爆炸或收拢  E">爆炸</button><i></i>
+  <button id="focus" data-icon="focus" title="只看并放大所选零件  F">放大选中</button>
+  <button id="hide" data-icon="hide" title="隐藏选中  H">隐藏</button>
+  <button id="show" data-icon="eye" title="恢复所有零件  Shift H">显示全部</button><i></i>
+  <button id="styleBtn" data-icon="edges" title="显示模式与着色">带边着色</button>
+  <div class="space"></div>
+  <button id="revision" data-icon="revision" title="两版图纸自动对齐，查看几何与零件差异  V">改版</button>
+  <button id="offers" data-icon="offers" title="多家报价、批量阶梯与模具回本  R">比价</button>
+  <button id="materialList" data-icon="list" title="混材赋值、重量清单与逐项核对  B">材料清单</button>
+  <button id="reviewBtn" hidden data-icon="pin" title="添加图上批注  N">批注</button>
+  <button id="compactActions" title="更多工具" aria-label="更多工具" aria-haspopup="true">更多</button>
+  <button id="sideBtn" data-icon="dock" title="看图、测量、剖切与测算" aria-label="分析侧栏"></button>
+</nav>
+<main id="layout">
+  <aside id="tree" class="dock"><div tabindex="0" role="separator" aria-valuemin="228" aria-valuemax="525" aria-orientation="vertical" class="split-grip" title="拖宽零件树 · 双击恢复" aria-label="调整零件树宽度"></div>
+    <div class="panelTitle"><strong>零件树</strong><span id="treeTotal"></span><div class="space"></div><button id="collapse" data-icon="fold" title="折叠或展开全部"></button><button id="closeTree" data-icon="left" title="收起零件树"></button></div>
+    <div class="search"><span data-icon="search"></span><input id="search" autocomplete="off" placeholder="名称、#编号或装配路径" aria-label="搜索零件" aria-keyshortcuts="/" title="按 / 查找，回车定位，Shift + 回车追加选择"><button id="clearSearch" aria-label="清空搜索" data-icon="close" hidden></button></div>
+    <div class="segments" id="treeModes"><button data-tree="hier" class="on">装配层级</button><button data-tree="type">按名称</button><button data-tree="buy" title="采购分组与内部别名">分组</button><button data-tree="selected">已选 <span id="selCount">0</span></button></div>
+    <div id="filterBar" hidden><span id="filterCount"></span><button id="locateMatches" title="按 Enter 原位放大搜索结果">定位</button><button id="allMatches">全选结果</button><button id="hideMatches">隐藏结果</button></div>
+    <div id="treeList" role="tree" aria-label="模型零件"><div id="treeRows"></div></div>
+    <div class="treeEnd"><div class="row"><span id="selInfo">尚未选择零件</span><div class="space"></div><button id="groupSel" title="给所选零件设采购分组与别名">归组</button><button id="clearSel">清空</button></div>
+      <div class="row"><button id="treeFocus" class="primary" data-icon="focus">放大选中</button><button id="hideSel" class="outlined">隐藏</button><button id="showSel" class="outlined">显示</button></div></div>
+  </aside>
+  <section id="workspace">
+   <div id="viewport"></div><div id="overlay"></div><div id="markers"></div><svg id="rackOverlay" hidden aria-hidden="true"></svg>
+   <div id="viewStatus"><button id="restore" data-icon="back" hidden>返回整机</button><button id="unclip" data-icon="close" hidden>关闭剖切</button><button id="cacheHint" hidden>下次快开…</button><span id="toolPrompt" hidden></span></div>
+   <svg id="ifRay" aria-hidden="true" hidden><line stroke="#fff" stroke-width="6" stroke-linecap="round"/><line stroke="#d8481c" stroke-width="3" stroke-linecap="round"/><circle r="4.5" fill="#fff" stroke="#d8481c" stroke-width="2"/>
+     <g id="gapWitness"><line stroke="#ad3619" stroke-width="1.4"/>
+       <circle r="3.6" fill="#d8481c" stroke="white" stroke-width="1.5"/><circle r="3.6" fill="#d8481c" stroke="white" stroke-width="1.5"/>
+       <g><rect y="-13" rx="6" height="26" fill="#a93412" stroke="#fff" stroke-width="1.5"/><text fill="white" y="4" font-size="12" font-weight="650" text-anchor="middle"></text></g></g></svg>
+   <div class="float" id="ifTools" hidden><strong id="ifSummary"></strong><button id="ifSwitch" hidden>看两件</button><button id="ifBack">返回抽查</button><button id="ifCapture">记入评审</button><button id="ifClose" aria-label="隐藏定位标记">✕</button></div>
+   <div id="orient"><svg id="axes" role="img" aria-label="方向立方体，点击面、边或角转向，拖动旋转" viewBox="0 0 112 112"></svg></div>
+   <div id="zoomPad" hidden><div>拖框放大 · Esc 取消</div><i hidden></i></div>
+   <div id="viewBar">
+     <button id="viewPrev" disabled data-icon="left" title="上个视图  ["></button><button id="viewNext" disabled data-icon="right" title="下个视图  ]"></button><i></i>
+     <button id="zoomRect" aria-pressed="false" data-icon="zoomRect" title="框选区域放大  W"></button>
+     <button id="fit" data-icon="fit" title="适配可见零件  空格"></button><button id="home" data-icon="cube" title="等轴视图  0"></button><i></i>
+     <button data-view="front">前</button><button data-view="right">右</button><button data-view="top">顶</button><button data-view="back" class="extra">后</button><button data-view="left" class="extra">左</button><button data-view="bottom" class="extra">底</button><i></i>
+     <button id="ortho" title="切换正交投影　O" aria-pressed="false">正交</button><button data-icon="ghost" id="ghost" title="透视周边零件，查看内部  G"></button><button data-icon="camera" id="shot" title="保存视图和尺寸 PNG · 按住 Shift 点击复制图片" aria-label="保存视图和尺寸"></button>
+   </div>
+   <div class="float" id="cutMotion" hidden>
+    <button data-step="-1" title="偏移 −1 mm · Shift 微调 0.1 mm" aria-label="偏移减小">−</button>
+    <div tabindex="0" data-move role="slider" aria-label="推动剖面" title="沿箭头拖动或滚轮移动 · Shift 微调 · 双击居中">
+     <svg data-arrow width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h16m-6-6 6 6-6 6M3 6v8" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linejoin="round"/></svg><output></output>
+    </div>
+    <button data-step="1" title="偏移 +1 mm · Shift 微调 0.1 mm" aria-label="偏移增加">+</button>
+    <i></i>
+    <button data-cut="flip" title="互换保留侧">反向</button><button data-cut="look" title="沿截面法向观察">正视</button><button data-cut="sheet" title="二维截面测量">量截面</button>
+   </div>
+   <div id="groupLabels" hidden></div><div id="exploder" class="float" hidden><div class="row"><b>爆炸视图</b><div class="space"></div><select id="explMode" aria-label="爆炸方向"><option value="radial">按中心散开</option><option value="assembly">按层级拆分</option><option value="x">沿 X 轴</option><option value="y">沿 Y 轴</option><option value="z">沿 Z 轴</option><option value="axial">同轴件逐层拆开</option></select><button id="foldExplode">收拢</button></div>
+   <div class="row"><input id="distance" type="range" min="0" max="150" value="65" aria-label="爆炸程度"><output id="expVal">65%</output></div></div>
+   <div id="hitList" class="float" hidden></div><div id="hover" hidden></div>
+   <div id="toast" role="status" hidden></div>
+   <div id="presentationScope" class="float" hidden><span id="presentCount"></span><button id="presentExplode">爆炸 / 收拢</button></div><button id="leave" class="outlined" data-icon="exit" hidden>退出演示</button>
+   <div id="scale"></div>
+  </section>
+  <aside id="side" class="dock"><div tabindex="0" role="separator" aria-valuemin="306" aria-valuemax="540" aria-orientation="vertical" class="split-grip" title="拖宽侧栏 · 双击恢复" aria-label="调整侧栏宽度"></div>
+   <div id="tabs"><button data-tab="view" class="on">看图</button><button data-tab="measure">测量</button><button data-tab="section">剖切</button><button data-tab="cost">测算</button><button id="closeSide" data-icon="right" title="收起侧栏"></button></div>
+   <div class="scroll" id="panels">
+    <div id="panel-view"><div id="readInfo"></div><div id="nearPanel" hidden></div><div id="rackPanel" hidden></div></div><div id="panel-cost" hidden>
+      <div id="summary"></div><div id="cost"></div>
+      <div id="draftTools" hidden><div class="sBlock"><div class="row"><button id="draftBack" data-icon="back" class="outlined">返回测算</button><button id="draftReport" class="primary">记入评审</button></div></div><div id="draftPanel"></div></div>
+    </div>
+    <div id="panel-measure" hidden></div><div id="panel-section" hidden></div>
+   </div>
+  </aside>
+</main>
+<footer><span id="modelStats"></span><span id="quality"></span><button id="readStatus" hidden title="查看解析结果与体积核对"></button><div class="space"></div><span id="guidance">左键旋转　右键平移　滚轮缩放　双击零件放大</span><button id="units">mm</button></footer>
+<div id="popup" class="float" hidden></div>
+<div id="busy" hidden><div><div class="spinner"></div><h3 id="progressText"></h3><p id="progressMeta"></p><div class="busyOptions"><button id="switchBranch" title="停止整图解析，按装配选择需要的零件" class="outlined" hidden>改为按需打开</button><button id="cancel" class="outlined">取消</button></div></div></div>
+<div id="drop" hidden>松开以打开图纸</div>
+<dialog id="oldNotes" aria-label="批注与底稿"><div class="panelTitle"><strong>批注与底稿<span id="noteCount"></span></strong><div class="space"></div><button aria-label="关闭底稿" id="notesClose" data-icon="close"></button></div><div id="panel-review"></div></dialog>
+<dialog id="dialog"><div class="panelTitle"><strong id="dialogTitle"></strong><div class="space"></div><button data-icon="close" aria-label="关闭" id="dismiss"></button></div><div id="dialogBody"></div></dialog>
+<input type="file" id="brInput" accept=".stp,.step" hidden><input type="file" id="input" multiple hidden><input type="file" id="sessionInput" accept=".json" hidden>
+<script type="module" src="./app.js"></script>
+</body></html>

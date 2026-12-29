@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>表面处理询价 · 面积与费用怎么核对</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f0f5f6;color:#172b3b;font:15px/1.75 -apple-system,"PingFang SC","Microsoft Yahei",sans-serif;font-variant-numeric:tabular-nums}main{max-width:1050px;padding:30px 28px 60px;margin:auto}
+nav,header,.split,.chips,.modes,.amount{display:flex;align-items:center;gap:12px}nav{margin-bottom:20px;flex-wrap:wrap;font-size:13px}nav a{color:#096b66;text-decoration:none}nav a:hover{text-decoration:underline}nav b{margin-right:auto}
+header{justify-content:space-between;padding:32px 34px;background:#153746;color:white;border-radius:16px}header small{color:#b3e4d6;letter-spacing:2px}
+h1,h2,h3,p{margin:0}h1{font-size:30px;margin:5px 0 8px}h2{font-size:21px;margin-bottom:12px}h3{font-size:16px;margin:16px 0 5px}p+p{margin-top:10px}header p{color:#dcebee;max-width:630px}
+section{background:white;border:1px solid #dfe6eb;border-radius:13px;margin-top:18px;padding:24px 28px}header span{font-size:12px;border:1px solid #78b1ab;border-radius:16px;padding:3px 12px;white-space:nowrap}
+ol,ul{padding-left:22px;margin:8px 0}li+li{margin-top:8px}li::marker{color:#087c72;font-weight:bold}strong,b{font-weight:650}b{color:#185762}small,.sub{color:#5e7482;font-size:13px}
+.demo{background:#f0f8f6;border-color:#b7dcd3}.split{align-items:stretch;gap:22px;margin:16px 0}.split>div{flex:1;min-width:0}
+label{display:block;font-size:14px;color:#345766}input[type=range]{display:block;width:100%;accent-color:#087c72;margin:8px 0 14px}
+output{color:#08675e;font-weight:bold}.modes{flex-wrap:wrap;gap:10px;margin-top:10px}.modes label{display:flex;align-items:center;gap:5px}
+select{color:#234858;font:inherit;background:white;border:1px solid #c6d9d9;border-radius:6px;padding:5px 8px}
+.summary{background:white;padding:16px;border:1px solid #cce2dd;border-radius:10px}.amount{justify-content:space-between;font-size:14px}.amount strong{font-size:20px;color:#087c72}
+.bar{height:16px;display:flex;overflow:hidden;border-radius:5px;margin:9px 0 5px;background:#ebbb65}.bar div{background:#128477;width:87.5%}.legend{font-size:12px;color:#426470}
+.legend i{display:inline-block;width:9px;height:9px;border-radius:2px;background:#128477;margin:0 5px}.legend i+i{background:#ebbb65}
+.chips{display:grid;grid-template-columns:repeat(3,1fr);margin-top:14px}.chips small,.chips b{display:block}.chips b{font-size:17px}
+table{width:100%;border-collapse:collapse;font-size:14px;margin:13px 0}th,td{text-align:left;padding:9px 10px;vertical-align:top;border-bottom:1px solid #dfe6eb}th{font-size:13px;color:#43616e;background:#f4f7f9}td:first-child{font-weight:600;color:#215765;width:22%}
+.note{padding:11px 14px;background:#fff4df;color:#784315;border-radius:7px;font-size:14px;margin-top:14px}.sep{display:grid;grid-template-columns:1fr 1fr;gap:24px}.sep h3{margin:0 0 5px}
+details{margin-top:12px}summary{cursor:pointer;color:#06746c;font-weight:600}details p{margin-top:8px}a:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #138f82;outline-offset:3px}
+@media(max-width:700px){main{padding:16px 12px 36px}header,section{padding:18px}header span{display:none}h1{font-size:24px}h2{font-size:19px}.split{display:block}.split>div+div{margin-top:16px}.sep{grid-template-columns:1fr}th,td{padding:6px 4px}.chips{gap:6px}td:first-child{width:26%}}
+@media print{main{padding:0}body{font-size:11pt;background:white}nav,header span,input[type=range]{display:none}section,header{background:white;color:#172b3b;margin:12px 0;padding:12px 16px}header small,header p{color:#172b3b}h2{break-after:avoid}li,tr,.split{break-inside:avoid}table{font-size:10pt}}
+</style>
+</head>
+<body>
+<main>
+<nav><b>采衡 3D　/　表面处理询价</b><a href="#scope">面积</a><a href="#billing">费用</a><a href="#quality">验收</a><a href="#share">交接</a><a href="./guide.html">使用指南 ↗</a></nav>
+<header><div><small>采购测算</small><h1>先说清做哪些面，再核每批费用</h1>
+<p>按同工艺、同色、可以合并收取最低费的一单选件。先把孔内、接触面、挂点和遮蔽范围说清楚，再向供方索取计价面积与分项报价。</p></div><span>离线使用</span></header>
+<section>
+<h2>从图纸到询价单</h2>
+<ol>
+<li><b>选择实例。</b>在主图或零件树选一件或多件。若支持 STEP 曲面复核，先在「测算」点「原件面积与体积」，完成后关闭窗口。打开「表处询价」，或搜索「表面处理询价」。</li>
+<li><b>对齐范围。</b>先选工艺。每个选件占一行，默认交付量按每行填，可单独改件数。两行相同件各填 100，合计就是 200 件。不同颜色、不可合单的起收批次，请分别核价。</li>
+<li><b>扣除不处理面。</b>逐件检查全表面、扣除区和实做面积。选组可沿用 P001 的规则，其他行原来的扣除值会被覆盖。搜索和翻页只影响列表。</li>
+<li><b>按报价试算。</b>在「计价与批次」录入书面报价口径。看首批和同量复购，追问最低加工费、每挂装载、每批限制、打样与返工。</li>
+<li><b>交接。</b>「询价要求」仅填可披露的技术内容，先预览再下载。费用与报价来源使用内部版。换图前点「保存底稿」。</li>
+</ol>
+</section>
+<section class="demo">
+<h2>动手看一次批量进位</h2>
+<p>两件 100 × 50 × 10 mm 的长方体，每件全表面 130 cm²。A 全做，B 只做一部分。每挂装 12 件，每批装 3 挂，最终良率 96%，投入件中 2% 要返工一次。以下为独立演示，不带入图纸或报价。</p>
+<div class="split">
+<div>
+<label>每行合格交付 <output id="qOut">100 件</output><input id="q" type="range" min="1" max="400" value="100"></label>
+<label>B 件扣除比例 <output id="pOut">25%</output><input id="p" type="range" min="0" max="95" step="5" value="25"></label>
+<div class="modes"><label>计费<select id="bill"><option value="good">合格件</option><option value="start">投入件</option></select></label>
+<label>装挂<select id="group"><option value="pool">可混挂</option><option value="split">按行分挂</option></select></label></div>
+</div>
+<div class="summary" aria-live="polite">
+<div class="amount">首道计价面积<strong id="area">2.275 m²</strong></div>
+<div class="bar"><div id="percent"></div></div>
+<div class="legend"><i></i>实做 <span id="applied">227.5</span> cm² / 套　<i></i>扣除 <span id="excluded">32.5</span> cm² / 套</div>
+<div class="chips">
+<div><small>合格需求</small><b id="goods">200 件</b></div><div><small>首次投入</small><b id="starts">210 件</b></div><div><small>返工另计</small><b id="repeat">6 件</b></div>
+<div><small>合计挂数</small><b id="racks">19 挂</b></div><div><small>批次数</small><b id="batches">7 批</b></div><div><small>预计损耗</small><b id="loss">10 件</b></div>
+</div>
+</div>
+</div>
+<p class="sub">切换「按行分挂」比较挂数与批次。更改计费依据只改变基础加工面积，投入和返工的实际数量不变。返工另批装挂。</p>
+</section>
+<section id="scope">
+<h2>哪些面积能计入</h2>
+<table><thead><tr><th>读数</th><th>怎么核对</th></tr></thead><tbody>
+<tr><td>原件曲面积分</td><td>优先用本次原件复核通过的面积。若上次存稿采用 STEP 曲面积分或存在面积冲突，重开图纸且本次尚未通过复核时将暂停合计。请关闭询价窗口，在「测算 → 原件面积与体积」复核，每次至多 32 件。完成后重新选择本组。无入口时可填写受控面积和依据。</td></tr>
+<tr><td>原图记录</td><td>原件没有本次积分时，优先取可用的历史面积记录。请确认造型、单位、版本及材料状态。</td></tr>
+<tr><td>网格估算</td><td>沿原装配矩阵计算三角面面积，按载入的几何精度估算。旋转相机、爆炸与剖切都不裁面。隐藏选件照计。相同位置或重复件不自动去重，选读模型只含已载入范围。</td></tr>
+<tr><td>待核或手填</td><td>曲面、开壳、缺面、异常网格或任两可用读数相差超过 2% 时，暂停自动合计。展开「面积依据与手填修正」，补全单件总面积与可追溯依据。保留原读数供复核。2% 仅为核价提醒。</td></tr>
+</tbody></table>
+<h3>一个选件只用一种处理范围</h3>
+<p>全表面包含孔壁、内腔和接触面。可填每件扣除 cm²、占全表面的扣除比例，或直接填每件实做 cm²。扣除区域要去重。仅做一侧时，先核实单侧及端面面积。整件不做请移出本组。不得直接将开壳面积乘二。</p>
+<p>1 m² = 100 dm² = 10,000 cm²。界面按 cm² 录入。若供方连同遮蔽区一起计费，可切换「按全表面」。实做面积保持不变，另行保护或遮蔽费可折作逐件附加。若供方按展开面积、挂满计费或不同区域不同单价，请另拟报价边界。</p>
+<details><summary>教学图的独立测量对照</summary>
+<p>在随附教学 STEP 的 32 个实例上，用本机 OCP 7.9.3.1 逐件曲面积分，合计 2722.602896 cm²。经浏览器所用的读取模块计算，普通网格读数 2721.458534 cm²，精细网格 2722.313796 cm²，逐件最大相对差分别为 0.28188% 和 0.07192%。这是一份样图的测量结果。细槽、曲面或不同导出设置须另行核验。</p>
+</details>
+</section>
+<section id="billing">
+<h2>费用如何合计</h2>
+<table><thead><tr><th>项目</th><th>计算边界</th></tr></thead><tbody>
+<tr><td>需求与损耗</td><td>每行投入 = 合格件数 ÷ 最终良率，向上取整。预计损耗 = 投入 − 合格件。良率已含返工回收，按 100% 起填，需改成经核实的假设。未计报废毛坯价值。</td></tr>
+<tr><td>返工</td><td>每行返工件数 = 投入 × 返工比例，向上取整。初始比例为 0%。只算一轮，每件返工另费乘返工件数，不再重复计首道费用。</td></tr>
+<tr><td>基础加工</td><td>按合格交付件或首次投入件计费。按面积时先把每件计费面积乘该行计价件数，合并后换算单位再乘单价。按件时直接乘件数。切换计价单位各自保留单价，不自动换价。</td></tr>
+<tr><td>面积口径差额</td><td>当有扣除面且按面积计费时，同一单价下比较按实做与按全表面收费。若两种口径都低于最低费，减少处理面积不会降低本单加工费。未填最低费时只显示起收前差额。</td></tr>
+<tr><td>整单起收</td><td>最低费只补基础加工费不足部分。同工艺同色一单只补一次。逐件附加乘所有计价件数。若仅部分零件另收费，需先折算整个选组的附加均值或另行分单。</td></tr>
+<tr><td>挂具与批次</td><td>首次投入、返工各自向上取整。每轮先按每挂容量算挂数，再按每批挂数算批数。混挂汇总件数，独立装挂逐行进位。仅适用于统一容量，请核实尺寸、载荷和共线可行性。每挂费与每批费都会相加，已含费用填 0。</td></tr>
+<tr><td>首批与复购</td><td>复购计基础加工、最低补差、逐件附加、挂次、批次和返工另费。首批另加整单打样及专用挂具，按一次性费用处理。样件数量、专用挂具抵扣和归属须另核。</td></tr>
+<tr><td>税费与舍入</td><td>全部报价统一人民币口径。切换含税或未税不会改输入数字。各费项按输入口径四舍五入到分，税额按整单换算。含税 = 未税 ×（1 + 税率），反向换算用除法。未填税率，只显示输入口径。</td></tr>
+</tbody></table>
+<p class="note">缺全表面、处理面积、件数、基础单价或必需参数时，暂停金额合计。未确认的另费保留「暂未计入」，只列已填小计。明确免收或已含的另费可填 0。混款均价仅作参考，禁止直接作为某一件的采购单价。</p>
+<details><summary>数值与容量限制</summary><p>单件全表面和扣除面积四舍五入至 0.000001 cm²。单价和面积输入至多六位小数。数量用正整数，每行最多 1,000 万件，合计最多 10 亿件。单个选组最多 2,048 个实例，内部底稿最多 256 份表处方案、合计 8,192 行。超出网格核对容量或无法启动后台任务时，请缩小范围或使用受控面积记录。</p></details>
+</section>
+<section id="quality">
+<h2>问价前先问清验收依据</h2>
+<ul>
+<li><b>阳极氧化。</b>明确合金状态、喷砂或拉丝纹向、夹具接触位置及封孔验证。若涉及焊缝和热影响区，索取整件和限度样的比对结果。</li>
+<li><b>喷涂。</b>核对前处理和涂层体系、折角和焊缝覆盖、接地及螺纹遮蔽。确认附着、固化、外观缺陷样板和装配复检。</li>
+<li><b>电镀。</b>区分底层、面层和总厚度。对齐挂镀或滚镀、孔内与边缘测点、配合尺寸、基材特殊处理及记录。</li>
+</ul>
+<p>共同要求包括光源与测点、色差公式与限值、外观分区、局部最小膜厚、首件和批次追溯、抽检方法、返工和报废责任。面积无法推导出膜厚、色差、工艺合格率或最终验收结论。</p>
+</section>
+<section id="share">
+<h2>两份文件各给谁</h2>
+<div class="sep">
+<div><h3>内部试算 HTML</h3><p>包含内部零件名称、面积依据、数量、试算参数、价格及输入的报价来源。用于采购核对。可独立阅读或打印，请勿外发。</p></div>
+<div><h3>供应商询价单 HTML</h3><p>只带本次选组的代号、对外标识、数量、面积、工艺和公开要求。空白答复栏可打印手填，支持的浏览器可录入后打印为 PDF。关闭页面不会保存录入。</p></div>
+</div>
+<p class="note">每个选组从 P001 重新编号。若需跨文件对照，请核实编号与图纸，逐行填写可披露的对外标识。隐藏选件也会出现在询价单。导出前核对预览，特别检查手填内容和数量。下载仅在本机进行。</p>
+<p>试算输入按选件组合与工艺分别保存到内部底稿。自动读取的历史面积只用于核对变化。恢复后重新读取图纸面积，单价和手填面积沿用底稿输入，请确认仍有效。底稿未保存前请勿换图或清空方案。</p>
+</section>
+</main>
+<script>
+const id=k=>document.getElementById(k);
+const put=(k,v)=>id(k).textContent=v;
+function update(){
+  const q=+id('q').value,p=+id('p').value;
+  const starts=Math.ceil(q*100/96),repeat=Math.ceil(starts*2/100);
+  const separate=id('group').value==='split',n=separate?1:2,k=separate?2:1;
+  const a=Math.ceil(starts*n/12),b=Math.ceil(repeat*n/12);
+  const excluded=130*p/100,applied=260-excluded;
+  const amount=applied*(id('bill').value==='good'?q:starts)/10000;
+  put('qOut',q+' 件');put('pOut',p+'%');put('area',Number(amount.toFixed(8))+' m²');
+  put('goods',2*q+' 件');put('starts',2*starts+' 件');put('repeat',2*repeat+' 件');put('loss',2*(starts-q)+' 件');
+  put('applied',applied);put('excluded',excluded);id('percent').style.width=100-p/2+'%';
+  put('racks',(a+b)*k+' 挂');put('batches',(Math.ceil(a/3)+Math.ceil(b/3))*k+' 批');
+}
+for(const k of ['q','p','bill','group'])id(k).addEventListener('input',update);
+update();
+</script>
+</body>
+</html>

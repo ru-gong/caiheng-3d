@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>供应商讲图与询价单 · 采衡 3D</title>
+<style>
+:root{--ink:#172b3b;--muted:#566c7c;--paper:#fff;--line:#dfe6eb;--bg:#f4f7f9;--sea:#087c72;--dark:#05685f;--pale:#eaf6f4;--cols:40% 27% 33%;font:14px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);background:var(--bg)}
+*{box-sizing:border-box}body,h1,h2,h3,p,ul,dl,dd{margin:0}button,input,textarea{font:inherit;color:inherit}button,label:has([type=checkbox]),input[type=checkbox]{cursor:pointer}button,input[type=text],input[type=search],textarea{border:1px solid #cad6dc;border-radius:6px;background:#fff;padding:7px 12px}button{font-weight:550;line-height:1.45;white-space:nowrap;transition:background .13s,border-color .13s}
+button:hover{background:var(--bg);border-color:#adbec8}button:disabled{cursor:default;opacity:.5}input::placeholder,textarea::placeholder{color:#73828d;font-weight:400}button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:2px solid var(--sea);outline-offset:2px}
+input[type=checkbox]{width:16px;height:16px;accent-color:var(--sea);margin:3px 0 0;flex-shrink:0}
+input[type=text],input[type=search],textarea{display:block;width:100%;line-height:1.55;padding:7px 10px;font-weight:400}
+textarea{resize:vertical;min-height:65px}.primary{color:#fff;background:var(--sea);border-color:var(--sea)}.primary:hover{background:var(--dark);border-color:var(--dark)}.link{background:none;border:0;padding:3px 0;font-size:13px;color:var(--dark);font-weight:500}.link:hover{background:none;text-decoration:underline}
+a{color:var(--dark);text-decoration:none}a:hover{text-decoration:underline}svg{display:block;flex-shrink:0}
+.wrap{width:min(1130px,94%);margin:auto}header{position:sticky;top:0;z-index:2;background:var(--paper);border-bottom:1px solid var(--line)}
+.bar,.brand,.buttons,.heading,.part-title,.tools,footer,.rowlabel,.hint,.brief{display:flex;align-items:center;gap:10px}
+.bar,.heading,footer{justify-content:space-between}.bar{min-height:62px}.brand{font-size:17px;font-weight:670;letter-spacing:.25px}.brand span{color:var(--muted);font-weight:400;font-size:13px;padding-left:12px;border-left:1px solid var(--line)}.brand svg{color:var(--sea)}.buttons small{color:var(--muted);font-size:13px;margin-right:4px}
+main{padding-top:25px}h1{font-size:24px;font-weight:670;letter-spacing:-.4px;line-height:1.45}h2{font-weight:650;font-size:18px;line-height:1.5}h3{font-size:15px;font-weight:650}b,strong{font-weight:625}.sub{margin-top:3px;color:var(--muted);font-size:13px}
+.search{position:relative;width:320px;max-width:100%}.search svg{position:absolute;top:11px;left:11px;color:var(--muted)}.search input[type=search]{padding:9px 12px 9px 35px}#hits{position:absolute;top:calc(100% + 6px);right:0;background:#fff;border:1px solid var(--line);border-radius:8px;box-shadow:0 8px 24px #172b3b1f;max-height:min(55vh,450px);overflow:auto;z-index:1;width:min(450px,93vw)}#hits>p{padding:9px 14px;font-size:13px;color:var(--muted)}#hits button{border:none;border-radius:0;border-top:1px solid var(--line);display:block;white-space:normal;width:100%;text-align:left;padding:11px 14px;line-height:1.6}#hits button:hover{background:var(--pale)}#hits small{color:var(--dark);margin-right:10px;font-size:12px}#hits span{display:block;font-size:13px;color:var(--muted);font-weight:400}mark{background:#ffefae;color:inherit;border-radius:2px}
+.fields{margin:19px 0 20px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 18px}.fields label{display:grid;gap:4px;font-weight:550;font-size:13px}.fields input{font-size:14px}
+nav{display:flex;gap:4px;flex-wrap:wrap;padding-bottom:11px}nav button{background:transparent;border:1px solid transparent;color:var(--muted);padding:8px 16px;line-height:1.4}nav button:hover{background:#fff}nav button[aria-pressed=true]{background:var(--ink);color:#fff}
+.panel{background:#fff;border-radius:10px;border:1px solid var(--line)}.intro{padding:19px 22px}.badge{color:var(--sea);letter-spacing:1px;font-size:12px;font-weight:650}.hint{align-items:flex-start;margin-top:12px;padding:10px 13px;border-radius:6px;background:var(--pale);color:#184a47;font-size:13.5px}.hint b{white-space:nowrap;color:var(--dark)}
+.columns,.entry{display:grid;grid-template-columns:var(--cols)}.columns{padding:10px 22px;color:var(--muted);font-size:13px;background:var(--bg);border-block:1px solid var(--line);font-weight:600}
+.tools{color:var(--muted);font-size:13px}.tools label{display:flex;gap:7px;align-items:center}.tools input[type=checkbox]{margin:0}
+article,.price-row{scroll-margin-top:84px}article{padding:18px 22px 16px;border-bottom:1px solid var(--line)}.entry>div{padding-right:23px}.entry>div:last-child{padding-right:0}.entry p{overflow-wrap:anywhere}.entry>div:first-child p{margin:5px 0 0 25px}.rowlabel{align-items:flex-start;gap:9px}.entry h3{line-height:1.5}.mobile-label{display:none}.row-actions{display:flex;gap:16px;margin:5px 0 0 25px}.note{margin:8px 0 4px 25px;font-size:13px}.note label{font-weight:600}.note textarea{margin-top:5px;font-size:14px}
+article.skip{background:#fafcfd}article.skip .entry p,article.skip .entry h3{color:var(--muted)}.pricing{padding:22px}.pricing h2{margin-bottom:6px}.price-row{display:grid;grid-template-columns:130px 1fr;gap:15px;padding:11px 0;border-bottom:1px solid var(--line)}.price-row dt{font-weight:600;color:var(--dark)}.price-row:last-of-type{border:0}.terms{border-top:1px solid var(--line);padding:17px 22px 21px}.terms ul{padding-left:1.35em;margin:7px 0 12px;color:#344b5b}.terms li{padding-block:2px}.brief{align-items:flex-start;justify-content:space-between;color:var(--muted);font-size:13px}.brief span{padding-top:4px}
+footer{font-size:13px;color:var(--muted);padding:14px 1px 35px;flex-wrap:wrap}
+.flash{animation:shine 2.5s ease-out}@keyframes shine{0%,50%{background:#fff4cd}}@media(prefers-reduced-motion:reduce){.flash{animation:none;outline:2px solid var(--sea)}}
+#toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);padding:9px 20px;background:var(--ink);border-radius:6px;color:#fff;text-align:center;z-index:3;max-width:92%;width:max-content}#toast:empty{display:none}
+dialog{padding:20px;border:1px solid var(--line);border-radius:10px;color:inherit;width:min(710px,94%)}dialog::backdrop{background:#172b3b5c}dialog textarea{height:min(55vh,590px);margin:12px 0}#printout{display:none}
+@media(max-width:850px){.buttons small{display:none}.fields{grid-template-columns:repeat(2,minmax(0,1fr))}.columns{display:none}.intro{border-bottom:1px solid var(--line)}.entry{display:block}.entry>div{padding-right:0}.entry>div+div{display:grid;grid-template-columns:86px 1fr;margin:7px 0 0 25px}.mobile-label{display:block;color:var(--dark);font-size:13px;font-weight:600}.heading.top{align-items:flex-start;flex-direction:column}.search{width:100%}#hits{left:0;width:100%}nav button{padding:7px 11px}}
+@media(max-width:560px){.brand{font-size:15px;gap:6px}.brand svg{width:23px}.brand span{display:none}.bar{min-height:54px}.buttons{gap:6px}.buttons button{font-size:13px;padding:7px 9px}main{padding-top:17px}h1{font-size:22px}.fields{gap:10px}.fields input[type=text]{font-size:13px}.intro,article,.pricing,.terms{padding:15px}.heading,.hint,.brief{flex-wrap:wrap;gap:5px}.intro .heading{align-items:start;flex-direction:column}.hint{display:block}.hint b{display:block;margin-bottom:3px}.entry>div+div{display:block}.mobile-label{display:inline}.mobile-label:after{content:"　"}.entry>div+div p{display:inline}.price-row{display:block}.price-row dd{margin-top:4px}.brief .buttons{padding-top:5px}.tools{margin-top:5px}h2{font-size:17px}nav button{padding-inline:9px;font-size:13px}}
+@media(max-width:360px){.fields{grid-template-columns:1fr}.brand svg{display:none}}
+@page{size:A4;margin:14mm 15mm 15mm}
+@media print{
+:root,body{background:#fff;color:#111;font-size:10pt;line-height:1.5}body>*:not(#printout){display:none!important}#printout{display:block}#printout h1{font-size:17pt;border-bottom:2px solid #172b3b;padding-bottom:5pt;margin-bottom:5pt}
+#printout h2{font-size:12pt;margin:12pt 0 5pt;break-after:avoid}#printout .meta{display:grid;grid-template-columns:1fr 1fr;gap:4pt 12pt}#printout section,#printout .price-row,#printout .meta,#printout li{break-inside:avoid}#printout section{padding:6pt 0;border-bottom:1px solid #bbb}
+#printout h3{font-size:10pt;margin:0 0 2pt}#printout p{white-space:pre-wrap;overflow-wrap:anywhere}#printout .price-row{grid-template-columns:29mm 1fr;gap:6pt;padding:5pt 0}#printout .blank{color:#444;font-size:9pt;padding-top:5pt}#printout ul{padding-left:1.5em}
+}
+</style>
+</head>
+<body>
+<header><div class="bar wrap">
+<div class="brand"><svg width="27" height="29" viewBox="0 0 28 30" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><path d="M14 1.8 26 8.6v13L14 28.4 2 21.6v-13Z"/><path d="m2 8.6 12 6.8 12-6.8M14 15.4v13M8 5.2l12 6.8v6l-6 3.4"/></svg>采衡 3D <span>采购工程</span></div>
+<div class="buttons"><small id="count" aria-live="polite"></small><button type="button" id="print">打印 / PDF</button><button class="primary" type="button" id="copy">复制询价单</button></div>
+</div></header>
+<main class="wrap">
+<div class="heading top">
+<div><h1>供应商讲图与询价单</h1><p class="sub">先填图纸范围，再选一道工艺。勾选要谈的问题，补上图中位置和要求。</p></div>
+<div class="search">
+<svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="m13 13 5 5"/></svg>
+<input type="search" id="find" aria-label="跨工艺搜索" placeholder="搜索全部工艺，如色差、缩孔、飞边" autocomplete="off" aria-controls="hits"><div id="hits" hidden></div>
+</div></div>
+<div class="fields" id="fields"></div>
+<nav id="processes" aria-label="选择制造工艺"></nav>
+<div class="panel">
+<div class="intro">
+<div class="heading"><h2 id="subject"></h2><div class="tools"><label><input id="all" type="checkbox">全选本工艺</label><span id="selected"></span></div></div>
+<div class="hint"><b>讲图顺序</b><span id="tip"></span></div>
+</div>
+<div class="columns"><span>向供应商提问</span><span>请提供的证据</span><span>双方约定的验收条件</span></div>
+<div id="topics"></div>
+<section class="pricing">
+<div class="heading"><h2>报价拆分</h2><button type="button" class="link" id="copyPrice">复制报价要求</button></div>
+<p class="sub">请按每件合格品报价，标明计价单位、用量、单价与小计。一次性费用单列。</p>
+<dl id="price"></dl></section>
+<section class="terms">
+<h3>请一并回复</h3>
+<ul id="terms"></ul>
+<div class="brief"><span>复制和打印包含当前工艺勾选项、对外备注、全部报价要求及以上基本信息。</span><div class="buttons"><button id="preview" type="button">预览询价单</button></div></div>
+</section>
+</div>
+<footer><span>内容仅在当前页面编辑。刷新或关闭前，请复制或打印留存。</span><a href="./coating-guide.html">表面处理计费与验收</a><a href="./rfq-guide.html">生成可填写的询价单</a><a href="./procurement-guide.html">几何与成本依据</a></footer>
+</main>
+<div id="toast" role="status" aria-live="polite"></div>
+<dialog id="dialog" aria-labelledby="dialogTitle">
+<div class="heading"><h2 id="dialogTitle">询价单预览</h2><button id="close" type="button">关闭</button></div>
+<textarea id="plain" readonly aria-label="准备复制的纯文本"></textarea>
+<div class="brief"><span id="guidance">核对图纸版本与对外备注后再发送。</span><button class="primary" type="button" id="again">复制全文</button></div>
+</dialog>
+<div id="printout"></div>
+<script>
+'use strict';
+const fields = [
+ ['零件 / 图号与版本','名称、版本、发布日期'],
+ ['材料 / 表面要求','牌号、状态、颜色或样板号'],
+ ['需求量 / 报价阶梯','试样数、每批件数、年用量'],
+ ['图纸范围 / 关键位置','剖面编号、标记点或附件清单'],
+ ['交样 / 量产 / 交货地','期望日期及送货地点'],
+ ['回复人 / 截止日期','联系人与反馈时间']
+];
+const common = [
+ '请列明币种、未税单价、税率、含税单价、运费承担方、起订量、报价有效期及付款条件。各数量阶梯分开报。',
+ '请分列样件费、工装费和量产单价。涉及摊销时，写清摊销数量、每件摊额、摊完后价格和未达量的处理方式，避免重复计费。',
+ '请列出开模或备料、首样、整改复样及量产交付周期，说明产能依据、外协工序和变更通知方式。',
+ '请逐项回复能否满足、偏差点、替代方案和对成本及交期的影响。待确认项请列责任人和答复日期。未约定限值及检验方法前，先标为待确认。'
+];
+const processes = [
+{
+ name:'铝挤压 · 阳极', heading:'铝挤压与阳极氧化',
+ tip:'先看原坯截面和锯切位置，再看拼接面、焊缝与挂点。把相邻外观件放到同一视角，标出必须配色的面。',
+ topics:[
+ ['原坯米重与切损','原坯与成品截面差在哪里？用哪个合金、状态和模号？锯缝、头尾料及试模损耗各按多少计算？','带尺寸的模口图、材质证明、同批试料实测长度和称重记录、定尺切割图。','约定测量状态、取样段、米重范围、壁厚测点及偏差。分开确认原坯米重和加工后净重。'],
+ ['直线度与装配缝隙','长边弯曲、截面扭转和开口回弹会影响哪几处装配？矫直和机加工后如何复测？','各工序实测值、支撑及测量示意、实际配合件或检具试装记录。','明确基准、支撑点、跨距和自由或夹持状态。分别写明直线度、扭转量、配合间隙与段差限值。'],
+ ['同色拼接与阳极色差','相邻零件能否同批生产并配套交付？喷砂或拉丝方向怎么统一？换料批、换槽或补单如何复色？','编号封样及上、下限样板、不同批次拼装照片、工艺批号。约定仪器判色时附测点与原始测色值。','标明外观分区、纹向、光源、距离、角度和比对时长。若用色差仪，约定色差公式、仪器条件、各区限值及目视争议裁决方式。'],
+ ['焊缝、挤压纹和局部异色','如需焊接，焊缝与热影响区阳极后如何验证？挤压纹、打磨印和局部发花分别用什么样板判定？','同材同工艺试片与整件对照、焊接和打磨记录、可接受与不可接受的边界样。','逐面确认焊缝显露范围、色泽和纹理界限。先约定小样通过后还需验证哪些整件与批次。'],
+ ['膜厚、挂点与配合面','挂点和遮蔽边界放在哪里？螺纹、插槽、导电面与盲孔如何处理和检验？','挂具及遮蔽图、膜厚测点记录、处理前后关键尺寸、螺纹检验及清洗记录。','限定可留印区域、膜厚范围、遮蔽偏移和成品尺寸。明确残液、露底及导电接触的判定方法和抽样频次。']
+ ],
+ costs:[
+ ['原坯与下料','原料计价基准及日期、挤压加工费、起订吨数、实测米重、定尺与每支出件数、切损和废铝回收抵扣。'],
+ ['机加与表面','锯切、矫直、冲铣、焊接及打磨逐项计费。列出喷砂或拉丝、阳极计价面积或重量、最低槽费和配色选别费。'],
+ ['检验与交付','长件检具、膜厚与测色、整组配色、保护膜、隔层包装、长料运输及补单起批费。'],
+ ['一次性费用','挤压模及修模次数、专用挂具、加工夹具、配色打样与限度样板。注明模具产权、维护和换模条件。']
+ ]
+},
+{
+ name:'压铸',heading:'压铸与后加工',
+ tip:'按开模方向看投影和分型线，再切到厚薄交界、螺纹底和密封面。把原铸态、加工后与涂装后的要求分开。',
+ topics:[
+ ['排模与锁模力','开模方向、穴数和滑块如何布置？流道及溢流区是否计入总投影？型腔压力和安全余量依据是什么？','带投影边界的排模图、逐项面积与单位、压力取值依据、锁模力计算表和候选机台参数。','核对总投影是否漏算或重复，确认压射量、模具尺寸和设备能力的复核责任人。约定试模验证项目与通过条件。'],
+ ['分型线与外观面','分型线、浇口、顶针和滑块痕迹会落在哪些面？拔模斜度和圆角需要改动哪些尺寸？','标注起模方向、分型和切边区域的方案图、改图前后尺寸对照、首件外观样。','约定禁入区、允许飞边和残根高度、错模量、顶针痕界限及去毛刺后尺寸。改图范围按版本确认。'],
+ ['缩孔、气孔与加工余量','厚壁交界、攻牙底或精加工面开出来后，如何发现缩孔和气孔？哪些位置需剖切或无损检测？','缺陷风险位置图、各穴加工后首件、约定区域的剖切照片或射线检测记录及缺陷标尺。','分区约定检测方法、分辨能力、缺陷尺寸、数量、间距和距密封面的限制。注明抽样频次和超限隔离规则。'],
+ ['密封与返修边界','若有气密要求，成品在哪道工序测漏？补焊、浸渗或局部修补是否允许，怎样单独追溯？','密封面图、工装堵口方案、检漏设备核验记录、逐件或逐批结果和返修流程。','确认介质、压力、稳定与检测时间、泄漏率单位及上限。约定返修禁区、复验要求和记录保留期限。'],
+ ['变形与涂层起泡','脱模、切边、机加和表面处理后，哪些基准面会变形？若要涂装，如何验证起泡和附着情况？','关键工序前后尺寸、各穴平面度数据、实际处理样件、涂层试验及异常复验记录。','统一自由状态或装夹条件、基准及测点，明确成品平面度、外观限度样、附着试验条件及判定等级。']
+ ],
+ costs:[
+ ['金属用量','合金牌号、原料价基准、单模投料、铸件和加工后净重、浇排系统回用比例、熔损及回收折价。'],
+ ['压铸与后加工','机台吨位和小时费、每模周期、模穴数、有效出件数及良率依据。切边、抛丸、整形、机加、清洗和涂装逐项报。'],
+ ['检测与交付','气密、射线或剖切的单价及抽样数量，返修和复验费用归属，分穴追溯、选别及包装。'],
+ ['一次性费用','压铸模、滑块和易损件、切边模、加工和检漏夹具、试模与改模。注明寿命计量单位、保养、产权与补模责任。']
+ ]
+},
+{
+ name:'注塑',heading:'注塑与装配验证',
+ tip:'先标外观等级和进胶位置，再沿筋位、螺丝柱、卡扣剖切。对齐各穴尺寸、表面缺陷和装配后的判定条件。',
+ topics:[
+ ['树脂、回料与配色','树脂厂牌和完整牌号是什么？色母、填料及回料如何控制？换料批或更换供应来源如何通知？','材料规格书、批次证明、色板编号、配料与干燥记录样表、回料来源和比例说明。','约定可用牌号、回料限制和替料审批。明确颜色、光泽、纹理的封样及批次追溯规则。'],
+ ['模穴数与成型方案','一模几穴，冷流道还是热流道？进胶和排气如何安排？总投影、型腔压力、锁模力及周期如何核算？','分型与排模图、含流道的投影明细、压力及余量依据、机台能力、试模参数和逐穴样件。','复核投影范围和单位，约定各穴编号、试模数量、可用穴数、稳定生产周期的验证办法及异常穴处理。'],
+ ['缩水、熔接线与飞边','筋根和螺丝柱背面的缩水如何验证？熔接线、浇口痕、顶白、飞边会出现在哪些可见面？','标出风险区的成型方案、逐穴样件、纹理样板、可接受与拒收的边界样。','按外观区约定观察条件、限度样编号、飞边及浇口残留上限。受力区熔接线另约强度验证。'],
+ ['翘曲与尺寸稳定','脱模后何时测量？含水状态、放置时长或装夹条件变化时，孔距与平面度如何复核？','同穴不同放置时点、不同模穴的尺寸记录，测量基准和夹具示意、实物试装结果。','约定温湿度、放置时长、装夹或自由状态、抽样频次，以及孔距、翘曲、段差与间隙界限。'],
+ ['卡扣、螺丝柱和嵌件','卡扣反复拆装、螺柱锁付或嵌件受力时，怎样验证开裂、滑牙、松动与应力发白？','实际配合件和紧固件规格、装配步骤、扭矩或拉拔记录、失效部位照片和分穴编号。','定义装配工具、锁付扭矩、循环次数、载荷方向和判定值。明确白化、裂纹及功能丧失的拒收条件。']
+ ],
+ costs:[
+ ['原料与损耗','树脂、色母或填料单价及用量，单件净重、每模水口、换色损耗、回料使用及抵扣、最低投料量。'],
+ ['注塑与二次加工','按吨位报小时费、周期、有效穴数和良率。分别列出干燥、埋件、修边、喷印、焊接及组装费用。'],
+ ['检测与交付','分穴检验、色差及装配测试、破坏性试验样件、选别和防刮包装。注明换色、换模及小批量附加费。'],
+ ['一次性费用','模架、型芯、滑块、热流道、晒纹、试模和改模，另列专用检具及自动化投入。写明模具寿命、产权与维护范围。']
+ ]
+},
+{
+ name:'CNC',heading:'CNC 机加工',
+ tip:'先标装配基准和关键尺寸链，再沿最深的槽、最薄的壁和交叉孔剖切。请供应商指出加工、测量和去毛刺的路径。',
+ topics:[
+ ['毛坯与材料利用','用板、棒、型材还是预成形坯？毛坯规格、锯缝和装夹余量如何算？余料能否跨批利用？','材质与状态证明、毛坯排料图、分步余量、称重记录和切屑回收口径。','确认牌号、热处理状态、取料方向与批次可追溯要求。区分毛坯计费重量、成品净重和可抵扣废料。'],
+ ['基准转换与孔位','定位基准和装夹顺序是什么？同轴孔、孔距和密封面的公差跨几次装夹，如何复现测量？','工序图和基准标注、夹具定位图、首件实测报告、检具或三坐标测量方案。','按图纸版本确认基准顺序、受控尺寸、测量方法和频次。对无法直接测量的位置约定替代检验及相关性验证。'],
+ ['深槽、内角与刀具','最深腔、窄槽或内角如何进刀？哪些位置要长刀、二次找正或放电？若放大圆角，能省哪道工序？','刀具可达性示意、受限尺寸标注、原方案与改图方案的工时和价格对照。','明确保留的功能边界、圆角范围、加工纹方向及粗糙度测区。修改前记录批准版本及配合验证结果。'],
+ ['薄壁回弹与平面度','夹紧和松夹后薄壁、长边及底面的实测差异是多少？粗精加工是否分开，是否另收去应力费用？','夹具支撑示意、松夹前后实测图、分工序平面度记录及处理证明。','约定测量状态、放置时间、温度、测点和变形限值。以双方确认的交付状态复核装配。'],
+ ['交叉孔与表面处理','盲孔和交叉孔如何去毛刺、排屑？螺纹和精配合面需要遮蔽吗？处理后怎样复验？','可视或内窥照片、清洗验证、螺纹通止规记录、表面处理前后关键尺寸及膜厚记录。','列出禁留毛刺和残屑区域、倒钝范围、有效牙深、通止规及检验时点。确认遮蔽界线和成品配合尺寸。']
+ ],
+ costs:[
+ ['毛坯与回收','毛坯规格、每支或每板出件数、材料单价、切损、备料及热处理，单列切屑和余料回收抵扣。'],
+ ['机时与刀具','分工序列设备类型、调机时间、实际切削与上下料时间、机时费、刀具消耗和换刀分摊。另列外协与表面处理。'],
+ ['检测与交付','首件检测、三坐标编程及抽检、螺纹和清洁度检验、全检或选别、保护包装及最低开机费。'],
+ ['一次性费用','编程、样件、软爪、专用刀具、定位夹具与检具。注明哪些可复用、哪些换版需重做。']
+ ]
+},
+{
+ name:'钣金',heading:'钣金成形与连接',
+ tip:'先对照展开与折弯后的形状，再看孔边距、折弯根部、焊点和压铆件。最后标明外观面、接地面及涂层禁区。',
+ topics:[
+ ['板厚、展开与排样','按什么板材、板厚和纹向排样？折弯扣除如何确定？展开尺寸与成形图冲突时以哪版为准？','有版次的展开图、材料证明、排样图、折弯试片和扣除值依据。','确认板厚范围、纹向、展开图批准版本和成形后控制尺寸。明确余料计价、可复用区域与废料归属。'],
+ ['折弯开裂与孔变形','靠近折弯线的孔、窄边和翻边如何成形？折弯顺序有无干涉？回弹、压痕和根部开裂怎么测？','折弯顺序和模具示意、样件根部放大图、成形后孔位、折角与内圆角实测数据。','约定测量基准、角度及孔位公差、外观面压痕限度和裂纹检查方法。开避让槽或移动孔位须确认版本。'],
+ ['切边、毛刺与装配方向','激光或冲切的毛刺朝哪面？人手接触边、过线孔和折边内侧如何处理与复检？','切边方向图、去毛刺工序、重点区域放大图和实际走线或装配验证。','标注暴露边及禁留毛刺区，约定边缘倒钝、毛刺高度与检验方法，明确抽样数量和超限处理。'],
+ ['焊接变形与压铆件','点焊或连续焊的范围在哪里？焊后变形如何校验？压铆螺母、螺柱的方向和强度怎么验证？','焊点与焊缝图、夹具和焊后检测记录、压铆件规格、推出力或抗扭测试记录。','确认焊缝尺寸、焊点间距、平面度和打磨区。约定压铆方向、齐平度、受力方向、载荷限值及破坏抽样频次。'],
+ ['喷涂、遮蔽与接地','接地点、螺纹孔和配合面如何遮蔽？折弯内角、焊缝和挂点处怎样检查涂层？','喷涂遮蔽图、膜厚测点图、色板、附着与接触电阻记录。若需耐蚀验证，附试验方案。','约定禁喷边界、膜厚、外观样板和接地测试位置及限值。耐蚀要求需写明方法、时长、划线方式和评级。']
+ ],
+ costs:[
+ ['板材与排样','板材规格、采购单价、整板的有效出件数、边料和骨架废料重量、余料复用及回收抵扣。'],
+ ['切割与成形','激光长度或冲次、穿孔和换模、折弯道数、焊缝长度或焊点、校形打磨、压铆件及安装，逐项计费。'],
+ ['表面与检验','前处理、喷涂面积和最低批费、遮蔽、外观选别、压铆与接地检验、运输防压和防刮包装。'],
+ ['一次性费用','冲模或成形模、专用折弯刀具、焊接夹具、检具和喷涂挂具。列出试样、改模、维护和产权安排。']
+ ]
+}
+];
+const $ = id => document.getElementById(id);
+const safe = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const checks = processes.map(p => p.topics.map(() => ({include:true, note:''})));
+const priceIntro = document.querySelector('.pricing .sub').textContent;
+let current = 0, timer;
+$('fields').innerHTML = fields.map(([label, placeholder], i) =>
+ '<label>'+label+'<input type="text" autocomplete="off" maxlength="150" id="field'+i+'" placeholder="'+placeholder+'"></label>'
+).join('');
+$('terms').innerHTML = common.map(t => '<li>'+t+'</li>').join('');
+function priceRows(p, ids=false){
+ return p.costs.map(([k,v],i) => '<div class="price-row"'+(ids?' id="cost'+i+'"':'')+'><dt>'+k+'</dt><dd>'+v+'</dd></div>').join('');
+}
+function count(){
+ const n = checks[current].filter(s=>s.include).length, m = checks[current].length;
+ $('selected').textContent = '已选 '+n+' / '+m;
+ $('all').checked = n===m;
+ $('all').indeterminate = n>0 && n<m;
+ $('count').textContent = processes[current].name+' · '+(n?n+' 项问题':'仅报价要求');
+}
+function show(i){
+ current = i;
+ const p = processes[i];
+ $('subject').textContent = p.heading;
+ $('tip').textContent = p.tip;
+ $('processes').innerHTML = processes.map((a,k) =>
+  '<button type="button" data-i="'+k+'" aria-pressed="'+(i===k)+'">'+a.name+'</button>').join('');
+ $('topics').innerHTML = p.topics.map(([title,q,e,limit],j)=>{
+  const {include,note}=checks[i][j];
+  return '<article id="item'+j+'"'+(include?'':' class="skip"')+'><div class="entry">'+
+   '<div><h3><label class="rowlabel"><input type="checkbox" data-j="'+j+'" '+(include?'checked':'')+'>'+title+'</label></h3><p>'+q+'</p></div>'+
+   '<div><span class="mobile-label">请提供</span><p>'+e+'</p></div>'+
+   '<div><span class="mobile-label">验收约定</span><p>'+limit+'</p></div></div>'+
+   '<div class="row-actions"><button type="button" class="link" data-note="'+j+'" aria-expanded="'+Boolean(note)+'" aria-controls="note'+j+'">'+(note?'收起备注':'+ 对外备注')+'</button>'+
+   '<button type="button" class="link" data-copy="'+j+'">复制本项</button></div>'+
+   '<div id="note'+j+'" class="note"'+(note?'':' hidden')+'><label>对外备注 · 随本项一起复制与打印<textarea data-j="'+j+'" rows="2" maxlength="500" placeholder="图中位置、要求值与单位、待补证据或回复期限">'+safe(note)+'</textarea></label></div></article>';
+ }).join('');
+ $('price').innerHTML = priceRows(p,true);
+ count();
+}
+$('processes').addEventListener('click',e=>{
+ const btn = e.target.closest('button[data-i]');
+ if(!btn) return;
+ show(Number(btn.dataset.i));
+ $('processes').children[current].focus({preventScroll:true});
+});
+$('all').addEventListener('change',()=>{
+ for(const s of checks[current]) s.include=$('all').checked;
+ show(current);
+});
+$('topics').addEventListener('change',e=>{
+ const el=e.target;
+ if(el.type!=='checkbox')return;
+ checks[current][el.dataset.j].include=el.checked;
+ el.closest('article').classList.toggle('skip',!el.checked);
+ count();
+});
+$('topics').addEventListener('input',e=>{
+ const el=e.target;
+ if(el.tagName==='TEXTAREA') checks[current][el.dataset.j].note=el.value;
+});
+$('topics').addEventListener('click',e=>{
+ const {note,copy}=e.target.dataset;
+ if(note!==undefined){
+  const box=$('note'+note);
+  box.hidden=!box.hidden;
+  e.target.textContent=box.hidden?(checks[current][note].note.trim()?'展开备注':'+ 对外备注'):'收起备注';
+  e.target.setAttribute('aria-expanded',String(!box.hidden));
+  if(!box.hidden) box.querySelector('textarea').focus();
+ }
+ if(copy!==undefined) copyText(topicText(Number(copy)),'本项问题与验收条件已复制');
+});
+const targets = processes.flatMap((p,i) => [
+ {i,id:'subject',name:p.heading,value:p.tip},
+ ...p.topics.map(([name,...rest],j)=>({i,id:'item'+j,name,value:rest.join(' ')})),
+ ...p.costs.map(([name,value],j)=>({i,id:'cost'+j,name:'报价 · '+name,value}))
+]);
+function snippet(value,word){
+ const n=value.toLowerCase().indexOf(word);
+ if(n<0) return safe(value.slice(0,45))+(value.length>45?'…':'');
+ const from=Math.max(0,n-14), end=n+word.length;
+ return (from?'…':'')+safe(value.slice(from,n))+'<mark>'+safe(value.slice(n,end))+'</mark>'+safe(value.slice(end,end+26))+(value.length>end+26?'…':'');
+}
+function matches(word){
+ return targets.filter(t => (t.name+' '+t.value).toLowerCase().includes(word));
+}
+function search(){
+ const word=$('find').value.trim().toLowerCase();
+ $('hits').hidden=!word;
+ if(!word)return;
+ const results=matches(word);
+ $('hits').innerHTML='<p>'+(results.length?'找到 '+results.length+' 处，点击跳到对应工艺':'没有找到，试试“模具”或“毛刺”')+'</p>'+
+ results.map(t=>'<button type="button" data-i="'+t.i+'" data-id="'+t.id+'"><small>'+processes[t.i].name+'</small>'+snippet(t.name,word)+'<span>'+snippet(t.value,word)+'</span></button>').join('');
+ $('hits').scrollTop=0;
+}
+$('find').addEventListener('input',search);
+$('find').addEventListener('focus',search);
+$('hits').addEventListener('click',e=>{
+ const btn=e.target.closest('button');
+ if(!btn)return;
+ $('hits').hidden=true;
+ $('find').value='';
+ show(Number(btn.dataset.i));
+ const target=$(btn.dataset.id);
+ target.tabIndex=-1;
+ target.focus({preventScroll:true});
+ target.scrollIntoView({block:'center'});
+ target.classList.add('flash');
+ setTimeout(()=>target.classList.remove('flash'),2600);
+});
+document.querySelector('.search').addEventListener('keydown',e=>{
+ if(e.isComposing)return;
+ if(e.key==='Escape'){
+  $('find').focus();
+  $('hits').hidden=true;
+  e.preventDefault();
+  return;
+ }
+ if($('hits').hidden)return;
+ const first=$('hits').querySelector('button');
+ if(e.key==='Enter'&&e.target===$('find'))first?.click();
+ if(e.key==='ArrowDown'||e.key==='ArrowUp'){
+  const el=e.target===$('find')?first:e.key==='ArrowDown'?e.target.nextElementSibling:e.target.previousElementSibling;
+  if(el?.tagName==='BUTTON')el.focus(); else $('find').focus();
+  e.preventDefault();
+ }
+});
+function outside(e){if(!e.target.closest('.search'))$('hits').hidden=true}
+document.addEventListener('click',outside);
+document.addEventListener('focusin',outside);
+function details(){
+ return fields.map(([k],i)=>[k,$('field'+i).value.trim()||'待确认']);
+}
+function selected(){
+ return checks[current].map((s,j)=>j).filter(j=>checks[current][j].include);
+}
+function topicLines(j){
+ const [,q,e,l]=processes[current].topics[j], note=checks[current][j].note.trim();
+ return [q,'请提供　'+e,'请共同确认　'+l,...(note?['补充要求　'+note]:[])];
+}
+function topicText(j){
+ return [processes[current].topics[j][0],...topicLines(j),'供应商回复　________　责任人　________　回复日期　________'].join('\n');
+}
+function priceText(){
+ const p=processes[current];
+ return [p.heading+' · 报价拆分',priceIntro,...p.costs.map(a=>a.join('　')),'','请一并回复',...common.map((s,i)=>(i+1)+'. '+s)].join('\n');
+}
+function asText(){
+ const p=processes[current], items=selected();
+ const lines=['询价单 · '+p.heading,...details().map(a=>a.join('　')),''];
+ if(items.length){
+  lines.push('请按图纸和附件逐项回复，注明证据编号和待确认事项。','');
+  items.forEach((j,index)=>lines.push((index+1)+'. '+topicText(j),''));
+ }
+ return [...lines,priceText()].join('\n');
+}
+function printSheet(){
+ const p=processes[current], items=selected();
+ $('printout').innerHTML='<h1>询价单 · '+p.heading+'</h1><div class="meta">'+details().map(([k,v])=>'<p><b>'+k+'</b>　'+safe(v)+'</p>').join('')+'</div>'+
+  (items.length?'<h2>请按图纸和附件逐项回复，注明证据编号和待确认事项。</h2>':'')+
+  items.map((j,index)=>'<section><h3>'+(index+1)+'. '+p.topics[j][0]+'</h3>'+topicLines(j).map(t=>'<p>'+safe(t)+'</p>').join('')+
+   '<p class="blank">供应商回复　________________________　责任人　________　回复日期　________</p></section>').join('')+
+  '<h2>报价拆分</h2><p>'+priceIntro+'</p><dl>'+priceRows(p)+'</dl><h2>请一并回复</h2><ul>'+$('terms').innerHTML+'</ul>';
+}
+function preview(value,manual=false){
+ $('plain').value=value;
+ $('dialogTitle').textContent=manual?'请手动复制选中文本':'询价单预览';
+ $('guidance').textContent=manual?'按 ⌘C 或 Ctrl+C，手机请长按复制。':'核对图纸版本与对外备注后再发送。';
+ if(!$('dialog').open)$('dialog').showModal();
+ if(manual){$('plain').focus();$('plain').select()}
+}
+async function copyText(value,msg='询价单已复制'){
+ try{
+  await navigator.clipboard.writeText(value);
+  $('dialog').close();
+  clearTimeout(timer);
+  $('toast').textContent=msg;
+  timer=setTimeout(()=>$('toast').textContent='',2200);
+ }catch{preview(value,true)}
+}
+$('close').onclick=()=>$('dialog').close();
+$('preview').onclick=()=>preview(asText());
+$('copy').onclick=()=>copyText(asText());
+$('copyPrice').onclick=()=>copyText(priceText(),'报价要求已复制');
+$('again').onclick=()=>copyText($('plain').value,'文本已复制');
+$('print').onclick=()=>{printSheet();window.print()};
+window.addEventListener('beforeprint',printSheet);
+show(0);
+</script>
+</body>
+</html>

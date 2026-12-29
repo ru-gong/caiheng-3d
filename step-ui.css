@@ -1,0 +1,22 @@
+#busy.wire{background:#f3f6f8;backdrop-filter:none;display:flex;flex-direction:column;align-items:stretch}
+#busy.wire>div{padding:13px clamp(16px,5vw,64px);display:grid;max-width:none;width:100%;align-items:center;grid-template-columns:34px 1fr auto;column-gap:13px;text-align:left;border-top:1px solid #d6e1e8;background:white}
+#busy.wire .spinner{grid-row:1/3;align-self:center;width:26px;height:26px;margin:0}
+#busy.wire h3{font-size:14px;grid-column:2;margin:0}
+#busy.wire p{grid-row:2;margin:4px 0 0;grid-column:2}
+#busy.wire .busyOptions{grid-row:1/3;grid-column:3}
+.pendingModel{position:relative;flex:1;min-height:0;overflow:hidden;background:radial-gradient(ellipse at center,white,#e4edf2)}
+.pendingModel canvas{display:block;width:100%;height:100%;cursor:grab}
+.pendingModel canvas:active{cursor:grabbing}
+.previewTitle,.previewBar{position:absolute;display:flex;align-items:center;gap:12px;font-size:12px;color:#506676;padding:9px 13px;border-radius:9px;background:#ffffffed;border:1px solid #dbe6eb;pointer-events:none;flex-wrap:wrap;max-width:calc(100% - 44px)}
+.previewTitle{top:22px;left:22px}.previewTitle b{color:#046f68;font-size:14px}
+.previewBar{bottom:16px;right:22px}.previewBar button{pointer-events:auto;font-size:12px;height:25px;background:#ebf5f6;color:#0d716b}
+#readStatus{font-size:11px;border:1px solid #cde4e4;border-radius:6px;color:#126962;background:#f0faf9;height:25px;padding:3px 8px}
+#readStatus.attention{color:#8b4f14;background:#fff8ea;border-color:#f1daba}
+#strategy{width:100%;height:34px;border:1px solid #ccd8df;border-radius:6px;margin:6px 0;background:white;color:#18374a;padding-inline:6px}
+#offers{font-weight:600}
+@media(max-width:1120px){#tools #offers{padding:0 6px}#tools #offers .ic{display:none}}
+@media(max-width:780px){#busy.wire>div{padding:10px}.previewBar span{display:none}.previewTitle{top:7px;left:7px;gap:3px}#readStatus{display:none}}
+.busyOptions{display:flex;justify-content:center;align-items:center;gap:6px;flex-wrap:wrap}
+#switchBranch{color:#086c64;background:#edf9f5;border-color:#b5dad4}
+#ifTools:not([hidden])~#toast,body:has(#ifTools:not([hidden])) #toast{bottom:132px}
+@media(max-width:600px){#busy.wire .busyOptions{flex-direction:column;gap:5px}#busy.wire .busyOptions button{height:28px;font-size:11px}#readStatus{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:43vw}}

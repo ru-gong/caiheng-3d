@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';base-uri 'none';form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>机台与穴数 · 采购核对指南</title>
+<style>
+*{box-sizing:border-box}html{scroll-padding-top:20px}body{margin:0;background:#f4f7f9;color:#172b3b;font:15px/1.75 system-ui,-apple-system,"Microsoft YaHei",sans-serif}
+main{width:min(960px,100%);margin:auto;padding:34px 4vw 50px;background:white}
+small,footer{color:#526877;font-size:13px}h1{font-size:30px;line-height:1.25;margin:7px 0 12px;letter-spacing:.01em}
+h2{font-size:20px;color:#076d64;border-top:1px solid #dfe6eb;padding-top:21px;margin:26px 0 9px}
+h3{font-size:16px;margin:18px 0 5px}p{margin:7px 0}a{color:#076e66;text-underline-offset:3px;overflow-wrap:anywhere}
+nav{display:flex;flex-wrap:wrap;gap:5px 8px;margin:17px 0}nav a{padding:4px 10px;background:#eaf6f4;border-radius:5px;font-size:14px;text-decoration:none}
+ol,ul{padding-left:1.45em;margin:9px 0}li+li{margin-top:6px}aside{background:#fff7ea;border-left:3px solid #ce853b;padding:9px 13px;margin-block:13px;color:#734412}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:14px;line-height:1.55}
+th,td{border-bottom:1px solid #dfe6eb;text-align:left;vertical-align:top;padding:8px 10px}
+th{background:#f2f6f8;font-weight:660}td:first-child{width:24%;color:#3d5665;font-weight:560}
+.calc{background:#f2f7fa;color:#244254;padding:12px 15px;border-radius:5px;font-size:14px;line-height:1.9;font-variant-numeric:tabular-nums;margin:12px 0}
+.case td{width:38%;font-variant-numeric:tabular-nums}.case td:first-child{width:24%}
+footer{margin-top:30px;border-top:1px solid #dfe6eb;padding-top:13px}
+@media(max-width:560px){main{padding:20px 14px 42px}h1{font-size:25px}th,td{padding:7px 5px;font-size:13px}body{font-size:14px}h2{font-size:18px}}
+@media print{body{font-size:10.5pt;background:white}main{width:100%;padding:0}nav{display:none}h2,h3{break-after:avoid}tr,.calc,aside{break-inside:avoid}h2{font-size:14pt;margin-top:15px;padding-top:12px}th,td{font-size:10pt}a{color:inherit}@page{margin:14mm}}
+</style>
+</head>
+<body>
+<main>
+<small>采购核对指南　/　注塑与压铸　/　离线可读</small>
+<h1>同一件，两套模具方案，差异在哪？</h1>
+<p>先问清一模实际出几件、怎么开模、每模用多少料。再核对同一批需求所需的净机时和工装收费。每一项都可以从已知条件开始，不用为了看到锁模力而补一个猜测的重量或价格。</p>
+<nav><a href="#start">三步开始</a><a href="#clamp">锁模力</a><a href="#shot">每模用料</a><a href="#time">交付窗口</a><a href="#money">工装与交点</a><a href="#case">虚构演练</a><a href="#save">底稿与外发</a></nav>
+<aside>这张表用于询价核问。数字相符也不能确认机台可用、量产安全、工艺合格或供应商定点。真实工况与选机须由设备、模具和工艺责任方确认。</aside>
+
+<h2 id="start">三步开始</h2>
+<ol>
+<li><b>锁定同一件。</b>在树中选一个零件，进入注塑或压铸测算，确认材料、密度和开模方向，再开“机台与穴数”。同名的不同实例各存一份，注塑和压铸也分开。组合件、不同零件混排或不同材料共模应分开核对。</li>
+<li><b>把供方材料放在手边。</b>青点表示数值与侧栏快照相同，其中可能含默认假设。A、B 初始共用技术假设。A 可带入侧栏机时费、工装费和摊销量，B 的费用独立填写。两列收费方式都要另行确认。供方若采用其他分型方向，改填对应的单穴投影，在“记录依据与偏差”写明依据。</li>
+<li><b>先核技术，再看首批。</b>在“锁模与容量”填供方机台数据，在“产能与费用”核对需求与机时。留空表示未知，破折号表示未算或不适用。允许输入小数点，英文逗号或中文逗号只用作三位分隔符。出现错误时点“定位修正”。</li>
+</ol>
+<p><small>推荐记录“版本、供方文件名及页码、日期、机型配置、试模批次、尚需验证的假设”。数值相同不能证明来源相同。</small></p>
+
+<h2 id="clamp">先看锁模力从哪里来</h2>
+<div class="calc">总投影（cm²）＝ 单穴投影 × 穴数 ×（1 ＋ 附加投影百分数 ÷ 100）<br>
+锁模试算（kN）＝ 总投影（cm²） × 100 × 压力（MPa） × 安全系数 ÷ 1,000<br>
+公吨力（tf）＝ kN ÷ 9.80665　　锁模差 ＝ 申报锁模力 − 锁模试算</div>
+<table>
+<thead><tr><th>要填什么</th><th>先向供方核实什么</th></tr></thead>
+<tbody>
+<tr><td>单穴投影</td><td>沿实际开模方向，在分型面上的单件有效轮廓。侧栏模型投影是网格估计，细孔、薄边、遮挡或采样不稳定时改用 CAD 复测。若手头只有整模总投影，先拆出单穴和附加项，避免再乘穴数。</td></tr>
+<tr><td>附加投影</td><td>按整模附加面积除以所有穴净件投影合计。注塑核流道，压铸核浇道、料饼、溢流等实际受压投影，避免重复加重叠区。确认无额外面积才填 0。</td></tr>
+<tr><td>压力</td><td>注塑用分型面锁模核算所需的等效型腔压力，压铸用经确认的峰值金属比压，单位 MPa。机台注射压力、压射液压不宜直接代入。请对方标出测点、截取时刻、试模或仿真依据。</td></tr>
+<tr><td>安全系数</td><td>核实系数依据及压力值中是否已含余量，避免重复放大。表中要求系数至少为 1，仅为输入边界。另核分型面受力分布、偏载、滑块侧推和模具刚性。</td></tr>
+<tr><td>申报锁模力</td><td>按实际机型及配置注明 kN 或 tf，确认使用公吨力。先选原单位再填。已有数字时换单位仅换算显示，点状下划线提示已换算。原报值保留用于计算和 CSV。改动数字后才按新单位记录。</td></tr>
+</tbody></table>
+<p><b>两处临界量。</b>“锁模相等时压力”把申报锁模力代回公式，固定总投影和安全系数。“压力上浮”默认演练 +10%，可修改或清空，仅观察假设变化对差值的影响。两者都不能当作生产压力上限或安全裕量。</p>
+
+<h2 id="shot">单次容量用同料、同配置的克重核对</h2>
+<div class="calc">每模净件合重（g）＝ 单件净重 × 穴数<br>
+每模用料（g）＝ 每模净件合重 ＋ 每模附加料重<br>
+料量差（g）＝ 供方确认的单次可用料量 − 每模用料</div>
+<p>单件净重可用模型净体积或手填体积乘密度的估值，优先复核实际试样。若有嵌件或包胶，只填这次成型的材料重量。两套方案共用同一净重。</p>
+<ul>
+<li><b>每模附加料重</b>按一整模填写。核实水口、浇道、料饼、溢流和加工余量等。附加投影率不用于推算料重。实测确无附加料才填 0。即使回炉或回收，也应先按本次所需实际料量核对。</li>
+<li><b>单次容量</b>用 g 或 kg。注塑核树脂、螺杆、有效行程与实际工艺，压铸核合金、压室、冲头、充满度和工艺窗口。只有明确选“同料可用量”才参与差值。PS 标称、理论值和未确认值仅留档，不按密度比例换算。</li>
+<li><b>附加料重量暂缺时，</b>先看“可用 − 净件合重”。它是收支相等时可计入的附加重量，不是推荐上限。若净件合重已超过容量，应先核对单位、穴数和物料口径。</li>
+</ul>
+<p><small>本表仅核单次上限差异，不核最低稳定注量、塑化能力、周期间热平衡、模具空间或设备状态。还须核对拉杆间距、模厚、开模行程、顶出及取件。</small></p>
+
+<h2 id="time">按合格需求计算，需要几整模？</h2>
+<div class="calc">首批整模数 ＝ 首批合格需求 ÷（穴数 × 合格率），向上取整<br>
+首批净机时 ＝ 整模数 × 每模周期秒数 ÷ 3,600<br>
+稳态合格量（件/h）＝ 3,600 × 穴数 × 合格率 ÷ 每模周期秒数<br>
+窗口临界周期（s）＝ 可用净机时 × 3,600 ÷ 首批整模数</div>
+<p>合格率输入 98 表示 98%，按每穴预计合格比例计一次。周期用完整连续生产周期。可用净机时只计本批真正可生产的时间，剔除排队、换模、停机和保养。窗口产量先向下取整至完整模次，再乘每模预计合格量并向下取整至件。</p>
+<p>“周期加 1 s”显示多用的净机时与对应机时费。合格率波动、封穴、量产爬坡以及后工序瓶颈需另做验证。预期合格数与交期承诺分开确认。</p>
+
+<h2 id="money">工装费只计一次，首批金额与交点分开看</h2>
+<p>本页全部使用<b>人民币未税</b>。仅核机时和另付工装，包括已并入工装总额的一次性模具或检具费用。请先对齐材料、表面处理、检测、税运和包装等另列范围。表中不自动补入任何这些费用。</p>
+<table><thead><tr><th>收费方式</th><th>首批工装另付</th></tr></thead><tbody>
+<tr><td>未确认</td><td>不出首批小计，保留可核的机时费。</td></tr>
+<tr><td>明确无另费</td><td>确认没有工装另收费后计 0。</td></tr>
+<tr><td>机时费已含</td><td>不重复加收。假定后续机时费不变，若摊完要降价，请拆分基础机时费与工装后改用按件摊销。</td></tr>
+<tr><td>首批一次付</td><td>整笔计入首批，后续不再计。与按件摊销分开处理。</td></tr>
+<tr><td>按件摊至上限</td><td>按工装总额 ÷ 止摊量 × 首批合格需求计，至工装总额封顶。假设从零开始摊，按需求件收费，不计超产。未摊余额只作核问，不视作应付款。</td></tr>
+</tbody></table>
+<div class="calc">首批机时费 ＝ 首批净机时 × 机时费率<br>
+首批小计 ＝ 首批机时费 ＋ 首批工装另付，两项分别四舍五入至分<br>
+每需求件 ＝ 首批小计 ÷ 需求合格件数<br>
+首批差额 ＝ B 首批小计 − A 首批小计</div>
+<p>连续交点按相同需求量求两方金额相等的位置。每件稳态机时费按周期、穴数、合格率和费率计算，另加工装一次付或分段摊销。计算范围为 1 至 1 亿件，不计整模取整和分币舍入。按件收费截止后斜率改变，可能有多个交点或一段同额。请用实际批量重新试算。交点只说明这两项成本接近。</p>
+<p><small>若供方按整小时起收、设最低机时、计换模费、按产出总件计费或要求余款追补，请另行确认并记录。不同工装若止摊量不同，请分项复算，勿强行并成一笔。</small></p>
+
+<h2 id="case">虚构演练　/　5,000 件安装座</h2>
+<p>在注塑方案点击“虚构示例”。以下数字为演示输入，与实际项目、行情和工艺建议无关。共用单穴 100 cm²、附加投影 15%、型腔压力 40 MPa、系数 1.25、净重 105 g、合格率 98%。</p>
+<table class="case"><thead><tr><th>核对项</th><th>示例甲 · A</th><th>示例乙 · B</th></tr></thead><tbody>
+<tr><td>模穴与附加料</td><td>2 穴，30 g/模</td><td>4 穴，60 g/模</td></tr>
+<tr><td>试算与申报</td><td>117.27 tf，申报 125 tf</td><td>234.53 tf，申报 250 tf</td></tr>
+<tr><td>料量与容量</td><td>240 g，申报可用 255 g</td><td>480 g，申报可用 0.52 kg</td></tr>
+<tr><td>周期与机时费</td><td>40 s，180 元/h</td><td>50 s，240 元/h</td></tr>
+<tr><td>工装另付</td><td>首批一次付 10,000 元</td><td>15,000 元摊至 6,000 件</td></tr>
+<tr><td>首批机时</td><td>2,552 模，28.356 h</td><td>1,276 模，17.722 h</td></tr>
+<tr><td>首批小计</td><td>15,104.00 元</td><td>16,753.33 元</td></tr>
+</tbody></table>
+<p>先试着把压力上浮 10%。两列锁模差均转负，应核问峰值依据。再看费用，B 用时更短，但在本批数量下小计高 1,649.33 元。两份连续金额曲线在约 4,292 件和 29,400 件相交。可以切换首批需求，观察整模取整和止摊产生的影响。</p>
+
+<h2 id="save">保存、修改和对外核问</h2>
+<ul>
+<li><b>底稿。</b>编辑后随内部底稿保存，关闭弹窗不会自动写入磁盘。重新打开同一件和同一工艺时，若侧栏已变，先核对新旧值。点“更新侧栏值”只替换与旧快照相同的字段，包括原空白项。已手改且与旧值不同的内容保留。材料、密度或净重改变后重核容量。费用更新后重核收费方式。</li>
+<li><b>内部 CSV。</b>含零件名、机型、供方、价格、假设、备注和试算结果，仅供内部核对。错误输入需先修正，资料暂缺可以留空导出。演练数据与真实底稿分开，演练导出会明确标识。</li>
+<li><b>无价问题单。</b>先预览通用问题，再下载独立 HTML，可本地打开、打印手填。生成时仅取所选工艺类别，不带任何试算数据。需要对方核对的图号和版本请另行确认。不会自动发送。</li>
+</ul>
+<footer>
+<b>原厂公开资料 · 仅供人工查阅</b>
+<p>本页离线可用。下列链接仅在主动点击时访问外部网站。</p>
+<ul>
+<li><a href="https://www.keyence.com/ss/products/measure-sys/machining/formula/injection-molding.jsp" rel="noreferrer noopener" target="_blank">KEYENCE · 注塑计算式</a>，核对分型面总投影与型腔压力的关系。</li>
+<li><a href="https://www.arburg.com/media/daten/publications/technical_data/electric_machines/ARBURG_ALLROUNDER_820A_multi-component_CLAMP-DESIGN_TD_682257_en_GB.pdf#page=9" rel="noreferrer noopener" target="_blank">ARBURG · ALLROUNDER 820 A 技术资料，第 9 页</a>，查看不同树脂与螺杆规格下的理论注射重量。</li>
+<li><a href="https://dam.buhlergroup.com/asset/1616689#page=12" rel="noreferrer noopener" target="_blank">Bühler · Ecoline DS 技术资料，第 12 页</a>，核对压铸重量的合金、充满度、冲头与压力条件。</li>
+</ul>
+<p>示例数字、费用方式和波动场景仅用于解释本工具的计算口径，不代表原厂参数或报价。</p>
+</footer>
+</main>
+</body>
+</html>
+

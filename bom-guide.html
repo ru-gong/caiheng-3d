@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';base-uri 'none';form-action 'none'">
+<title>采购 BOM 核对指南 · 采衡 3D</title>
+<style>
+:root{color-scheme:light;--ink:#172b3b;--sub:#506777;--line:#dce5ea;--accent:#087c72}
+*{box-sizing:border-box}
+body{background:#f2f6f8;font:15px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);margin:0;font-variant-numeric:tabular-nums}
+main{max-width:1020px;background:white;border-radius:10px;margin:32px auto 54px;border-top:5px solid var(--accent);padding:33px 53px 41px;box-shadow:0 4px 26px #152d3c0a}
+header,footer,nav{display:flex;align-items:center;gap:10px 22px;flex-wrap:wrap;font-size:13px}
+header,footer{justify-content:space-between}
+header{font-weight:600;letter-spacing:.04em;color:var(--accent)}
+header b{color:#955c1e}
+h1,h2,h3,p{margin:0}
+h1{font-size:32px;margin-top:14px;line-height:1.4}
+h2{font-size:21px;line-height:1.4;margin-bottom:12px}
+h2 span{color:var(--accent);font-size:15px;margin-right:11px}
+h3{font-size:16px}
+p+p{margin-top:9px}
+strong,b{font-weight:620}
+nav{padding:10px 0;border-block:1px solid var(--line);font-size:14px;margin-top:22px}
+a{color:#087368;text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:3px}
+.lead{font-size:16px;color:var(--sub);margin:7px 0 20px}
+section{padding:25px 0;border-bottom:1px solid var(--line);scroll-margin:15px}
+p,li,th,td{overflow-wrap:anywhere}
+table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.58;text-align:left;margin-top:13px}
+th,td{padding:9px 11px;vertical-align:top;border-bottom:1px solid var(--line)}
+th{color:#3f5b6a;background:#f3f7f9;font-size:13px}
+td:first-child{color:#224956;font-weight:570;width:19%}
+tbody tr:last-child td{border-bottom:0}
+kbd{display:inline-block;min-width:23px;padding:0 5px;color:#244553;border:1px solid #ced9dd;background:#f6f8fa;border-radius:4px;font:13px/1.55 system-ui;text-align:center}
+ol,ul{padding-left:21px;margin:11px 0 0}
+li+li{margin-top:7px}
+li::marker{color:var(--accent);font-weight:650}
+small,.note,footer{color:var(--sub);font-size:13px}
+.note{margin-top:10px}
+.diagram{display:grid;grid-template-columns:1fr auto 1fr minmax(160px,1fr);gap:16px;align-items:center;padding:15px 19px;border:1px solid #cfdfe4;border-radius:9px}
+.diagram strong{font-size:17px;color:#0b746a}
+.diagram span{color:var(--sub);font-size:13px;display:block}
+.diagram .kit{display:flex;align-items:center;justify-content:center;gap:9px;background:#f1f6f8;border-radius:5px;padding:13px 8px}
+.kit i{display:block;width:17px;height:24px;border:1px solid #328d85;background:#a1d6ce;border-radius:4px}
+.kit i:first-child{width:44%;height:12px;background:#719bb3;border-color:#4c758c;border-radius:3px}
+.diagram .text{text-align:center;border-left:1px solid var(--line);padding-left:12px}
+aside{padding:12px 15px;background:#edf7f5;color:#24534f;border-left:3px solid #0c8a7b;margin:14px 0 0;font-size:14px}
+aside.warn{background:#fff6e8;color:#754917;border-color:#c58b43}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:21px}
+.grid h3{font-size:15px;margin-bottom:6px;color:#254b5d}
+.grid p{color:var(--sub);font-size:14px}
+footer{padding-top:17px}
+@media(max-width:750px){
+ main{margin:0;border-radius:0;padding:20px 16px}
+ .diagram{grid-template-columns:1fr auto 1fr;gap:11px;padding:12px}
+ .diagram .text{grid-column:1/-1;border-left:0;padding-left:0}
+ .grid{grid-template-columns:1fr;gap:13px}
+ h1{font-size:27px}h2{font-size:19px}
+ section{padding-block:21px}
+ td:first-child{width:24%}
+ td,th{padding:8px 6px;font-size:13px}
+}
+@media print{
+ @page{size:A4;margin:14mm}
+ body,main{background:white;margin:0;padding:0;border:0;box-shadow:none;font-size:10pt;line-height:1.53}
+ nav,footer a{display:none}
+ h1{font-size:20pt;margin-top:7px}
+ h2{font-size:14pt;margin-bottom:7px}
+ p,.lead,table,.grid p,aside,li,.note{font-size:9.2pt}
+ h2,h3{break-after:avoid}
+ aside,tr,.diagram{break-inside:avoid}
+ section{padding:14px 0}
+ td,th{padding:5px 8px}
+ .diagram{padding:8px}
+ aside{margin-top:8px;padding:8px 10px}
+ #issues{break-before:page}
+}
+</style>
+</head>
+<body id="top">
+<main>
+<header>采衡 3D　/　采购操作指南<b>仅供内部核对</b></header>
+<h1>采购 BOM 与图纸怎么对</h1>
+<p class="lead">先确认一套产品包含哪些实物，再看每个采购料号要下多少。零件树中的一项可能是一整套组件，也可能只是同一个零件拆出的一个实体。</p>
+<div class="diagram" aria-label="虚构示例，一根轴加两只轴套组成一套，共两套">
+<div><span>第 1 套 · 轴及两只轴套</span><div class="kit"><i></i><i></i><i></i></div></div>
+<b>＋</b>
+<div><span>第 2 套 · 轴及两只轴套</span><div class="kit"><i></i><i></i><i></i></div></div>
+<div class="text"><strong>6 个图纸实例</strong><span>确认成组后，计 2 套</span></div>
+</div>
+<p class="note">虚构示例　BOM 写 2 套，图中有 2 根轴和 4 只轴套。按实际成员分别组成两套，图纸对照量为 2，数量差额为 0。仍需核实各套成员的规格和供货范围。</p>
+<nav aria-label="指南目录">
+<a href="#import">导入清单</a><a href="#scope">确定范围</a><a href="#link">关联与计数</a><a href="#issues">复核差异</a><a href="#price">单价口径</a><a href="#save">留存与回读</a>
+</nav>
+<section id="import">
+<h2><span>01</span>从采购清单带入每套用量</h2>
+<ol>
+<li>打开要核对的图纸，点工具栏「BOM」或按 <kbd>L</kbd>。在 Excel 中复制包含表头的区域，粘贴后点「识别表头」。也可直接读取本地 CSV、TSV 或 TXT。</li>
+<li>初次使用可下载空模板或试用虚构示例。Excel 工作簿请复制选区或另存为 UTF-8 CSV。旧式中文 CSV 若乱码，可改选 GB18030 编码。注意保留料号的前导零。</li>
+<li>检查每列对应关系。必须指定「单套数量」，并保留料号或名称中的至少一项。建议同时带入料号、名称、单位和分总成。核对单价前须确认税价、币种与采购单位。</li>
+</ol>
+<aside class="warn"><b>导入前先删去无关列。</b> 内部底稿会保留本次导入的表格原文，包含仅留原文的列。若表中有厂商底价、个人信息或不该进入项目的内容，请先整理选区。</aside>
+</section>
+<section id="scope">
+<h2><span>02</span>一套 BOM 对应一套图纸</h2>
+<div class="grid">
+<div><h3>本图已载入</h3><p>核对当前文件里已载入的所有实例。隐藏、爆炸和剖切不会移除实例。先核实有无备用件、重复装配，以及文件是否只导出了部分零件。</p></div>
+<div><h3>主窗口选中</h3><p>可在树中先选一个分支或多个零件，再打开核对。导入时固定这批实例，也包含已隐藏的选中件。之后改变主窗口选择不会改动范围。</p></div>
+<div><h3>指定分总成</h3><p>按树路径搜索并选择一条完整分支。同名路径可能包含多个实例。若装配重复出现，请先在主视图验明一套的成员。</p></div>
+</div>
+<aside class="warn"><b>先看范围提示。</b> STEP 选读、Creo 选件转入或跳过空网格时，窗口及内部表会标记载入范围。原图条目和可核对实例按各自口径统计。此时需逐行关联，数量差为零也提示复核。看不到的件可能尚未载入，把行归为无图物料前请查整图。旧底稿重开时按当前模型重判范围，原有关联会保留。</aside>
+<p class="note">表中存在多层 BOM 时，请预先换算到同一套产品。某零件每个子组件用 3 个，一台机器含 2 个子组件，核整机时应填 6 个。核单个子组件时应填 3 个。工具不会推算层级倍数。</p>
+</section>
+<section id="link">
+<h2><span>03</span>逐行确认零件与采购单位</h2>
+<p>在「按清单」点选一行。可用「采用模型选件」，或从图纸勾选。点同名数量或树路径可缩小范围。「跨页勾选」会勾选当前所有筛选页里可用的实例，其他筛选中已勾的实例仍保留。</p>
+<table>
+<thead><tr><th>计数方式</th><th>操作与用途</th></tr></thead>
+<tbody>
+<tr><td>按件计数</td><td>每个已关联图纸实例计一件。适合同一料号的多颗螺钉。核完规格和分总成，点「确认关联」。同一实例只能归一行。</td></tr>
+<tr><td>按套组合</td><td>每次只勾选一套完整成员，点「加入为 1 套」。继续添加下一套，最后点「确认关联」。可定位某一套或回选所有套件，也可拆回勾选重组。各套明细按实际成员保存，不会拿图件数除以固定数来猜套数。</td></tr>
+<tr><td>无图物料</td><td>适合未建模的胶水、包装、辅料等。写明依据后确认分类。清单数量和金额保留，图纸对照量及差额留空。</td></tr>
+<tr><td>层级汇总</td><td>用于结构标题或已拆到下级计价的父项，须填写原因。该行保留原文，核对表中不计其金额。整套采购时应先确认子项是否已含在套价中。</td></tr>
+</tbody>
+</table>
+</section>
+<section id="issues">
+<h2><span>04</span>一次看清多算和漏算</h2>
+<p><strong>差额取图纸对照量减 BOM 单套数量。</strong> 例如图纸对照量为 4、清单填 6，差额为 −2。先找另外两件是否尚未关联，或清单是否包含备件、损耗及未建模物料，再决定是否调整用量。</p>
+<table>
+<thead><tr><th>核对信号</th><th>采购接下来问什么</th></tr></thead>
+<tbody>
+<tr><td>待关联</td><td>有无改名、拆件、无图物料或图纸范围不一致？唯一建议必须由人核准。只有相似名称时，请按料号、装配位号和版本查证。</td></tr>
+<tr><td>图未关联</td><td>每个装配位号都能在采购清单找到去向吗？请逐项区分实物、参考图形、装配辅助体、另供件和漏列物料。</td></tr>
+<tr><td>疑似同位</td><td>点「同位」看组内成员，回模型核查是否存在重复引用、两种装配表示或实际叠放。所有实例保留。排除前先取得依据并写明原因，误排可撤回。</td></tr>
+<tr><td>左右 / 同名多行</td><td>分别核对左右手、配合面、方向、尺寸和分总成。相同称呼可能对应不同规格，镜像结构也可能共用工装。即使差额为零，仍会提示同标识的未关联件。请按受控料号核实。</td></tr>
+<tr><td>单位需换算</td><td>米、公斤、盒、箱、包、袋或小数用量无法直接与图纸实例数相减。先核实包装数量、每套实际长度或净用量，再换算成件数。</td></tr>
+<tr><td>数量与单价单位不一致</td><td>“件/套”记录的是件数。“单套数量（mm）”也不能直接乘元/米。表头和单位列出现这些冲突时金额留空。百件价、千件价先换成一件的单价再导入。保留原表并核实换算依据，单位未注明时请补齐。</td></tr>
+<tr><td>数量相符</td><td>仅代表已关联数量和用量相等。仍须核对版次、材质、表面、左右、完整性和单套供货责任。</td></tr>
+</tbody>
+</table>
+<aside><b>集中核对</b> 仅在存在符合条件的候选时显示。要求图上料号和名称均完全匹配、双向唯一、明确按件且用量为 1，并排除已识别的同位或拆分等疑点。按行勾选，表头只选本页。切页保留勾选，二次确认才写入。可用「撤销上一步」整批回退。</aside>
+<p class="note">用「回选模型」在主视图检查勾选件，按 <kbd>F</kbd> 放大，再按 <kbd>L</kbd> 返回核对。小屏可在「清单与图件」和「核对这行」间切换。图内实例编号仅用于定位当前导入版本。</p>
+</section>
+<section id="price">
+<h2><span>05</span>单价和金额只算一遍</h2>
+<p>单价列可留空，导入时仅采用与该行用量单位一致的未税人民币单价。单套金额为清单用量乘单价。图内对照量只用于查差，不能替代清单用量。无效用量、币税口径未明或缺单价时，相关金额留空。明确填 0 的单价会保留。</p>
+<p class="note">示例　每套传动组件未税 60.50 元，清单用量 2 套，该行未税金额为 121.00 元。六个图纸实例仅用于列明成员。父子项计价、来料责任、包装和税运条件请另行核实。</p>
+</section>
+<section id="save">
+<h2><span>06</span>导出差异并保留核对依据</h2>
+<ul>
+<li>「导出差异 CSV」包含所有清单行和本次范围内的图纸实例，包括隐藏件和人工排除项。切页、搜索、筛选及勾选不缩小导出范围。按「记录类型」筛选即可区分。金额只放在 BOM 行，图件行列出关联行号、组合序号、路径、同位组与排除原因。</li>
+<li>确认本行操作后，在主窗口保存内部评审底稿。下次打开同一版图纸并载入底稿，可继续核对。CSV 用于查差，无法代替底稿恢复关联。撤销记录只保留在当前会话中。</li>
+<li>核对在本机进行，数据不会自动发送。差异表和底稿可能包含内部单价、原表及图纸信息，请限内部使用。换表或清除前先保留所需记录。</li>
+</ul>
+<p class="note">单份导入上限为 8 MB、400 万字、20,000 行、48 列及 40 万个单元格。用量及单价支持最多 6 位小数。大表请按清晰的分总成边界拆分，并分别保存底稿。</p>
+</section>
+<footer><span>采衡 3D　/　请按受控图纸、采购清单与变更记录复核，调价及放行另行审批。</span><a href="#top">返回顶部 ↑</a></footer>
+</main>
+</body>
+</html>

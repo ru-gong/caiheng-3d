@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>采衡 3D · 看图与配合检查</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6f8;color:#142e43;font:15px/1.75 system-ui,"PingFang SC","Microsoft YaHei",sans-serif}
+main{width:min(970px,95%);margin:auto;padding:24px 0 54px}a{color:#007a70;text-underline-offset:4px}
+nav,.f{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}nav{padding:0 6px 18px}nav b{color:#08695e}
+header,article{border-radius:16px;padding:clamp(18px,4.5vw,44px);margin-bottom:18px}
+header{background:#123949;color:white;display:grid;grid-template-columns:1.3fr 1fr;align-items:center;gap:20px}header svg{width:100%;max-height:245px}header p{color:#d8e8ec;margin-bottom:0}
+small{color:#83dac9;font-weight:600;letter-spacing:2px}h1,h2,h3{line-height:1.35;margin:0 0 14px}h1{margin:14px 0;font-size:clamp(24px,4vw,39px);letter-spacing:-.03em}
+h2{font-size:23px}h2 span{font-size:16px;color:#168275;margin-right:14px}h3{font-size:16px;color:#006c63}
+article{background:white;border:1px solid #dbe4ea}article p{margin:8px 0 14px}article p:last-child{margin-bottom:0}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:16px}.cols>div{background:#f2f8f8;border-radius:10px;padding:20px}
+ol{margin:0;padding:0 0 0 22px}li{padding:4px 0 10px 3px}li::marker{font-weight:700;color:#008575}
+kbd{font-family:inherit;display:inline-block;padding:0 6px;margin:0 2px;background:#fff;color:#13536a;border:1px solid #d0dce3;border-bottom-width:2px;line-height:1.5;border-radius:5px;font-size:.92em}
+aside{font-size:14px;color:#804806;border-left:3px solid #e99430;background:#fff7eb;padding:13px 16px;margin-top:14px}
+table{width:100%;border-collapse:collapse}td{border-bottom:1px solid #e6edf0;vertical-align:top;padding:13px 5px}td:first-child{width:26%;font-weight:600}
+footer{font-size:13px;color:#526879;padding:20px}footer a{margin-right:9px}
+@media(max-width:650px){header,.cols{grid-template-columns:1fr}header svg{max-height:150px}}
+@media print{body{background:white;font-size:11pt}main{width:100%}article,header{break-inside:avoid;padding:16px}header{color:#142e43;background:white;border:1px solid #ccc}header p{color:#142e43}header svg{background:#123949}nav{display:none}}
+</style></head>
+<body><main><nav><b>采衡 3D　/　通用版使用指南</b><a href="guide.html">全部指南</a></nav>
+<header><div><small>看图与配合检查</small><h1>从一个零件，找到它和周边最接近的位置</h1>
+<p>选一件按 J，筛出附近的零件。选两件按 J，直接测当前图纸的原位表面间距。</p></div>
+<svg viewBox="0 0 360 220" role="img" aria-label="两个平面距示意。剖开后量最近处，标注的 2 毫米为示例值">
+<path d="M76 23H328V91H148V66H76Z" fill="#eeaa73" stroke="#f7d5b6" stroke-width="2"/>
+<path d="M24 135H322V161H97V191H24Z" fill="#65b9b0" stroke="#a5e0d7" stroke-width="2"/>
+<path d="M173 91V135M173 113H205M167 98L173 91L179 98M167 128L173 135L179 128" stroke="#fff" stroke-width="2" fill="none"/>
+<g font-size="14" text-anchor="middle" font-weight="600"><text x="242" y="118" fill="#fff">2 mm</text><text x="210" y="58" fill="#6c340e">零件 A</text><text x="190" y="154" fill="#043f40">零件 B</text><text x="249" y="205" fill="#86b6c1" font-size="12">剖面示意 · 非实测</text></g></svg>
+</header>
+<article><h2>切换外观和工程视图</h2>
+<p>在同一份图纸内切换「3D 外观」和「工程看图」，视角、选择、剖切及爆炸位置保持不变。先看整体轮廓，再切回工程看图检查边线和间隙。</p>
+<p>外观模式可以使用 GLB 中的颜色、金属度和粗糙度，未保留贴图。光照与材质效果用于识别形状，采购材料和表面处理请核对受控图纸。</p>
+</article>
+<article id="assembly"><h2><span>01</span>找零件，保留装配关系</h2>
+<p>点「快速检查 → 装配清单与定位」，或点顶部图纸名，再选「核对当前装配清单」。先筛选「需要核对」「当前不可见」或「同名多件」，再输入名称、别名、装配路径或 <kbd>#</kbd> 加编号。点击名称回到安装位置，点「单独看」只看该件。</p>
+<p>在大图中按需打开部分零件时，清单只统计已载入的位置。曲面、缺面和仅有网格的零件需要核对原图。采购数量请另与 <a href="bom-guide.html">受控 BOM</a> 核对。</p>
+<p>按 <kbd>/</kbd> 打开零件搜索，输入名称、装配路径或 <b># 加编号</b>。回车在安装位置放大全部结果，按 <kbd>Shift</kbd> + <kbd>Enter</kbd> 把结果加入选择。编号只在本次装配内有效。改版后要核对图号、版本和装配位置。</p>
+<div class="cols"><div><h3>想看它装在哪里</h3>点零件，按 <kbd>D</kbd> 收拢爆炸并关闭剖切，周围零件淡化。按 <kbd>G</kbd> 恢复着色。被外壳挡住时按 <kbd>Q</kbd> 再点目标位置，移动到列表中的零件先看高亮。</div>
+<div><h3>想把几件拿出来看</h3>在树里依次勾选，按 <kbd>F</kbd> 只看所选，再按一次返回。双击装配行进入子装配，点「返回上级」逐层退出。按 <kbd>E</kbd> 拆开或收拢，在爆炸条可换拆分方式。</div></div>
+<table><tr><td>转到合适角度</td><td>左拖旋转，右拖平移。点方向立方体的面、棱或角切换视角。右击平面选「正视此处」，曲面方向取自局部三角面。</td></tr>
+<tr><td>看局部</td><td>滚轮在指针处缩放。按 <kbd>W</kbd> 拖框放大，随后围绕局部旋转。<kbd>O</kbd> 切换正交投影，空格适配当前可见件。</td></tr>
+<tr><td>回到刚才</td><td><kbd>[</kbd> 和 <kbd>]</kbd> 回看视角及选择。不会撤销测量或改回手动编辑的图纸信息。按 <kbd>Shift</kbd> + <kbd>H</kbd> 显示全部。</td></tr>
+<tr><td>看清边线</td><td>在「带边着色」菜单切换按零件分色、图纸原色或统一颜色。拖动侧栏边界调整宽度，双击边界恢复。</td></tr></table>
+</article>
+<article><h2><span>02</span>从相邻件剖到最近处</h2>
+<ol><li>只选一件，按 <kbd>J</kbd>。默认查 3 mm 内的邻件，包括当前隐藏的零件。想限制在屏幕上的零件，就勾「仅查当前可见件」。</li>
+<li>先按原位包络排除过远的零件，再计算网格三角面间距离。可搜名称或 #编号，也可只看近零项。点击名称看两件全貌，点「剖切」放大到最近点并标出间距。</li>
+<li>点「看两件」与「剖到最近处」来回切换。点「返回相邻件」接着查。CSV 保存本轮命中的全部邻件和两端 XYZ 坐标，含原件名与路径，外发前请检查。</li></ol>
+<aside>零距可能是接触、交叉或离散误差。正距离也不能排除实体包含。留意已排除项目、待核对数和选读范围。每次最多检查 512 对。关键配合需回到受控图，核对公差、装配状态和表面处理。</aside>
+<p>已经知道是哪两件，可直接选中两件后按 <kbd>J</kbd> 进入<a href="clearance-guide.html">两件距离与 STEP 复核</a>。</p>
+</article>
+<article><h2><span>03</span>量孔位、壁厚与截面</h2>
+<table><tr><td>智能测量 <kbd>M</kbd></td><td>看浮签确认零件名和吸附对象，再点边、平面或圆。单击读尺寸，续点第二项量距离或夹角。<kbd>Tab</kbd> 切换候选，按住 <kbd>Alt</kbd> 自由取点。按 <kbd>Enter</kbd> 保留本条另起一条。</td></tr>
+<tr><td>一组孔位</td><td>选一件，点「扫描圆边」。按直径和方向分组，点「正视同组」再点两个编号。点「固定 A… 为基准」后，依次点其他编号，连续量到同一首孔。点「结束」解除。勾选同面优先，先找与首圆平行且轴向差不超过 0.01 mm 的圆边，找不到就用靠近观察者的一端。圆心距量空间两点，平行孔另列轴线距与轴向差。换端可改用另一端面。圆边数、轴位数和实际孔数要分开看。</td></tr>
+<tr><td>法向厚度</td><td>选「法向厚度」，点击零件表面，核对方向与背面。尽量避开倒角、薄肋交汇与开口。需要量最薄处时，再用多道截面确认。</td></tr>
+<tr><td>改选与删除</td><td>点记录回看。按 <kbd>Backspace</kbd> 退一步，点标注旁的 × 或记录的「删除」移除单条。只想让出画面可关闭「显示标注」。</td></tr>
+<tr><td>剖切 <kbd>S</kbd></td><td>点「看图」页的 X、Y、Z 外形尺寸从选区中心起剖，也可取一个面或三点定面。用箭头拖动，双击居中。点 ± 或滚轮每次移动 1 mm，按住 <kbd>Shift</kbd> 微调到 0.1 mm。要保留旧位置，先新建截面。</td></tr></table>
+<p>点视图底部的相机保存 PNG，按住 <kbd>Shift</kbd> 点击可复制图片。保留图上尺寸、可见孔位编号、最近处和挂点图形。侧栏和工具按钮不入图，仍请核对可见结构和尺寸是否适合外发。</p>
+<p>更多示例见<a href="section-guide.html">智能吸附与二维截面</a>。网格值用于快速复核。小孔、曲率、轴向长度和公差须核原图。</p>
+</article>
+<article><h2><span>04</span>区分改版差异与加工风险</h2>
+<p><b>两版叠合</b>　按 <kbd>V</kbd> 打开改版，分别选择旧图和新图。确认单位与基准，核对自动对齐结果。并排时两侧视图联动。点局部看跨版本最近点和 XYZ 位移，另看差异区域峰值。最近点可能属于另一特征。</p>
+<p><b>核毛坯</b>　再导入同一零件的原坯，确认方向与装夹位置。先看前后版是否都缺料，再分别查外形、内腔、首端、尾端余量。对近边界点另取相邻点。点「核对图」预览、复制或保存当前视角与两版差异，图片会标出毛坯依据和试设参数。反推试坯只能用于讨论，量产前请用供应商受控坯图和实测截面核准。</p>
+<p><b>检查挂痕</b>　选一件点「挂点检查」，在平面上点挂痕中心，再点遮挡直边或与接触面相交的遮挡面。输入挂痕直径和向外偏移，核实中心在遮挡侧。计算按局部直边到中心距离减去半径和偏移。负值的绝对值代表可能外露量。曲边和遮挡端部需要另核。</p>
+<p><a href="revision-guide.html#stock">三图核料详解</a>　<a href="interference-guide.html">重叠抽查</a>　<a href="step-guide.html">大图选读</a></p>
+</article>
+<footer>
+<b>交互参考 · 以下链接需联网</b>
+<p>方向立方体参考 <a href="https://dev.opencascade.org/sites/default/files/pdf/release_notes_7.4.0.pdf#page=10">OCCT ViewCube</a>。局部隔离与旋转参考 <a href="https://docs.blender.org/manual/en/5.0/editors/3dview/navigate/local_view.html">Blender Local View</a>和<a href="https://docs.blender.org/manual/en/latest/editors/preferences/navigation.html">导航偏好</a>。</p>
+<p>按对象推断量测方式参考 <a href="https://github.com/FreeCAD/FreeCAD-documentation/blob/main/wiki/Std_Measure.md">FreeCAD Measure</a>。跨版本最近点的解释参考 <a href="https://www.cloudcompare.org/doc/wiki/index.php?title=Cloud-to-Mesh_Distance">CloudCompare 点到网格距离</a>。</p>
+</footer></main></body></html>

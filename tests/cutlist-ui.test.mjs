@@ -1,0 +1,93 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {createCutList} from '../cutlist.js';
+
+// The viewer itself uses native browser APIs. Keep the optional DOM harness
+// outside the offline viewer distribution so it never becomes a dependency.
+import {JSDOM} from './optional-dom.mjs';
+
+test('定尺排料弹窗从带入到合排、换定尺、演练、导出和恢复', {skip:!JSDOM}, async()=>{
+ const dom=new JSDOM('<!doctype html><body></body>',{url:'http://localhost/'});
+ const w=dom.window;
+ const oldDocument=globalThis.document,oldUrl=globalThis.URL;
+ let file,marks=0,link,notices=[];
+ globalThis.document=w.document;
+ globalThis.URL={createObjectURL(blob){file=blob;return 'blob:internal'},revokeObjectURL(){}};
+ w.HTMLDialogElement.prototype.showModal=function(){this.open=true};
+ w.HTMLDialogElement.prototype.close=function(){this.open=false;this.dispatchEvent(new w.Event('close'))};
+ w.HTMLAnchorElement.prototype.click=function(){link=this.download};
+ const tool=createCutList({mark:()=>marks++,notify:x=>notices.push(x)});
+ const get=s=>w.document.querySelector(s);
+ const act=id=>get('[data-cl-action="'+id+'"]');
+ const click=id=>{const el=act(id);assert.ok(el,'按钮存在 '+id);el.click()};
+ const field=k=>get('[data-invalid-key="'+k+'"]');
+ const role=k=>get('[data-cl="'+k+'"]');
+ const type=(el,v,evt='input')=>{el.value=v;el.dispatchEvent(new w.Event(evt,{bubbles:true}))};
+ const input=(k,v)=>type(field(k),v);
+ const wait=()=>new Promise(resolve=>setTimeout(resolve,95));
+ const select=k=>type(role('plans'),k,'change');
+ const seed={key:'0',name:'A<svg onload=foo>',length:1980,price:25,kgm:1.2};
+ try{
+  tool.open(seed);
+  assert.ok(get('dialog[open]'));assert.equal(tool.serialize(),undefined);assert.equal(marks,0);
+  assert.ok(act('csv').disabled);assert.equal(field('length-0').value,'1980');
+  assert.equal(field('price').value,'25');assert.equal(get('svg'),null);
+  click('fix');assert.equal(w.document.activeElement,field('stock'));
+  for(const [k,v] of Object.entries({stock:'6000',kerf:'3',front:'5',back:'5',extra:'2',reuse:'250',moq:'2','qty-0':'3'}))input(k,v);
+  await wait();
+  assert.equal(act('csv').disabled,false);assert.equal(marks,8);
+  assert.match(role('summary').textContent,/¥360\.00/);
+  assert.ok(get('.cl-pattern'));assert.equal(get('svg'),null);
+  get('[data-tab="balance"]').click();assert.match(role('body').textContent,/采购总长已平衡/);
+  get('[data-tab="demands"]').click();assert.match(role('body').textContent,/5\.946/);
+  input('price','-1');
+  assert.ok(act('csv').disabled);assert.equal(tool.serialize().plans[0].price,'-1');
+  await wait();assert.ok(role('rest').hidden);assert.match(role('summary').textContent,/原料未税单价/);
+  input('price','25');click('output');assert.ok(!act('csv').disabled);
+  click('csv');assert.equal(link,'内部定尺排料.csv');assert.match(await file.text(),/360\.00/);
+  const actual=tool.serialize(),realMarks=marks;
+  click('demo');assert.ok(get('.cl-demo'));assert.match(role('summary').textContent,/1,440\.00/);
+  input('price','1');click('output');click('csv');
+  assert.match(link,/虚构演练/);assert.match(await file.text(),/虚构演练/);assert.equal(marks,realMarks);
+  assert.deepEqual(tool.serialize(),actual);
+  click('demo');assert.equal(field('price').value,'25');
+  click('close');assert.ok(!get('dialog'));
+  tool.open({...seed,length:2000,price:30});
+  assert.equal(field('length-0').value,'1980');assert.equal(field('price').value,'25');
+  click('source');assert.match(role('prompt').textContent,/2000 mm/);
+  click('cancel');assert.equal(field('length-0').value,'1980');
+  click('source');click('ok');assert.equal(field('length-0').value,'2000');assert.equal(field('price').value,'30');
+  get('[data-cl-field="confirmed"]').click();
+  assert.equal(tool.serialize().plans[0].confirmed,true);
+  tool.open({key:'1',name:'另一长度',length:710,price:99,kgm:4});
+  assert.equal(role('plans').value,'1');assert.equal(field('price').value,'99');assert.equal(tool.serialize().plans.length,1);
+  select('0');click('source');assert.match(role('prompt').textContent,/米重与单价/);
+  click('ok');assert.equal(field('length-1').value,'710');assert.equal(field('price').value,'30');
+  assert.equal(field('kgm').value,'1.2');assert.equal(tool.serialize().plans[0].confirmed,false);
+  input('qty-1','10');click('source');assert.match(role('prompt').textContent,/已关联第 2 行/);click('ok');
+  assert.equal(tool.serialize().plans[0].rows.length,2);
+  click('paste');
+  const textarea=get('.cl-paste textarea');
+  type(textarea,'名称\t净长 mm\t件数\t加长 mm\n短段\t100\t8\t0');assert.equal(act('paste-add').disabled,false);
+  click('paste-add');assert.equal(field('qty-2').value,'8');
+  click('remove');click('cancel');assert.equal(field('qty-2').value,'8');
+  click('remove');click('ok');assert.equal(field('length-0').value,'710');
+  type(role('alt'),'4500 5000');click('compare');assert.match(role('alternate').textContent,/4500/);
+  click('use-alt');click('cancel');assert.equal(field('stock').value,'6000');
+  click('use-alt');click('ok');assert.equal(field('stock').value,'4500');
+  const changed=tool.serialize();
+  assert.throws(()=>tool.restore(changed,[{id:0}]));assert.deepEqual(tool.serialize(),changed);
+  assert.ok(get('dialog[open]'));
+  assert.equal(tool.restore(changed,[{id:0},{id:1}]),true);
+  assert.equal(get('dialog'),null);
+  tool.open(seed);assert.equal(field('stock').value,'4500');
+  click('delete');click('cancel');assert.deepEqual(tool.serialize(),changed);
+  click('delete');click('ok');assert.equal(tool.serialize(),undefined);
+  tool.open();assert.ok(get('dialog[open]'));
+  input('title','手填<iframe>');assert.equal(tool.serialize().plans[0].title,'手填<iframe>');assert.equal(get('iframe'),null);
+  tool.restore(undefined);assert.equal(tool.serialize(),undefined);assert.equal(get('dialog'),null);
+  assert.equal(notices.length,2);
+ }finally{
+  tool.reset();dom.window.close();globalThis.document=oldDocument;globalThis.URL=oldUrl;
+ }
+});

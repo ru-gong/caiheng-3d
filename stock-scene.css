@@ -1,0 +1,30 @@
+.ss-canvas,.ss-canvas>canvas,.ss-canvas>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.ss-canvas{isolation:isolate;overflow:hidden;user-select:none;-webkit-user-select:none}
+.ss-canvas>canvas{cursor:grab;touch-action:none}
+.ss-canvas>canvas:active{cursor:grabbing}
+.ss-canvas>svg{pointer-events:none}
+.ss-canvas>.ss-column{fill:none;stroke-linecap:round;pointer-events:none}
+.ss-canvas [data-tone]{--ss-ink:#455e77;--ss-line:#69829b;--ss-rim:#abc0d2;--ss-bg:#edf5fc}
+.ss-canvas [data-tone=bad]{--ss-ink:#a72c28;--ss-line:#d44038;--ss-rim:#efaaa5;--ss-bg:#fff0ed}
+.ss-canvas [data-tone=warn]{--ss-ink:#8e4c05;--ss-line:#d88911;--ss-rim:#ecc17c;--ss-bg:#fff6df}
+.ss-canvas [data-tone=good]{--ss-ink:#046f61;--ss-line:#079881;--ss-rim:#85cfbf;--ss-bg:#e4f8f2}
+.ss-canvas path{fill:none;stroke:var(--ss-line);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.ss-canvas path:first-child{stroke:#fff;stroke-width:3.5;opacity:.78}
+.ss-canvas circle{cursor:pointer;pointer-events:all;fill:var(--ss-line);stroke:#fff;stroke-width:1.6}
+.ss-canvas circle:first-of-type{fill:#fff;stroke:var(--ss-line);stroke-width:1;opacity:.58}
+.ss-canvas [data-selected=true] circle:first-of-type{opacity:1;stroke-width:1.6}
+.ss-canvas [data-back=true] path{stroke-dasharray:4 4}
+.ss-canvas [data-back=true] circle:last-child{stroke:var(--ss-line);fill:white}
+.ss-canvas .ss-label{position:absolute;top:0;left:0;display:inline-flex;align-items:center;gap:6px;box-sizing:border-box;
+ min-width:0;width:max-content;max-width:min(220px,45%);padding:6px 9px;border:1px solid var(--ss-rim);
+ font:600 12px/1.33 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+ font-variant-numeric:tabular-nums;letter-spacing:.01em;color:var(--ss-ink);white-space:nowrap;
+ border-radius:7px;background:rgba(255,255,255,.97);box-shadow:0 2px 6px #20375315,0 1px 2px #20375308;
+ cursor:pointer;transition:background-color .14s,box-shadow .14s}
+.ss-canvas .ss-label[hidden]{display:none}
+.ss-canvas .ss-label>span{overflow:hidden;text-overflow:ellipsis}
+.ss-canvas .ss-label:before{content:"";width:7px;height:7px;flex:none;border-radius:50%;background:var(--ss-line)}
+.ss-canvas .ss-label[data-back=true]:before{box-sizing:border-box;background:none;border:1.5px solid var(--ss-line)}
+.ss-canvas .ss-label:hover,.ss-canvas .ss-label[aria-pressed=true]{border-color:var(--ss-line);background:var(--ss-bg);box-shadow:0 3px 10px #20375324}
+.ss-canvas .ss-label[aria-pressed=true]{box-shadow:0 0 0 1px var(--ss-line),0 3px 12px #20375324}
+.ss-canvas .ss-label:focus-visible{outline:2px solid var(--ss-line);outline-offset:2px}

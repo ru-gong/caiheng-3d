@@ -1,0 +1,35 @@
+.dc-panel {
+  padding:14px 0;color:#172b3b;font-size:12px;line-height:1.55;
+  font-variant-numeric:tabular-nums;overflow-wrap:anywhere;
+}
+.dc-panel .dc-title {font-size:14px;font-weight:650}
+.dc-panel h4 {font-size:12px;font-weight:650;margin:13px 0 6px}
+.dc-panel .dc-muted,.dc-panel .dc-row small {color:#637583;font-size:11px;line-height:1.55}
+.dc-panel .dc-muted {margin:5px 0}
+.dc-panel .dc-axis {font-size:11px;margin:7px 0 0;font-weight:600}
+.dc-panel .dc-tools {display:flex;gap:5px;flex-wrap:wrap}
+.dc-panel .dc-tools button {
+  flex:1 0 auto;min-width:30px;justify-content:center;font:inherit;font-weight:500;
+  border:1px solid #dfe6eb;border-radius:6px;background:#fff;color:#172b3b;
+  height:30px;padding:4px 7px;cursor:pointer
+}
+.dc-panel .dc-tools button:hover {background:#f3f9f8;border-color:#9abdb6}
+.dc-panel .dc-tools button[aria-pressed=true] {background:#e7f5f1;color:#07675f;border-color:#6cb6a9;font-weight:600}
+.dc-panel .dc-setting {display:flex;align-items:center;justify-content:space-between;margin:12px 0 7px}
+.dc-panel .dc-setting h4 {margin:0}
+.dc-panel .dc-setting input {font:inherit;width:73px;padding:4px 6px;text-align:right;border:1px solid #d8e2e7;border-radius:6px;background:#fff;color:#172b3b}
+.dc-panel button:focus-visible,.dc-panel input:focus-visible {outline:2px solid #46a99e;outline-offset:2px}
+.dc-panel .dc-sum {display:flex;align-items:baseline;gap:7px;margin:16px 0 7px}
+.dc-panel .dc-sum span {color:#637583;white-space:nowrap}
+.dc-panel .dc-sum strong {font-weight:650;font-size:17px;line-height:1.4;text-align:right;min-width:0;margin-left:auto}
+.dc-panel .dc-sum b {font-size:13px;color:#98530d}
+.dc-panel .dc-bar {display:flex;border-radius:4px;overflow:hidden;height:7px;background:#e7ecee}
+.dc-panel .dc-table {margin:5px 0 7px}
+.dc-panel .dc-row {display:grid;grid-template-columns:10px minmax(82px,1fr) minmax(0,1.1fr) 47px;align-items:center;gap:6px;padding:6px 0;border-bottom:1px solid #e7ecef}
+.dc-panel .dc-row i {width:10px;height:10px;border-radius:3px}
+.dc-panel .dc-row b {text-align:right;font-weight:600}
+.dc-panel .dc-row small {display:block;font-size:10.5px}
+.dc-panel .dc-row span:last-child {text-align:right;color:#526572}
+.dc-panel .dc-question {border-radius:7px;background:#f1f7f7;padding:9px 10px;margin:12px 0}
+.dc-panel .dc-question b {color:#08655e;font-weight:600}
+.dc-panel .dc-question p {margin:4px 0 0;line-height:1.6}

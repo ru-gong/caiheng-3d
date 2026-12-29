@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>第三方组件与许可 · 采衡 3D</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f7f8;color:#22333f;font:15px/1.76 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+main{max-width:1000px;margin:auto;padding:32px 28px 64px}
+header{display:flex;align-items:center;gap:10px;color:#087067;font-weight:700}
+nav{margin-left:auto;font-weight:500;display:flex;gap:20px}
+h1{font-size:clamp(25px,4vw,36px);line-height:1.25;margin:40px 0 10px;letter-spacing:-.025em}
+h2{font-size:19px;margin:30px 0 12px;scroll-margin:12px}
+p{margin:6px 0 12px}
+a{color:#006b63;text-decoration:underline;text-decoration-color:#9acbc6;text-underline-offset:3px}
+a:hover,a:focus-visible{text-decoration-color:currentColor}
+code{font:13px/1.6 ui-monospace,"SF Mono",Consolas,monospace;overflow-wrap:anywhere;color:#374e5e}
+.intro{max-width:770px;color:#516675}
+aside{margin-top:22px;padding:15px 20px;background:#e1f2ee;border-left:4px solid #087b71;border-radius:4px 12px 12px 4px}
+section{background:white;border:1px solid #d7e2e5;border-radius:14px}
+article{display:grid;grid-template-columns:25% 46% 29%;padding:18px 20px}
+article+article{border-top:1px solid #e3eaee}
+article>div{padding-right:14px;min-width:0}
+article>div:last-child{padding-right:0}
+article strong{display:block;font-size:16px}
+small{display:block;color:#526a7a;line-height:1.6;margin-top:4px}
+article code{display:block;margin-top:3px}
+.sheet{padding:18px 22px}
+.sheet>:first-child{margin-top:0}
+.sheet>:last-child{margin-bottom:0}
+.sources{display:grid;grid-template-columns:1fr 1fr;gap:14px 28px}
+.sources b{display:block;margin-bottom:2px}
+ol{margin:0;padding-left:1.6em}
+li+li{margin-top:8px}
+footer{font-size:13px;margin-top:28px;color:#576d7e}
+@media(max-width:720px){
+ main{padding:20px 16px 44px}header{flex-wrap:wrap}nav{width:100%;font-size:14px}h1{margin-top:26px}
+ article,.sources{grid-template-columns:1fr;gap:8px}article>div{padding:0}
+}
+@media print{
+ body{background:white;color:black;font-size:11pt}main{padding:0}nav{display:none}article,li{break-inside:avoid}
+ .sources a:after{content:" (" attr(href) ")";overflow-wrap:anywhere;font-size:8pt}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <img src="./assets/brand.svg" alt="" width="32" height="32">采衡 3D
+  <nav aria-label="页内导航"><a href="#components">随附许可</a><a href="#sources">上游来源</a><a href="#rebuild">重建与替换</a></nav>
+</header>
+<h1>第三方组件与许可</h1>
+<p class="intro">采衡 3D 通用源码保留所用组件的许可与校验清单。部署脚本按需下载浏览器解码器或原生引擎源码。完成部署后看图无需联网。</p>
+<aside><strong>本软件使用 Open CASCADE Technology（OCCT）提供的功能。</strong><br>
+大图解析与曲面复核采用本机 OCCT 7.9.3 共享库。浏览器兼容路径使用 occt-import-js 与 OCCT 7.6.1。两个版本的 OCCT 及 occt-import-js 均按 GNU LGPL 2.1 提供，OCCT 另附许可例外。具体权利、条件及免责声明见下方许可原文。</aside>
+
+<h2 id="components">源码依赖与许可原文</h2>
+<section aria-label="离线文件">
+<article><div><strong>clipper2-ts</strong><small>3.0.1</small></div><div>截面投影并集、补孔、余量及叠图差集。<code>vendor/clipper2/clipper2.mjs</code></div>
+<div><a href="./vendor/clipper2/LICENSE.txt">Boost Software License 1.0</a><small>Angus Johnson · Jeremy Tribby</small><a href="https://www.npmjs.com/package/clipper2-ts/v/3.0.1" rel="noreferrer">发布包</a></div></article>
+<article>
+  <div><strong>three.js</strong><small>0.165.0 · r165</small></div>
+  <div>三维渲染、视角控制、GLB 加载和几何处理。本项目在 WebGLBindingStates 内使用带前缀的程序键，减少重复打开大图的内存占用。保留原许可。<code>vendor/three/build/three.module.js</code><code>vendor/three/examples/jsm/</code></div>
+  <div><a href="./vendor/three/LICENSE">MIT 许可</a><small>© 2010–2024 three.js authors</small></div>
+</article>
+<article>
+  <div><strong>Earcut</strong><small>2.2.4 · Mapbox</small></div>
+  <div>three.js 主模块内的多边形三角剖分实现。<code>three.module.js · Earcut</code></div>
+  <div><a href="./vendor/licenses/earcut-2.2.4.txt">ISC 许可</a><small>© 2016 Mapbox</small></div>
+</article>
+<article>
+  <div><strong>Draco</strong><small>glTF 解码器 · 随 three.js r165</small></div>
+  <div>解码压缩网格。WASM 与 draco3dgltf 1.5.6 中的解码器逐字节一致。<code>vendor/three/examples/jsm/libs/draco/gltf/</code></div>
+  <div><a href="./vendor/three/examples/jsm/libs/draco/LICENSE">Apache 2.0 及随附声明</a></div>
+</article>
+<article>
+  <div><strong>occt-import-js</strong><small>0.0.23</small></div>
+  <div>JavaScript 接口及 WebAssembly 模块。<code>vendor/occt/occt-import-js.js</code><code>vendor/occt/occt-import-js.wasm</code></div>
+  <div><a href="./vendor/occt/license.occt-import-js.txt">GNU LGPL 2.1</a></div>
+</article>
+<article>
+  <div><strong>Open CASCADE Technology</strong><small>7.6.1 · V7_6_1</small></div>
+  <div>STEP 解析和网格生成所用的几何内核，编入上面的 WASM 文件。</div>
+  <div><a href="./vendor/occt/license.occt.txt">GNU LGPL 2.1</a><br><a href="./vendor/licenses/OCCT_LGPL_EXCEPTION.txt">OCCT 例外 1.0</a></div>
+</article>
+<article>
+  <div><strong>Emscripten</strong><small>STEP 上游构建脚本指定 3.1.69</small></div>
+  <div>编译生成的 JavaScript 和 WASM 运行支持。包内未附编译器。另列出该工具链的 C 和 C++ 运行库声明。</div>
+  <div><a href="./vendor/licenses/emscripten.txt">MIT 或 UIUC/NCSA 许可</a><br>
+    <a href="./vendor/licenses/emscripten-musl.txt">musl</a> ·
+    <a href="./vendor/licenses/emscripten-libcxx.txt">libc++</a> ·
+    <a href="./vendor/licenses/emscripten-libcxxabi.txt">libc++abi</a><br>
+    <a href="./vendor/licenses/emscripten-compiler-rt.txt">compiler-rt</a></div>
+</article>
+<article>
+<div><strong>OCCT 7.9.3</strong><small>macOS / Windows / Linux</small></div><div>原生读取与几何复核，动态链接。构建方法见源码目录 <code>native/BUILD.md</code></div>
+<div><a href="./vendor/licenses/occt79.txt">LGPL 2.1</a> · <a href="./vendor/licenses/OCCT_LGPL_EXCEPTION.txt">OCCT 例外</a><br><a href="./vendor/licenses/delabella.txt">DELABELLA · MIT</a></div>
+</article>
+<article><div><strong>LLVM-MinGW</strong><small>可选工具链</small></div><div>若选用该工具链，请核对实际使用的运行库及版本。源码中未附 Windows 动态库。</div><div><a href="./vendor/licenses/llvm-mingw.txt">随附许可与例外</a></div></article>
+<article>
+  <div><strong>Go</strong><small>1.24+ · macOS / Windows / Linux</small></div>
+  <div>本机启动器由 Go 标准库编译。随附声明以 1.26.5 为参考，请核对实际使用的工具链。<code>launcher/</code></div>
+  <div><a href="./launcher/LICENSE-Go.txt">BSD 三条款许可</a><br><a href="./launcher/PATENTS-Go.txt">专利授权</a> · <a href="./vendor/licenses/go-notices.txt">补充声明</a></div>
+</article>
+</section>
+<p><small>离线文件校验清单　<a href="./vendor/manifest.json">three.js 与 Draco</a>　<a href="./vendor/occt/manifest.json">occt-import-js 与 OCCT</a>。清单列出源码和按需获取的文件、来源、字节数与 SHA-256。由文件管理器打开无扩展名的 LICENSE 时，可选择纯文本编辑器。</small></p>
+
+<h2 id="sources">上游来源 <small style="display:inline;font-weight:400;font-size:13px">　外部链接，需联网</small></h2>
+<section class="sheet sources">
+<p><a rel="noreferrer" href="https://github.com/Open-Cascade-SAS/OCCT/tree/V7_9_3">原生 OCCT 7.9.3</a> · <a rel="noreferrer" href="https://github.com/mstorsjo/llvm-mingw/releases/tag/20261215">LLVM-MinGW 发布包</a></p>
+  <div><b>three.js 与 Earcut</b>
+    <a rel="noreferrer" href="https://github.com/mrdoob/three.js/tree/r165">three.js r165 源码</a> ·
+    <a rel="noreferrer" href="https://registry.npmjs.org/three/-/three-0.165.0.tgz">npm 发布包</a><br>
+    <a rel="noreferrer" href="https://github.com/mapbox/earcut/tree/v2.2.4">Earcut v2.2.4</a>
+  </div>
+  <div><b>Draco</b>
+    <a rel="noreferrer" href="https://github.com/mrdoob/three.js/tree/r165/examples/jsm/libs/draco/gltf">随 three.js 发布的三个解码文件</a><br>
+    <a rel="noreferrer" href="https://github.com/google/draco/tree/1.5.6">Draco 1.5.6</a> ·
+    <a rel="noreferrer" href="https://registry.npmjs.org/draco3dgltf/-/draco3dgltf-1.5.6.tgz">WASM 对照包</a>
+  </div>
+  <div><b>occt-import-js</b>
+    <a rel="noreferrer" href="https://github.com/kovacsv/occt-import-js/tree/0.0.23">源码与构建说明</a> ·
+    <a rel="noreferrer" href="https://github.com/kovacsv/occt-import-js/archive/refs/tags/0.0.23.tar.gz">源码压缩包</a><br>
+    <a rel="noreferrer" href="https://registry.npmjs.org/occt-import-js/-/occt-import-js-0.0.23.tgz">npm 发布包</a> ·
+    <a rel="noreferrer" href="https://api.github.com/repos/kovacsv/occt-import-js/git/trees/0.0.23">固定的 OCCT 子模块版本</a>
+  </div>
+  <div><b>Open CASCADE Technology</b>
+    <a rel="noreferrer" href="https://github.com/Open-Cascade-SAS/OCCT/tree/V7_6_1">OCCT 7.6.1 源码</a> ·
+    <a rel="noreferrer" href="https://github.com/Open-Cascade-SAS/OCCT/archive/refs/tags/V7_6_1.tar.gz">源码压缩包</a><br>
+    <a rel="noreferrer" href="https://github.com/Open-Cascade-SAS/OCCT/blob/V7_6_1/OCCT_LGPL_EXCEPTION.txt">OCCT 例外原件</a>
+  </div>
+  <div><b>Emscripten</b>
+    <a rel="noreferrer" href="https://github.com/kovacsv/occt-import-js/blob/0.0.23/tools/setup_emscripten_win.bat">上游工具链版本</a> ·
+    <a rel="noreferrer" href="https://github.com/emscripten-core/emscripten/tree/3.1.69">3.1.69 源码与许可</a><br>
+    <a rel="noreferrer" href="https://github.com/emscripten-core/emscripten/tree/3.1.69/system/lib">运行库许可来源</a>
+  </div>
+  <div><b>Go</b>
+    <a rel="noreferrer" href="https://github.com/golang/go/tree/go1.26.5">Go 1.26.5 源码和许可</a> ·
+    <a rel="noreferrer" href="https://github.com/golang/go/blob/go1.26.5/src/vendor/modules.txt">工具链所附版本</a>
+    <small>启动器用到的扩展库包括 golang.org/x 下的 crypto、net、sys、text，许可与 Go 主许可一致。</small>
+  </div>
+</section>
+
+<h2 id="rebuild">STEP 引擎源码与替换</h2>
+<section class="sheet">
+  <p>本目录提供应用与原生辅助程序的源码。打开源码中的 <code>native/BUILD.md</code> 查看如何编译、链接或替换 OCCT 共享库。构建工具和本机程序由部署者自行准备。</p>
+  <p>浏览器引擎由 <code>python3 tools/prepare.py</code> 从上面列出的固定版本 npm 归档中提取，也可使用离线归档。要自行修改、重建或调试兼容引擎，可按以下步骤进行。</p>
+  <ol>
+    <li>获取上面列出的 <code>occt-import-js 0.0.23</code> 源码，初始化其 <code>occt/</code> 子模块，提交为 <code>d2abb6d844231cb8f29be6894440874a4700e4a5</code>。</li>
+    <li>按上游 README 准备 Git、CMake 与 Emscripten，在 Windows 构建环境中依次运行 <code>tools\setup_emscripten_win.bat</code> 和 <code>tools\build_wasm_win_release.bat</code>。</li>
+    <li>停止查看器，备份 <code>vendor/occt/</code>。将兼容的 <code>occt-import-js.js</code> 和 <code>occt-import-js.wasm</code> 成对替换，保留许可文件。启动后关闭快开缓存，用样件核对装配层级、单位和剖面。替换后的文件校验值会与原清单不同。</li>
+  </ol>
+</section>
+<footer>本页仅列软件依赖。随附说明不授予任何图纸、模型、报价或评审资料的使用和转发权。如另行分发编译产物，请保留相关许可和声明，并按所用版本提供对应源码及重建、替换说明。</footer>
+</main>
+</body>
+</html>
