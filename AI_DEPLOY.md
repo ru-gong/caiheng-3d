@@ -8,7 +8,7 @@
 
 ## 1. 取得源码并确认环境
 
-在可写的本地目录操作。仓库受限时使用已获授权的 GitHub 账号。用系统凭据管理器或已登录的 GitHub CLI，禁止将令牌拼入 URL、脚本或回复。
+在可写的本地目录操作。下方 HTTPS 地址支持匿名克隆，无需登录 GitHub 或提供访问令牌。部署时无需申请仓库写入权限。
 
 ```sh
 git clone https://github.com/ru-gong/caiheng-3d.git
@@ -141,7 +141,7 @@ python3 tools/verify_deploy.py --mode browser --port 8712
 
 | 现象 | 处理方式 |
 | --- | --- |
-| 克隆提示找不到仓库 | 确认当前 GitHub 账号已获读取权限，或使用已经获得的干净源码副本。 |
+| 克隆提示找不到仓库或要求登录 | 核对上方 HTTPS 地址，用 `git ls-remote https://github.com/ru-gong/caiheng-3d.git HEAD` 检查连接。若失败，检查网络、代理或 Git 地址重写配置，无需提供令牌。 |
 | 源码检查报告额外文件 | 如果已准备依赖或构建，改在新克隆中检查源码。对现有目录使用依赖校验和服务验收。 |
 | 找不到 OCCT 配置或启动时报动态库错误 | 核对 7.9.3、共享库、64 位架构和 SDK 路径。保留 SDK，换目录、切换 SDK 或换电脑后在新目录重建。 |
 | `TestStep` 跳过，或完整模式检测失败 | 检查当前平台的 `chstep`、`chverify` 与 `launcher/viewer` 是否齐全，Windows 带 `.exe`。核对是否连到了 `serve.py` 的端口。 |
